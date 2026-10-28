@@ -48,3 +48,13 @@ test('cluster pages: title <60, meta 120-155, one og:image, Article dates = push
   assert.match(c, /Some links are partner links; this never affects the ranking\./);
 });
 
+
+test('2-3+ inbound internal links per cluster page from existing pages', () => {
+  const home = readFileSync('dist/index.html', 'utf8');
+  const ps5 = readFileSync('dist/blog/ps5-direct-drive-wheels-2026/index.html', 'utf8');
+  const expo = readFileSync('dist/blog/simracing-expo-2026-announcements/index.html', 'utf8');
+  for (const p of PAGES) assert.ok(home.includes(`href="${p}"`), `home → ${p}`);
+  assert.ok(ps5.includes('href="/wheel-bases/compare/"') && expo.includes('href="/wheel-bases/compare/"'));
+  assert.ok(ps5.includes('href="/wheel-bases/direct-drive-vs-belt/"'));
+  assert.ok(expo.includes('href="/wheel-bases/how-much-torque/"'));
+});
