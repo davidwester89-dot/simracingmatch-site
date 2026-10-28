@@ -41,12 +41,15 @@ test('cluster pages: title <60, meta 120-155, one og:image, Article dates = push
     assert.doesNotMatch(s, /aggregateRating|ratingValue|"Review"/);
     assert.ok(sm.includes(`<loc>https://simracingmatch.com${p}</loc><lastmod>${WB_DATE}</lastmod>`), `${p}: sitemap`);
     const sponsored = [...s.matchAll(/<a\s[^>]*rel="sponsored nofollow noopener"[^>]*>/g)].map((m) => m[0].match(/href="([^"]+)"/)[1]);
-    for (const h of sponsored) assert.equal(h, PARTNERLINKS.moza);
-    assert.equal(s.split('<p class="pnoot">').length - 1, sponsored.length ? 1 : 0, `${p}: disclosure count`);
+    for (const h of sponsored) assert.ok(Object.values(PARTNERLINKS).includes(h), `${p}: ${h}`);
+    // One sentence per block with a partner link: compare page = brand-store buttons (Moza) + sources list (Sim-Lab).
+    assert.equal(s.split('<p class="pnoot">').length - 1, p === '/wheel-bases/compare/' ? 2 : (sponsored.length ? 1 : 0), `${p}: disclosure count`);
   }
   const c = readFileSync('dist/wheel-bases/compare/index.html', 'utf8');
   assert.ok(c.includes('href="https://eu.mozaracing.com/?ref=DAVIDWEST" rel="sponsored nofollow noopener"'));
   assert.match(c, /Some links are partner links; this never affects the ranking\./);
+  assert.ok(c.includes('<a href="https://sim-lab.eu/?ref=SINRACINGMATCH" rel="sponsored nofollow noopener" data-vendor="simlab" data-cta="outbound">Sim-Lab EU store</a></li></ul><p class="pnoot">'), 'Sim-Lab source = partner link + disclosure');
+  assert.doesNotMatch(c, /sim-lab\.eu\/" rel="noopener"/, 'no plain Sim-Lab link left');
   assert.doesNotMatch(c, /sale €|special price/i, 'no sale prices on the compare page (L4)');
 });
 

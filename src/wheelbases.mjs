@@ -3,7 +3,7 @@
 // No estimates: a value we cannot read on the page stays 'unknown'. 'Price per Nm' is a plain sum (price / Nm), never a verdict.
 // Order: price per Nm, low to high. Never commission or partner status. Partner links only via src/lib/partnerlinks.js.
 import { SITE, esc, ORG, AUTHOR, fmtDate, MATCH_CTA, MATCH_LIVE } from './layout.mjs';
-import { PARTNERLINKS, knop } from './lib/partnerlinks.js';
+import { PARTNERLINKS, knop, partnerVendor } from './lib/partnerlinks.js';
 
 /** Expected push/go-live date: every date field (visible, JSON-LD, sitemap). */
 export const WB_DATE = '2026-10-30';
@@ -79,7 +79,12 @@ ${body}
 });
 
 const a = (href, text) => `<a href="${href}" rel="noopener">${text}</a>`;
-const sources = (list) => `<h2 class="src-h">Sources</h2><ul>${list.map(([t, h]) => `<li>${a(h, esc(t))}</li>`).join('')}</ul>`;
+/** Source link: an approved partner link (PARTNERLINKS) gets rel sponsored nofollow + data-vendor, like markdown.mjs. */
+const src = (href, text) => {
+  const v = partnerVendor(href);
+  return v ? `<a href="${href}" rel="sponsored nofollow noopener" data-vendor="${v}" data-cta="outbound">${text}</a>` : a(href, text);
+};
+const sources = (list) => `<h2 class="src-h">Sources</h2><ul>${list.map(([t, h]) => `<li>${src(h, esc(t))}</li>`).join('')}</ul>`;
 const cluster = (self) => `<h2>More on wheel bases</h2><ul>${[
   ['/wheel-bases/compare/', 'Direct drive wheel base comparison: torque, platform and price per Nm'],
   ['/wheel-bases/direct-drive-vs-belt/', 'Direct drive vs belt and gear: how the drive types differ'],
@@ -152,7 +157,7 @@ ${sources(sortedBases().map((b) => [`${b.brand}: ${b.model}`, b.url]).concat([
   ['Asetek Racing: DD10 wheelbase (Xbox FAQ)', 'https://www.asetek.com/simsports/landing/dd10-wheelbase/'],
   ['Fanatec: wheel bases', 'https://www.fanatec.com/eu/en/c/wheel-bases'],
   ['Fanatec: NM for sim racing – what is best?', 'https://www.fanatec.com/eu/en/explorer/products/racing-wheels-wheel-bases/nm-for-sim-racing-what-is-best/'],
-  ['Sim-Lab EU store', 'https://www.sim-lab.eu/'],
+  ['Sim-Lab EU store', PARTNERLINKS.simlab],
 ]).filter(([, h], i, arr) => arr.findIndex(([, x]) => x === h) === i))}`,
 });
 
