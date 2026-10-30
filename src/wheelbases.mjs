@@ -93,15 +93,16 @@ const cluster = (self) => `<h2>More on wheel bases</h2><ul>${[
  */
 export const WB_LOGOS = {
   'Moza': ['/brands/moza.svg', 88, 20],
-  'Fanatec': ['/brands/fanatec.svg', 140, 13],
   'Simucube': ['/brands/simucube.webp', 124, 14],
   'Asetek Racing': ['/brands/asetek.webp', 124, 17],
-  'Logitech G': ['/brands/logitech-g.svg', 83, 20],
-  'Thrustmaster': ['/brands/thrustmaster.webp', 150, 11],
 };
+/** No logo where the maker's trademark terms require written permission or a licence (SC 30-10; see src/logo-rechten.mjs):
+ *  Fanatec, Logitech G and Thrustmaster. Their rows show the name only. */
+export const WB_ZONDER_LOGO = new Set(['Fanatec', 'Logitech G', 'Thrustmaster']);
+/** Decorative: the brand name is right next to it in <strong>, so alt="" and aria-hidden. */
 const brandLogo = (brand) => {
   const l = WB_LOGOS[brand];
-  return l ? `<img class="wb-logo" src="${l[0]}" width="${l[1]}" height="${l[2]}" alt="${esc(brand)} logo" loading="lazy" decoding="async">` : '';
+  return l ? `<img class="wb-logo" src="${l[0]}" width="${l[1]}" height="${l[2]}" alt="" aria-hidden="true" loading="lazy" decoding="async">` : '';
 };
 
 function compareTable() {
