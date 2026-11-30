@@ -77,6 +77,8 @@ function zonderWall(neu, oud) {
   );
   return s;
 }
+// Netwerk-footer ("Also from us") zit in elke pagina, buiten <main>. Geen bodywijziging; wel een byteverschil t.o.v. PRE_B.
+const stripNet = (s) => s.replace(/\n<div class="net">[\s\S]*?<\/div>\n/, '\n\n');
 let gebouwd = false;
 const build = () => { if (!gebouwd) { execSync('node build.mjs', { stdio: 'ignore', env: { ...process.env, BASE: '', PREVIEW: '' } }); gebouwd = true; } };
 const walk = (d) => readdirSync(d).flatMap((f) => { const q = join(d, f); return statSync(q).isDirectory() ? walk(q) : [q]; });
@@ -135,7 +137,7 @@ test('Asetek B: alleen bestaande woorden; build byte-gelijk aan de stand vóór 
     assert.ok(existsSync(o), `nieuw bestand ${f}`);
     const x = readFileSync(f), y = readFileSync(o);
     if (x.equals(y)) continue;
-    const xs = zonderWall(naB(f, x.toString('utf8')), y.toString('utf8'));
+    const xs = stripNet(zonderWall(naB(f, x.toString('utf8')), y.toString('utf8')));
     if (xs === y.toString('utf8')) continue;
     assert.equal(zonderB(xs), y.toString('utf8'), `${f}: wijkt af buiten de B-linkmarkup`);
     metB++;

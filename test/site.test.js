@@ -6,6 +6,7 @@ import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { PARTNERLINKS, knop, zonderB } from '../src/lib/partnerlinks.js';
 import { hreflangTags } from '../src/layout.mjs';
+import { networkFor } from '../src/network.mjs';
 
 const walk = (d) => readdirSync(d).flatMap((f) => { const p = join(d, f); return statSync(p).isDirectory() ? walk(p) : [p]; });
 const unesc = (s) => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
@@ -72,7 +73,25 @@ test('build (production theme A): pages, sitemap, CNAME, English, tracking hooks
   assert.ok(!home.includes('never affect rankings or the match'), 'footer bottom line kort');
   assert.ok(home.includes("<meta name='impact-site-verification' value='35fa02aa-9ecb-4229-ae1e-7f5c562867eb'>"), 'Impact-meta op /');
   for (const f of html) if (!f.endsWith(join('dist', 'index.html'))) assert.ok(!readFileSync(f, 'utf8').includes('impact-site-verification'), `${f}: Impact-meta alleen op /`);
-  assert.doesNotMatch(home, /Also from us/);
+  const sisters = networkFor('simracingmatch.com');
+  assert.equal(sisters.map((s) => s.naam).join(','), 'BoekhoudMatch,VerduurzaamMatch,ShopMatch,WarmtepompenMatch,ThuisaccuMatch,KassaMatch,ToolMatch');
+  for (const s of sisters) assert.equal(s.wat.split(/\s+/).length >= 2 && s.wat.split(/\s+/).length <= 3, true, s.wat);
+  const netOf = (html) => {
+    const i = html.indexOf('<div class="net">');
+    assert.ok(i >= 0, 'Also from us');
+    const j = html.indexOf('</div>', i);
+    return html.slice(i, j);
+  };
+  const net = netOf(home);
+  assert.match(net, /<p class="fh">Also from us<\/p>/);
+  assert.doesNotMatch(net, /rel="/);
+  assert.doesNotMatch(net, /simracingmatch\.com|goodfellas|vanlangenart/i);
+  for (const s of sisters) assert.ok(net.includes(`<li><a href="${s.url}">${s.logo}</a> · ${s.wat}</li>`), s.naam);
+  for (const f of html) {
+    if (!readFileSync(f, 'utf8').includes('<footer')) continue;
+    const block = netOf(readFileSync(f, 'utf8'));
+    assert.equal(block, net, f);
+  }
   // Hero brand block (replaces the trackmap)
   assert.match(home, /Brands we compare/);
   assert.doesNotMatch(home, /NIGHT RACE/);

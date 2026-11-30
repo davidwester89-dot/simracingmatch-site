@@ -150,7 +150,7 @@ ${reportError(url)}
 <div><p class="fh">Explore</p><ul><li><a href="/#setup-match" data-cta="footer_match" data-quiz="start">${MATCH_CTA}</a></li><li><a href="/wheel-bases/compare/">Compare wheel bases</a></li><li><a href="/blog/">Blog</a></li><li><a href="/contact/">Contact</a></li></ul></div>
 <div><p class="fh">Legal</p><ul><li><a href="/privacy/">Privacy &amp; cookies</a></li>${GA_ID ? '<li><a href="/privacy/#cookies" data-consent-open>Cookie settings</a></li>' : ''}<li><a href="/disclaimer/">Disclaimer</a></li></ul></div>
 </div>
-
+${networkFooter()}
 <p class="fine">© 2026 ${SITE.name}. ${FOOTER_NOOT}</p>
 </div></footer>
 ${boot ? '</div>' : ''}
