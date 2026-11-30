@@ -121,6 +121,7 @@ footer.site a{color:var(--muted);text-decoration:none}
 footer.site a:hover{color:var(--amber)}
 .net{margin:28px 0 16px;padding-top:20px;border-top:1px solid var(--line)}
 .net ul{display:flex;flex-wrap:wrap;gap:8px 18px;list-style:none;padding:0;margin:8px 0 0}
+.net li{max-width:100%;min-width:0}
 .net a{color:var(--ink);font-weight:700}
 .net b{color:var(--brand-txt)}
 
