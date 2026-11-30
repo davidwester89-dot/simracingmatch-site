@@ -6,7 +6,7 @@ import { execSync, spawnSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL, fileURLToPath } from 'node:url';
-import { CONSENT_KEY } from '../src/lib/consent.js';
+import { CONSENT_KEY, CONSENT_VERSION } from '../src/lib/consent.js';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const SELF = fileURLToPath(import.meta.url);
@@ -197,7 +197,7 @@ async function runScenario(name) {
 
 function boot(choice) {
   const data = {
-    srm: choice ? { [CONSENT_KEY]: JSON.stringify({ v: 1, choice, date: new Date().toISOString() }) } : {},
+    srm: choice ? { [CONSENT_KEY]: JSON.stringify({ v: CONSENT_VERSION, choice, date: new Date().toISOString() }) } : {},
   };
   const store = {
     getItem(k) { return Object.prototype.hasOwnProperty.call(data.srm, k) ? data.srm[k] : null; },

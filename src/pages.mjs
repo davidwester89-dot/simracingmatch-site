@@ -1,5 +1,5 @@
 import { SITE, esc, ORG, GA_ID, ICONS, SVG, fmtDate, MATCH_LIVE, MATCH_CTA } from './layout.mjs';
-import { PRIVACY_UPDATED, cookieTable, partnerNetwork, legalBasis, transfers, retention, rights } from './privacy-gdpr.mjs';
+import { PRIVACY_UPDATED, PRIVACY_UPDATED_ISO, cookieTable, partnerNetwork, legalBasis, transfers, retention, rights } from './privacy-gdpr.mjs';
 import { CONSENT_KEY } from './lib/consent.js';
 import { PARTNERLINKS, mozaEuProductExit } from './lib/partnerlinks.js';
 import { loadPosts, blogIndexPage, blogPostPages } from './blog.mjs';
@@ -132,17 +132,18 @@ ${faqHtml(homeFaq)}
 };
 
 export const privacy = {
-  path: '/privacy/', title: 'Privacy & cookies | SimracingMatch', h1: 'Privacy & cookies', crumb: 'Privacy', og: 'home', lastmod: '2026-11-06',
+  path: '/privacy/', title: 'Privacy & cookies | SimracingMatch', h1: 'Privacy & cookies', crumb: 'Privacy', og: 'home', lastmod: PRIVACY_UPDATED_ISO,
   description: 'How SimracingMatch handles data: no account, answers stay in your browser, and analytics only after you consent.',
   hreflangNl: '',
+  schema: [{ '@context': 'https://schema.org', '@type': 'WebPage', name: 'Privacy & cookies', url: SITE.domain + '/privacy/', dateModified: PRIVACY_UPDATED_ISO }],
   body: `<article class="prose"><h1>Privacy &amp; cookies</h1>
-<p class="muted">Last updated: ${PRIVACY_UPDATED}</p>
+<p class="muted">Last updated: <time datetime="${PRIVACY_UPDATED_ISO}">${PRIVACY_UPDATED}</time></p>
 <p>Questions? Email <a href="mailto:${SITE.email}">${SITE.email}</a>.</p>
 <h2>Who is responsible?</h2><p>Controller for personal data on this site: SimracingMatch, <a href="mailto:${SITE.email}">${SITE.email}</a>.</p>
 <h2>What data?</h2><p>Answers in the future match stay in your browser. We do not store them or send them anywhere. We do not ask for your name, email or other personal data via the site forms.</p>
-${GA_ID ? `<h2 id="cookies">Cookies &amp; analytics</h2><p>We do not use advertising cookies. We turn on Google Analytics only if you click “Accept” on the cookie banner. Without consent we never load Google Analytics.</p>
+${GA_ID ? `<h2 id="cookies">Cookies &amp; analytics</h2><p>We do not use advertising cookies. We turn on Google Analytics only if you click Accept. Essential only keeps analytics off. Without Accept we never load Google Analytics.</p>
 <p>If you consent, Google Analytics sets cookies (such as <code>_ga</code>) and we measure page views and button clicks. Match answers are not sent. Google Analytics 4 does not store IP addresses (see <a href="#retention">retention</a>). See the <a href="https://policies.google.com/privacy" rel="noopener">Google Privacy Policy</a>.</p>
-<p>Your choice is stored for 12 months in localStorage. You can withdraw consent via <a href="/privacy/#cookies" data-consent-open>Cookie settings</a>. We then stop Analytics and clear <code>_ga</code> cookies.</p>
+<p>Your choice is stored for 12 months in local storage and in a first-party cookie. You can change it via <a href="/privacy/#cookies" data-consent-open>Cookie settings</a>. If you choose Essential only, we stop Analytics and clear <code>_ga</code> cookies.</p>
 <h3>Which cookies and storage?</h3>${cookieTable(GA_ID, CONSENT_KEY)}
 ` : '<h2 id="cookies">Cookies &amp; analytics</h2><p>We set no cookies. If we enable analytics later, we will ask for consent first and update this page.</p>'}
 <h2>Links to shops</h2><p>If you click through to a manufacturer or shop, their privacy policy applies. A partner link tells them you came via SimracingMatch.</p>
