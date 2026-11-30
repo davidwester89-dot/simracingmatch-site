@@ -68,7 +68,7 @@ function consentBoot() {
 }
 
 function consentDialog() {
-  return `<div class="consent" id="consent" role="dialog" aria-modal="true" aria-labelledby="consent-text"><div class="consent-in"><p id="consent-text">We use cookies to measure visits and improve the site. See our <a href="/privacy/#cookies">cookie policy</a>.</p><div class="consent-btns"><button type="button" class="consent-btn" data-c="yes">Accept</button><button type="button" class="consent-btn" data-c="no">Essential only</button></div></div></div>`;
+  return `<div class="consent" id="consent" role="dialog" aria-modal="true" aria-labelledby="consent-brand"><div class="consent-in"><div class="consent-brand" id="consent-brand"><span class="logo">${LOGO}<span>${BRAND}</span></span><span class="consent-kicker">Cookies</span></div><p id="consent-text">We use cookies to measure visits and improve the site. See our <a href="/privacy/#cookies">cookie policy</a>.</p><div class="consent-btns"><button type="button" class="consent-btn" data-c="yes">Accept</button><button type="button" class="consent-btn" data-c="no">Essential only</button></div></div></div>`;
 }
 
 export function networkFooter() {
