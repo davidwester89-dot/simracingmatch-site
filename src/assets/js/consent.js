@@ -92,9 +92,10 @@ function ensure() {
     el.className = 'consent';
     el.setAttribute('role', 'dialog');
     el.setAttribute('aria-modal', 'true');
-    el.setAttribute('aria-labelledby', 'consent-text');
+    el.setAttribute('aria-labelledby', 'consent-brand');
     el.hidden = true;
-    el.innerHTML = '<div class="consent-in"><p id="consent-text">We use cookies to measure visits and improve the site. See our <a href="' + BASE + '/privacy/#cookies">cookie policy</a>.</p>'
+    el.innerHTML = '<div class="consent-in"><div class="consent-brand" id="consent-brand"><span class="logo"><span>Simracing<span class="wm-match">match</span>.com</span></span><span class="consent-kicker">Cookies</span></div>'
+      + '<p id="consent-text">We use cookies to measure visits and improve the site. See our <a href="' + BASE + '/privacy/#cookies">cookie policy</a>.</p>'
       + '<div class="consent-btns"><button type="button" class="consent-btn" data-c="yes">Accept</button>'
       + '<button type="button" class="consent-btn" data-c="no">Essential only</button></div></div>';
     body.append(el);

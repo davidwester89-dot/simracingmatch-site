@@ -41,6 +41,12 @@ test('build (production theme A): pages, sitemap, CNAME, English, tracking hooks
   assert.match(home, /html\{scroll-padding-top:80px\}/);
   assert.match(home, /role="dialog"/);
   assert.match(home, /aria-modal="true"/);
+  assert.match(home, /aria-labelledby="consent-brand"/);
+  const dialog = home.slice(home.indexOf('<div class="consent"'), home.indexOf('<div id="page">'));
+  assert.match(dialog, /id="consent-brand"/);
+  assert.match(dialog, /class="logo"><span>Simracing<span class="wm-match">match<\/span>\.com<\/span><\/span>/);
+  assert.match(dialog, /class="consent-kicker">Cookies</);
+  assert.ok(dialog.includes(home.match(/<a class="logo" href="\/" aria-label="SimracingMatch, home">([\s\S]*?)<\/a>/)[1]), 'dialog reuses the header logo mark');
   assert.ok(home.indexOf('role="dialog"') < home.indexOf('<main'), 'cookie wall sits outside main');
   assert.match(home, />Accept<\/button>/);
   assert.match(home, />Essential only<\/button>/);
