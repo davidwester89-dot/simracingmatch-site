@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { execSync } from 'node:child_process';
 import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
@@ -37,7 +38,33 @@ test('build (production theme A): pages, sitemap, CNAME, English, tracking hooks
   assert.match(home, /<a class="btn lg" href="\/#setup-match" data-cta="home_hero" data-quiz="start">Find your setup<\/a>/);
   assert.ok(!home.includes('Preview the 5 questions'));
   assert.match(home, /html\{scroll-padding-top:80px\}/);
-  assert.ok(!/consent-btn\[data-c=no\]/.test(home), 'Accept and Reject styled the same');
+  assert.match(home, /role="dialog"/);
+  assert.match(home, /aria-modal="true"/);
+  assert.ok(home.indexOf('role="dialog"') < home.indexOf('<main'), 'cookie wall sits outside main');
+  assert.match(home, />Accept<\/button>/);
+  assert.match(home, />Essential only<\/button>/);
+  assert.doesNotMatch(home, />Reject<\/button>|Weigeren|Accepteren|Alleen essentieel/);
+  assert.match(home, /data-consent-open>Cookie settings</);
+  assert.doesNotMatch(home, /body\.has-consent\{padding-bottom/);
+  assert.match(home, /analytics_storage:'denied'/);
+  assert.match(home, /ad_storage:'denied'/);
+  assert.match(home, /ad_user_data:'denied'/);
+  assert.match(home, /ad_personalization:'denied'/);
+  assert.doesNotMatch(home, /consent','default',\{[^}]*analytics_storage:'granted'/);
+  const css = home.match(/<style>([^<]*)<\/style>/)[1];
+  assert.match(css, /\.consent \.consent-btn\{[^}]*min-height:48px/);
+  assert.match(css, /\.consent \.consent-btn\{[^}]*min-width:9\.5rem/);
+  const essential = css.match(/\.consent \.consent-btn\[data-c=no\]\{([^}]*)\}/);
+  assert.ok(essential, 'Essential only is a full button');
+  assert.match(essential[1], /border:/);
+  assert.doesNotMatch(essential[1], /text-decoration|background:none|padding:0(?:;|$)/);
+  assert.match(css, /position:fixed;inset:0/);
+  assert.match(css, /backdrop-filter:blur\(8px\)/);
+  assert.match(css, /filter:blur\(6px\);pointer-events:none/);
+  for (const m of home.matchAll(/<script>([\s\S]*?)<\/script>/g)) {
+    const hash = 'sha256-' + createHash('sha256').update(m[1]).digest('base64');
+    assert.ok(home.includes(hash), `CSP allows inline script ${hash}`);
+  }
   assert.match(home, /data-quiz="start"/);
   assert.match(home, /og:locale" content="en_US"/);
   assert.ok(!home.includes('noindex'));

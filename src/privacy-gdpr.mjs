@@ -1,7 +1,8 @@
 // Extra GDPR blocks for /privacy/ (security & legal audit 20-10-2026, A.6 / F1).
 // Only established facts: cookie lifetime from consent.js (cookie_expires), GA4 retention from the property setting.
 // "Who is responsible?" is deliberately NOT here: that follows the business-registration decision.
-export const PRIVACY_UPDATED = '6 November 2026';
+export const PRIVACY_UPDATED = '30 November 2026';
+export const PRIVACY_UPDATED_ISO = '2026-11-30';
 
 const NETWORKS = [
   { re: /(^|\.)sjv\.io$|(^|\.)pxf\.io$|impact\.com$/, name: 'Impact', privacy: 'https://impact.com/privacy-policy/' },
@@ -25,7 +26,8 @@ export function cookieTable(gaId, storageKey) {
   return `<div class="table-wrap" tabindex="0" role="region" aria-label="Table: cookies and local storage"><table><thead><tr><th scope="col">Name</th><th scope="col">Set by</th><th scope="col">Purpose</th><th scope="col">Lifetime</th></tr></thead><tbody>
 <tr><td><code>_ga</code></td><td>Google Analytics, only after consent</td><td>Recognises your browser with a random number so we can count visitors</td><td>365 days, renewed on each visit</td></tr>
 <tr><td><code>_ga_${gaId.replace(/^G-/, '')}</code></td><td>Google Analytics, only after consent</td><td>Keeps track of your visit (session)</td><td>365 days, renewed on each visit</td></tr>
-<tr><td><code>${storageKey}</code> (local storage, not a cookie)</td><td>This site</td><td>Remembers whether you accepted or rejected analytics</td><td>12 months</td></tr>
+<tr><td><code>${storageKey}</code></td><td>This site (local storage)</td><td>Remembers whether you chose Accept or Essential only</td><td>12 months</td></tr>
+<tr><td><code>${storageKey}</code></td><td>This site (first-party cookie)</td><td>The same choice, used if local storage is empty</td><td>12 months</td></tr>
 </tbody></table></div>`;
 }
 

@@ -135,28 +135,26 @@ footer.site a:hover{color:var(--amber)}
 .notfound{text-align:center;padding:48px 0}
 code{font-size:.9em;background:var(--card);padding:2px 6px;border-radius:4px;color:var(--amber)}
 
-/* Consent – dark readable */
-.consent{position:fixed;left:0;right:0;bottom:0;z-index:50;padding:0 10px max(10px,env(safe-area-inset-bottom))}
-.consent[hidden]{display:none}
-.consent-in{max-width:720px;margin:0 auto;background:rgba(18,20,26,.97);border:1px solid var(--line);border-radius:14px;box-shadow:0 -6px 28px rgba(0,0,0,.5);padding:8px 8px 8px 14px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px}
-.consent p{margin:0;font-size:1rem;line-height:1.35;color:var(--ink)}
+/* Cookie wall: fixed overlay, no layout shift */
+.consent{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(8,9,12,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.consent[hidden]{display:none!important}
+html.consent-set body:not(.consent-open) .consent{display:none!important}
+html:not(.consent-set) #page,body.consent-open #page{filter:blur(6px);pointer-events:none}
+.consent-in{width:min(100%,32rem);margin:0;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 64px rgba(0,0,0,.55);padding:28px 24px 22px;display:grid;gap:16px}
+.consent p{margin:0;font-size:1rem;line-height:1.45;color:var(--ink)}
 .consent a{color:var(--amber);font-weight:600;display:inline-block;padding-block:12px;min-height:44px;box-sizing:border-box}
-.consent-btns{display:flex;gap:8px}
-.consent .consent-btn{min-height:48px;padding:8px 16px;background:var(--brand);border:0;border-radius:99px;color:#fff;font-weight:800;cursor:pointer;font:inherit}
-/* Accept and Reject look the same (AP/EDPB: no option with more emphasis) */
+.consent-btns{display:flex;flex-wrap:wrap;gap:12px}
+.consent .consent-btn{flex:1 1 9.5rem;min-height:48px;min-width:9.5rem;padding:12px 16px;border-radius:12px;border:2px solid transparent;background:var(--card);color:var(--ink);font:inherit;font-weight:800;font-size:1rem;line-height:1.2;cursor:pointer;text-decoration:none;box-sizing:border-box}
+.consent .consent-btn[data-c=yes]{background:var(--brand);border-color:var(--brand);color:#fff}
+.consent .consent-btn[data-c=no]{background:transparent;border:2px solid var(--ink);color:var(--ink)}
 .consent .consent-btn:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
-body.has-consent{padding-bottom:84px}
-@media(min-width:700px){
-  .consent-in{padding:10px 10px 10px 20px}
-  .consent p{font-size:1rem}
-  .consent .consent-btn{min-width:120px}
-  body.has-consent{padding-bottom:90px}
-}
 .partner{white-space:nowrap;font-size:1rem;font-weight:700;padding:1px 6px;border:1px solid var(--line);border-radius:4px;color:var(--muted);margin-left:6px}
 
 /* ===== Theme A: Night Race (default) — carbon + signal red ===== */
 html[data-theme="A"]{--brand:#FF6200;--brand-d:#E05500;--brand-txt:#FF6200;--accent:#FF6200;--amber:#FF8533;--focus:#ffffff}
-html[data-theme="A"] .skip,html[data-theme="A"] .preview,html[data-theme="A"] nav.main a.nav-cta,html[data-theme="A"] .btn:not(.ghost),html[data-theme="A"] .btn:not(.ghost):hover,html[data-theme="A"] .steps li::before,html[data-theme="A"] .consent .consent-btn{color:#0b0c0f!important}
+html[data-theme="A"] .skip,html[data-theme="A"] .preview,html[data-theme="A"] nav.main a.nav-cta,html[data-theme="A"] .btn:not(.ghost),html[data-theme="A"] .btn:not(.ghost):hover,html[data-theme="A"] .steps li::before{color:#0b0c0f!important}
+html[data-theme="A"] .consent .consent-btn[data-c=yes]{color:#0b0c0f!important}
+html[data-theme="A"] .consent .consent-btn[data-c=no]{color:#f2f3f5!important;border-color:#f2f3f5}
 html[data-theme="A"] .logo-bg{fill:#ff6b1a}html[data-theme="A"] .logo-dot{fill:#fff}html[data-theme="A"] .wheel-rim{stroke:#ff6b1a}
 html[data-theme="A"] .hero-art{background:radial-gradient(90% 70% at 85% 0%,rgba(255,98,0,.22),transparent 65%),linear-gradient(180deg,#15181f,#101217)}
 html[data-theme="A"] h1,html[data-theme="A"] h2{text-transform:uppercase;letter-spacing:-.025em}
@@ -183,7 +181,8 @@ html[data-theme="B"] .btn{color:#0b0c0f!important}
 html[data-theme="B"] .btn:hover{color:#0b0c0f!important}
 html[data-theme="B"] .btn.ghost{color:var(--ink)!important}
 html[data-theme="B"] nav.main a.nav-cta{color:#0b0c0f}
-html[data-theme="B"] .consent .consent-btn{color:#0b0c0f}
+html[data-theme="B"] .consent .consent-btn[data-c=yes]{color:#0b0c0f}
+html[data-theme="B"] .consent .consent-btn[data-c=no]{color:var(--ink);border-color:var(--ink)}
 html[data-theme="B"] .steps li::before{color:#0b0c0f}
 html[data-theme="B"] .logo b{color:var(--brand)}
 html[data-theme="B"] .net b{color:var(--brand)}

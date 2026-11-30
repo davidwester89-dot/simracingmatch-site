@@ -42,6 +42,41 @@ const NA_WK48 = {
     .replace('<loc>https://simracingmatch.com/blog/</loc><lastmod>2026-11-26</lastmod>', '<loc>https://simracingmatch.com/blog/</loc><lastmod>2026-11-19</lastmod>'),
 };
 const naB = (f, s) => { const n = NA_WK48[f] ? NA_WK48[f](s) : s; return NA_B[f] ? NA_B[f](n) : n; };
+// Cookie wall (30 Nov 2026) is shared chrome plus the privacy cookie table. It is not an Asetek B content change.
+// Put the baseline <style> back and strip the wall so this byte check still catches anything outside the partner link.
+const WALL_JS = /(?:^|\/)js\/(?:lib\/)?consent\.js$/;
+function zonderWall(neu, oud) {
+  let s = String(neu);
+  const style = String(oud).match(/<style>[\s\S]*?<\/style>/);
+  if (style) s = s.replace(/<style>[\s\S]*?<\/style>/, style[0]);
+  s = s.replace(/ 'sha256-[A-Za-z0-9+/=]+'/g, '');
+  s = s.replace(/\n<script>\(function\(\)\{window\.dataLayer=window\.dataLayer\|\|\[\];[\s\S]*?\}\)\(\);<\/script>/, '');
+  s = s.replace(/\n<div class="consent" id="consent" role="dialog"[\s\S]*?<\/button><\/div><\/div><\/div>/, '');
+  s = s.replace(/\n<div id="page"><script>if\(!document\.documentElement\.classList\.contains\('consent-set'\)\)document\.getElementById\('page'\)\.setAttribute\('inert',''\);<\/script>/, '');
+  s = s.replace(/\n<\/div>\n(<script type="module" src="\/js\/menu\.js">)/, '\n$1');
+  s = s.replace(/\n<script type="application\/ld\+json">\{"@context":"https:\/\/schema\.org","@type":"WebPage","name":"Privacy & cookies"[\s\S]*?<\/script>/, '');
+  s = s.replace(
+    '<p class="muted">Last updated: <time datetime="2026-11-30">30 November 2026</time></p>',
+    '<p class="muted">Last updated: 6 November 2026</p>',
+  );
+  s = s.replace(
+    '<h2 id="cookies">Cookies &amp; analytics</h2><p>We do not use advertising cookies. We turn on Google Analytics only if you click Accept. Essential only keeps analytics off. Without Accept we never load Google Analytics.</p>',
+    '<h2 id="cookies">Cookies &amp; analytics</h2><p>We do not use advertising cookies. We turn on Google Analytics only if you click “Accept” on the cookie banner. Without consent we never load Google Analytics.</p>',
+  );
+  s = s.replace(
+    '<p>Your choice is stored for 12 months in local storage and in a first-party cookie. You can change it via <a href="/privacy/#cookies" data-consent-open>Cookie settings</a>. If you choose Essential only, we stop Analytics and clear <code>_ga</code> cookies.</p>',
+    '<p>Your choice is stored for 12 months in localStorage. You can withdraw consent via <a href="/privacy/#cookies" data-consent-open>Cookie settings</a>. We then stop Analytics and clear <code>_ga</code> cookies.</p>',
+  );
+  s = s.replace(
+    '<tr><td><code>srm-consent</code></td><td>This site (local storage)</td><td>Remembers whether you chose Accept or Essential only</td><td>12 months</td></tr>\n<tr><td><code>srm-consent</code></td><td>This site (first-party cookie)</td><td>The same choice, used if local storage is empty</td><td>12 months</td></tr>',
+    '<tr><td><code>srm-consent</code> (local storage, not a cookie)</td><td>This site</td><td>Remembers whether you accepted or rejected analytics</td><td>12 months</td></tr>',
+  );
+  s = s.replace(
+    '<loc>https://simracingmatch.com/privacy/</loc><lastmod>2026-11-30</lastmod>',
+    '<loc>https://simracingmatch.com/privacy/</loc><lastmod>2026-11-06</lastmod>',
+  );
+  return s;
+}
 let gebouwd = false;
 const build = () => { if (!gebouwd) { execSync('node build.mjs', { stdio: 'ignore', env: { ...process.env, BASE: '', PREVIEW: '' } }); gebouwd = true; } };
 const walk = (d) => readdirSync(d).flatMap((f) => { const q = join(d, f); return statSync(q).isDirectory() ? walk(q) : [q]; });
@@ -95,12 +130,12 @@ test('Asetek B: alleen bestaande woorden; build byte-gelijk aan de stand vóór 
   const b = basis(); if (!b) { t.skip(`${PRE_B} niet in deze clone`); return; }
   let metB = 0;
   for (const f of walk('dist')) {
-    if (f === WK48) continue;
+    if (f === WK48 || WALL_JS.test(f)) continue;
     const o = join(b, 'dist', relative('dist', f));
     assert.ok(existsSync(o), `nieuw bestand ${f}`);
     const x = readFileSync(f), y = readFileSync(o);
     if (x.equals(y)) continue;
-    const xs = naB(f, x.toString('utf8'));
+    const xs = zonderWall(naB(f, x.toString('utf8')), y.toString('utf8'));
     if (xs === y.toString('utf8')) continue;
     assert.equal(zonderB(xs), y.toString('utf8'), `${f}: wijkt af buiten de B-linkmarkup`);
     metB++;

@@ -1,6 +1,7 @@
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { GA_ID as GA_CONFIG } from './analytics.config.mjs';
-import { GA_ID_RE } from './lib/consent.js';
+import { GA_ID_RE, CONSENT_KEY, CONSENT_VERSION, MAX_AGE_DAYS } from './lib/consent.js';
 import { networkFor } from './network.mjs';
 import { FOOTER_NOOT } from './lib/partnerlinks.js';
 
@@ -57,6 +58,19 @@ const navLinks = (navPath) => NAV.map(([h, t, c]) => {
 const CSS = readFileSync(new URL('./assets/css/style.css', import.meta.url), 'utf8')
   .replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s*\n\s*/g, '').replace(/\s*([{};:,>])\s*/g, '$1').replace(/;}/g, '}');
 
+const sha256 = (src) => `'sha256-${createHash('sha256').update(src).digest('base64')}'`;
+
+/** Consent Mode v2 default (denied) plus a class when a stored choice already exists, so returning visitors skip the wall. */
+function consentBoot() {
+  const head = `(function(){window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments);};window.gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',wait_for_update:500});window.gtag('set','ads_data_redaction',true);window.gtag('set','url_passthrough',false);try{var k=${JSON.stringify(CONSENT_KEY)};var ver=${CONSENT_VERSION};var max=${MAX_AGE_DAYS}*864e5;var now=Date.now();function ok(raw){if(!raw)return false;var c;try{c=JSON.parse(raw);}catch(e){return false;}if(!c||c.v!==ver||(c.choice!=='granted'&&c.choice!=='denied'))return false;var t=Date.parse(c.date);return isFinite(t)&&now-t<=max&&t-now<=864e5;}var ls=null;try{ls=localStorage.getItem(k);}catch(e){}var m=document.cookie.match(/(?:^|; )${CONSENT_KEY}=([^;]*)/);var ck=null;if(m){try{ck=decodeURIComponent(m[1]);}catch(e){}}if(ok(ls)||ok(ck))document.documentElement.classList.add('consent-set');}catch(e){}})();`;
+  const inert = `if(!document.documentElement.classList.contains('consent-set'))document.getElementById('page').setAttribute('inert','');`;
+  return { hashes: `${sha256(head)} ${sha256(inert)}`, head: `<script>${head}</script>`, inert: `<script>${inert}</script>` };
+}
+
+function consentDialog() {
+  return `<div class="consent" id="consent" role="dialog" aria-modal="true" aria-labelledby="consent-text"><div class="consent-in"><p id="consent-text">We use cookies to measure visits and improve the site. See our <a href="/privacy/#cookies">cookie policy</a>.</p><div class="consent-btns"><button type="button" class="consent-btn" data-c="yes">Accept</button><button type="button" class="consent-btn" data-c="no">Essential only</button></div></div></div>`;
+}
+
 export function networkFooter() {
   return `<div class="net"><p class="fh">Also from us</p><ul>${networkFor('simracingmatch.com').map((s) => `<li><a href="${s.url}">${s.logo}</a> · ${esc(s.wat)}</li>`).join('')}</ul></div>`;
 }
@@ -89,6 +103,7 @@ export function layout(p) {
   const navPath = p.navPath || p.path;
   const robots = PREVIEW || p.noindex ? '<meta name="robots" content="noindex">' : '';
   const hl = p.noindex ? '' : hreflangTags(url, p.hreflangNl || '') + '\n';
+  const boot = GA_ID ? consentBoot() : null;
   const html = `<!doctype html>
 <html lang="en">
 <head>
@@ -96,7 +111,7 @@ export function layout(p) {
 <meta name="viewport" content="width=device-width,initial-scale=1">
 ${p.path === '/' ? "<meta name='impact-site-verification' value='35fa02aa-9ecb-4229-ae1e-7f5c562867eb'>" : ''}
 ${p.path === '/' ? '<meta name="e08923fead07e26" content="c805cc3c2262098e1a99fce841da04b0" />' : ''}
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'${G.script}; style-src 'self' 'unsafe-inline'; img-src 'self' data:${G.img}; font-src 'self'; connect-src 'self'${G.connect}; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'${boot ? ' ' + boot.hashes : ''}${G.script}; style-src 'self' 'unsafe-inline'; img-src 'self' data:${G.img}; font-src 'self'; connect-src 'self'${G.connect}; base-uri 'self'; form-action 'self'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>${esc(p.title)}</title>
 <meta name="description" content="${esc(p.description)}">
@@ -111,8 +126,11 @@ ${p.article ? `<meta property="article:published_time" content="${p.article.date
 <link rel="preload" href="/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/inter-800.woff2" as="font" type="font/woff2" crossorigin>
 <style>${CSS}</style>
 ${ld.map((x) => `<script type="application/ld+json">${JSON.stringify(x).replace(/</g, '\\u003c')}</script>`).join('\n')}
+${boot ? boot.head : ''}
 </head>
 <body${GA_ID ? ` data-ga="${GA_ID}"` : ''}${BASE ? ` data-base="${BASE}"` : ''}>
+${boot ? consentDialog() : ''}
+${boot ? `<div id="page">${boot.inert}` : ''}
 <a class="skip" href="#content">Skip to content</a>
 ${PREVIEW ? '<p class="preview">Preview of SimracingMatch.com — not live yet</p>' : ''}
 <header class="site"><div class="wrap">
@@ -135,6 +153,7 @@ ${reportError(url)}
 
 <p class="fine">© 2026 ${SITE.name}. ${FOOTER_NOOT}</p>
 </div></footer>
+${boot ? '</div>' : ''}
 ${['/js/menu.js', ...(GA_ID ? ['/js/consent.js'] : []), ...(p.scripts || [])].map((s) => `<script type="module" src="${s}"></script>`).join('\n')}
 </body>
 </html>`;
