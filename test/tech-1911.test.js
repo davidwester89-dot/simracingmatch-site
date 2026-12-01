@@ -12,10 +12,17 @@ test('techronde 19-11: één inlink naar de P1X-vergelijking in een bestaande zi
 });
 // /blog/ volgt alleen de nieuwste publicatiedatum: vanaf wk48 (setup-cost, 26-11) 2026-11-26, nooit door deze update.
 // Wk48 (26-11): eigen bodywijziging (Forte-prijs + inlink setup-cost) tilt load-cell-pedals terecht naar 2026-11-26.
-test('techronde 19-11: load-cell-pedals draagt 2026-11-26 (wk48-lift); /blog/ tilt niet mee (volgt nieuwste post)', () => {
-  assert.match(h, /"datePublished":"2026-11-05","dateModified":"2026-11-26"/);
-  assert.match(h, /Updated <time datetime="2026-11-26">26 November 2026<\/time>/);
-  assert.ok(sm.includes('<loc>https://simracingmatch.com/blog/load-cell-pedals/</loc><lastmod>2026-11-26</lastmod>'));
+test('techronde 19-11: load-cell-pedals draagt 2026-12-02 (wk49-lift: antwoord + tabel); /blog/ tilt niet mee (volgt nieuwste post)', () => {
+  assert.match(h, /"datePublished":"2026-11-05","dateModified":"2026-12-02"/);
+  assert.match(h, /Updated <time datetime="2026-12-02">2 December 2026<\/time>/);
+  assert.ok(sm.includes('<loc>https://simracingmatch.com/blog/load-cell-pedals/</loc><lastmod>2026-12-02</lastmod>'));
   assert.ok(sm.includes('<loc>https://simracingmatch.com/blog/</loc><lastmod>2026-11-26</lastmod>'));
   assert.match(readFileSync('dist/blog/index.html', 'utf8'), /Updated <time datetime="2026-11-26">/);
+});
+// Wk49 (SEO-doel 1, push 2-12): direct antwoord bovenaan + tabel met fabrikantcijfers (th scope, scrollbare wrapper) + link naar de basevergelijking.
+test('wk49: load-cell-pedals heeft een direct antwoord, een spec-tabel en een link naar /wheel-bases/compare/', () => {
+  assert.match(h, /<p><strong>In short:<\/strong> load cell pedals measure how hard you press the brake/);
+  assert.match(h, /<div class="table-wrap" tabindex="0" role="region" aria-label="Table: Set"><table><thead><tr><th scope="col">Set<\/th>/);
+  assert.equal((h.match(/<th scope="row">/g) || []).length, 12);
+  assert.equal((h.match(/href="\/wheel-bases\/compare\/"/g) || []).length, 3); // 2 in nav/footer + 1 nieuw in de tekst
 });
