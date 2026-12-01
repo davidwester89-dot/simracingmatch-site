@@ -6,7 +6,7 @@ import { renderMarkdown } from './markdown.mjs';
 import { POST_IMAGES, figure } from './post-images.mjs';
 
 /** Reading time from the real word count (≈220 words per minute). */
-export const readMin = (md) => Math.max(1, Math.round(md.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').split(/\s+/).filter(Boolean).length / 220));
+export const readMin = (md) => Math.max(1, Math.round(md.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').split(/\s+/).filter((w) => w && !/^(\||-{3,})$/.test(w)).length / 220)); // table pipes/separators are not words
 
 const POSTS_DIR = join(dirname(fileURLToPath(import.meta.url)), 'posts');
 

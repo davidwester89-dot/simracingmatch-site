@@ -40,6 +40,13 @@ export function renderMarkdown(md, { afterH2, matchLive = MATCH_LIVE } = {}) {
       if (afterH2 && line.startsWith('## ')) { const extra = afterH2(t.trim()); if (extra) out.push(extra); }
       i++; continue;
     }
+    if (line.startsWith('|')) { // simple table: header row, separator row, body rows (first column = row header)
+      const rows = [];
+      while (i < lines.length && lines[i].startsWith('|')) { rows.push(lines[i].trim().replace(/^\||\|$/g, '').split('|').map((c) => c.trim())); i++; }
+      const [head, , ...body] = rows;
+      out.push(`<div class="table-wrap" tabindex="0" role="region" aria-label="Table: ${esc(head[0])}"><table><thead><tr>${head.map((c) => `<th scope="col">${inline(c)}</th>`).join('')}</tr></thead><tbody>${body.map((r) => `<tr>${r.map((c, k) => (k === 0 ? `<th scope="row">${inline(c)}</th>` : `<td>${inline(c)}</td>`)).join('')}</tr>`).join('')}</tbody></table></div>`);
+      continue;
+    }
     if (/^[-*] /.test(line)) {
       const items = [];
       while (i < lines.length && /^[-*] /.test(lines[i])) { items.push(`<li>${inline(lines[i].slice(2))}</li>`); i++; }
@@ -47,7 +54,7 @@ export function renderMarkdown(md, { afterH2, matchLive = MATCH_LIVE } = {}) {
       continue;
     }
     const para = [];
-    while (i < lines.length && lines[i].trim() && !/^#{1,3} /.test(lines[i]) && !/^[-*] /.test(lines[i])) { para.push(lines[i]); i++; }
+    while (i < lines.length && lines[i].trim() && !/^#{1,3} /.test(lines[i]) && !/^[-*] /.test(lines[i]) && !lines[i].startsWith('|')) { para.push(lines[i]); i++; }
     const text = para.join(' ');
     // A paragraph made only of internal links that starts with the setup match → CTA box.
     const only = [...text.matchAll(LINK_RE)];

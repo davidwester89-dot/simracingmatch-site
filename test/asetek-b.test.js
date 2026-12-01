@@ -42,7 +42,17 @@ const NA_WK48 = {
     .replace('<url><loc>https://simracingmatch.com/blog/sim-racing-setup-cost/</loc><lastmod>2026-11-26</lastmod></url>\n', '')
     .replace('<loc>https://simracingmatch.com/blog/</loc><lastmod>2026-11-26</lastmod>', '<loc>https://simracingmatch.com/blog/</loc><lastmod>2026-11-19</lastmod>'),
 };
-const naB = (f, s) => { const n = NA_WK48[f] ? NA_WK48[f](s) : s; return NA_B[f] ? NA_B[f](n) : n; };
+// Wk49 (na B, push 2-12): directe antwoordalinea + fabrikantentabel op load-cell-pedals, lift naar 2026-12-02. Exact terug naar de
+// stand van 26-11 (fragmenten in test/fixtures/wk49-loadcell-revert.json); de wijziging zelf wordt vastgepind in test/tech-1911.test.js.
+const WK49_FRAG = JSON.parse(readFileSync(new URL('./fixtures/wk49-loadcell-revert.json', import.meta.url), 'utf8'));
+const NA_WK49 = {
+  'dist/blog/load-cell-pedals/index.html': (s) => s
+    .replaceAll('2026-12-02', '2026-11-26')
+    .replace('2 December 2026', '26 November 2026')
+    .replace(WK49_FRAG.new, WK49_FRAG.old),
+  'dist/sitemap.xml': (s) => s.replace('<loc>https://simracingmatch.com/blog/load-cell-pedals/</loc><lastmod>2026-12-02</lastmod>', '<loc>https://simracingmatch.com/blog/load-cell-pedals/</loc><lastmod>2026-11-26</lastmod>'),
+};
+const naB = (f, s) => { const w = NA_WK49[f] ? NA_WK49[f](s) : s; const n = NA_WK48[f] ? NA_WK48[f](w) : w; return NA_B[f] ? NA_B[f](n) : n; };
 // Cookie wall (30 Nov 2026) is shared chrome plus the privacy cookie table. It is not an Asetek B content change.
 // Put the baseline <style> back and strip the wall so this byte check still catches anything outside the partner link.
 const WALL_JS = /(?:^|\/)js\/(?:lib\/)?consent\.js$/;

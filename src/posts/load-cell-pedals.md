@@ -3,12 +3,14 @@ slug: load-cell-pedals
 title: "Load cell pedals 2026: worth it? Sets and prices compared"
 description: "Which load cell pedals fit your wheel base, console and budget? Sets from Fanatec, Logitech G, Moza and more: brake force, PS5/Xbox/PC and price."
 datePublished: 2026-11-05
-dateModified: 2026-11-26
+dateModified: 2026-12-02
 updatedLine: true
 keyword: load cell pedals
 ---
 
 The brake pedal is the upgrade many sim racers make after their first wheel. Below: what a load cell pedal does, what the makers say it changes, and which sets fit your wheel base, console and budget. Every spec, platform and price below comes from the brands' own pages. Prices are the regular prices in euros; where a store showed a sale without an end date, we list the regular price.
+
+**In short:** load cell pedals measure how hard you press the brake, not how far the pedal moves. A force sensor (the load cell) turns your foot pressure into the brake signal, so you brake by pressure, as in a real car. Sets start at €149.99 and are made by Fanatec, Logitech G, Moza, Thrustmaster, Sim-Lab and Asetek.
 
 ## What is a load cell pedal?
 
@@ -31,18 +33,22 @@ No manufacturer publishes a lap time gain you can check, so we don't give one.
 
 Sets with a load cell brake from brands we already compare, alphabetical. "Brake force" is the manufacturer's own figure and wording.
 
-- **Asetek Racing Forte (brake + throttle):** "Max Brake Force: 180 kg at pedal plate". Platform: "PC", via "Single USB connection to PC". €487.05 incl. VAT (€402.52 excl. VAT).
-- **Fanatec CSL Pedals LC (3 pedals):** load cell sensitivity "approx. 10 kg minimum"; Fanatec gives no maximum. PC via USB or a Fanatec base; consoles through a Fanatec base. €179.90.
-- **Fanatec CSL Elite Pedals V2 (3 pedals):** "Up to 90 kg measured foot force on pedal plate". €299.95.
-- **Fanatec ClubSport Pedals V3 (3 pedals):** "custom made 90 kg load cell sensor". €329.95.
-- **Fanatec Podium Pedals Sport (2 pedals):** load cell "calibrated for 150 kg at the pedal plate". €599.95.
-- **Logitech G RS Pedals (brake + gas):** "75 kg Load Cell". €149.99.
-- **Logitech G PRO Racing Pedals (3 pedals):** "100kg Load Cell". €369.99.
-- **Moza SRP2 (brake + throttle):** "Load Cell Range: 0–100 kg". €159.00.
-- **Moza CRP2 (brake + throttle):** "Load Cell Sensor Range: 0–200kg". €449.00.
-- **Sim-Lab XP1:** "200 kg loadcell design, delivering up to 100 kg of brake pedal pressure". €399.00 for throttle + brake, €549.00 with clutch. Sim-Lab's page lists no console support.
-- **Thrustmaster Raceline Pedals III LC (3 pedals):** "a capacity of 220 lb / 100 kg". €219.99.
-- **Thrustmaster Raceline LC Upgrade:** the same load cell brake as a kit for the Raceline Pedals LTE (€89.99) or Raceline Pedals III (€129.99). €139.99, out of stock on 6 November.
+| Set | Brand | Max brake force (maker's figure) | Platform | Price |
+| --- | --- | --- | --- | --- |
+| Racing Forte (brake + throttle) | Asetek | "Max Brake Force: 180 kg at pedal plate" | PC, via "Single USB connection to PC" | €487.05 incl. VAT (€402.52 excl. VAT) |
+| CSL Pedals LC (3 pedals) | Fanatec | Load cell sensitivity "approx. 10 kg minimum"; no maximum given | PC via USB or a Fanatec base; consoles through a Fanatec base | €179.90 |
+| CSL Elite Pedals V2 (3 pedals) | Fanatec | "Up to 90 kg measured foot force on pedal plate" | PC; PS4/PS5 via a PlayStation-licensed Fanatec base | €299.95 |
+| ClubSport Pedals V3 (3 pedals) | Fanatec | "custom made 90 kg load cell sensor" | PC via USB; not on consoles via direct USB | €329.95 |
+| Podium Pedals Sport (2 pedals) | Fanatec | Load cell "calibrated for 150 kg at the pedal plate" | Not listed | €599.95 |
+| RS Pedals (brake + gas) | Logitech G | "75 kg Load Cell" | PC; consoles via a compatible Logitech G wheel | €149.99 |
+| PRO Racing Pedals (3 pedals) | Logitech G | "100kg Load Cell" | PC; consoles via a compatible Logitech G wheel | €369.99 |
+| SRP2 (brake + throttle) | Moza | "Load Cell Range: 0–100 kg" | PC; no PS5 listed | €159.00 |
+| CRP2 (brake + throttle) | Moza | "Load Cell Sensor Range: 0–200kg" | "PC and Xbox systems" | €449.00 |
+| XP1 | Sim-Lab | "200 kg loadcell design, delivering up to 100 kg of brake pedal pressure" | No console support listed | €399.00 throttle + brake, €549.00 with clutch |
+| Raceline Pedals III LC (3 pedals) | Thrustmaster | "a capacity of 220 lb / 100 kg" | PS5 with Thrustmaster Force Feedback bases | €219.99 |
+| Raceline LC Upgrade | Thrustmaster | Same load cell brake, as a kit for Raceline Pedals LTE (€89.99) or Raceline Pedals III (€129.99) | PS5 with Thrustmaster Force Feedback bases | €139.99, out of stock on 6 November |
+
+Every figure links back to the maker's page in the sources below. Need to know what your wheel base supports first? The [wheel base comparison](/wheel-bases/compare/) lists platforms for six brands.
 
 ## Which pedals work with your wheel base and console?
 
