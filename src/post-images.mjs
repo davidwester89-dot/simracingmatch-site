@@ -1,14 +1,14 @@
 /**
  * Photos for blog posts + licence record (one entry per image).
  * Only photos that show real sim racing hardware (wheel, pedals, rig, cockpit): manufacturer/event press
- * photos whose press page explicitly allows editorial use, else free-licence photos (Wikimedia Commons,
+ * photos from their own press release or press page (licence 'Press image', no credit line), else free-licence photos (Wikimedia Commons,
  * Unsplash, Pexels). No generic mood stock, no generated product images, no standalone logos. Captions must say what the photo really shows; a photo of a
  * different product than the one in the section says so. All files: src/assets/img/blog/*.webp,
- * cropped + resized by us (CC BY/BY-SA: "cropped" noted in the caption).
+ * cropped + resized by us. Since 1-12-2026 (Dave) no CC BY/BY-SA photos and no photo-credit lines:
+ * CC photos were replaced by manufacturer press images; Pexels needs no attribution.
  * Keys of `sections` are the exact H2 text in the post. Sections without a usable licensed photo
  * are listed in `noPhoto` (documentation only).
- * Non-Wikimedia photos record `site` (e.g. 'Pexels'; licence 'Pexels License', no attribution required,
- * credited anyway); the credit line then names that site instead of Wikimedia Commons.
+ * Every photo records author/licence/site/source here (documentation only, not rendered).
  */
 const L = {
   'CC BY-SA 4.0': 'https://creativecommons.org/licenses/by-sa/4.0/',
@@ -30,25 +30,25 @@ export const POST_IMAGES = {
     }),
     sections: {
       'Why PS5 sim racers had fewer direct drive options': img({
-        file: 'ps5-logitech-g923-wheel-playstation', height: 1067,
-        alt: 'Logitech G923 steering wheel, PlayStation version, with PlayStation buttons on the hub',
+        file: 'ps5-logitech-g923-playstation-press', height: 1067,
+        alt: 'Logitech G923 steering wheel, PlayStation version, front view with PlayStation buttons on the hub',
         caption: 'The PlayStation version of the Logitech G923 has PlayStation buttons on the hub. It is a gear-driven wheel, not direct drive.',
-        author: 'FreeMediaKid!', licence: 'CC BY 4.0',
-        source: 'https://commons.wikimedia.org/wiki/File:Logitech_G923_(PlayStation_variant)_wheel,_front.jpg',
+        author: 'Logitech G', licence: 'Press image', site: 'Logitech press',
+        source: 'https://press.logitech.eu/de-de/logitech-g-bringt-mit-trueforce-lenkrad-ultrarealistische-rennsimulation-auf-playstation4-playstation5-und-pc/',
       }),
       "Moza R5S Pro and R16S Ultra: Moza's first PS5 bases": img({
-        file: 'ps5-moza-ks-wheel',
-        alt: 'Moza KS steering wheel with buttons, rotary knobs and a colour rev-light ring',
-        caption: 'A Moza KS steering wheel. This is an existing Moza wheel, not one of the new PS5 products, which Moza has not yet priced.',
-        author: 'TaurusEmerald', licence: 'CC BY-SA 4.0',
-        source: 'https://commons.wikimedia.org/wiki/File:MOZA_KS_Racing_Steering_Wheel_Controller.jpg',
+        file: 'ps5-moza-ps5-lineup-press', height: 675,
+        alt: 'MOZA Racing PS5 line-up: two direct drive wheel bases, two steering wheels and a pedal set, with the PlayStation Official Licensed Product badge',
+        caption: 'Official MOZA image of its first PS5 line-up, with the new wheel bases, steering wheels and pedals.',
+        author: 'MOZA Racing', licence: 'Press image', site: 'MOZA Racing news',
+        source: 'https://mozaracing.com/blogs/news/moza-tgs-2026',
       }),
       'Thrustmaster T-GT III: €699.99, sales from 3 December': img({
-        file: 'ps5-thrustmaster-tx-wheel',
-        alt: 'Thrustmaster TX Racing Wheel Leather Edition clamped to a desk',
-        caption: 'An earlier Thrustmaster wheel, the TX Racing Wheel Leather Edition. It is not the T-GT III.',
-        author: 'Asmoth', licence: 'CC BY-SA 4.0',
-        source: 'https://commons.wikimedia.org/wiki/File:Thrustmaster_TX_Racing_Wheel_Leather_edition_-_front.jpg',
+        file: 'ps5-thrustmaster-t-gt-iii-press', height: 675,
+        alt: 'Thrustmaster T-GT III: T-GT steering wheel with the Gran Turismo emblem on the Direct Axial Drive wheel base',
+        caption: 'The Thrustmaster T-GT III: the T-GT wheel on the new Direct Axial Drive base. Official image from Thrustmaster.',
+        author: 'Thrustmaster', licence: 'Press image', site: 'Thrustmaster press',
+        source: 'https://www.thrustmaster.com/en-us/t-gt-iii/',
       }),
       'How to choose: torque, platform, budget, space': img({
         file: 'ps5-sim-racing-shifter-knob',
@@ -103,11 +103,11 @@ export const POST_IMAGES = {
     }),
     sections: {
       "Moza brings direct drive to PS5 (R5S Pro, R16S Ultra)": img({
-        file: 'ps5-moza-ks-wheel',
-        alt: 'Moza KS steering wheel with buttons, rotary knobs and a colour rev-light ring',
-        caption: 'A Moza KS steering wheel. This is an existing Moza wheel, not one of the new PS5 products, which Moza has not yet priced.',
-        author: 'TaurusEmerald', licence: 'CC BY-SA 4.0',
-        source: 'https://commons.wikimedia.org/wiki/File:MOZA_KS_Racing_Steering_Wheel_Controller.jpg',
+        file: 'ps5-moza-ps5-lineup-press', height: 675,
+        alt: 'MOZA Racing PS5 line-up: two direct drive wheel bases, two steering wheels and a pedal set, with the PlayStation Official Licensed Product badge',
+        caption: 'Official MOZA image of its first PS5 line-up, with the new wheel bases, steering wheels and pedals.',
+        author: 'MOZA Racing', licence: 'Press image', site: 'MOZA Racing news',
+        source: 'https://mozaracing.com/blogs/news/moza-tgs-2026',
       }),
       'Fanatec Project Obsidian and Trak Racer': img({
         file: 'expo-sim-racing-cockpits-row',
@@ -124,7 +124,7 @@ export const POST_IMAGES = {
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const src = (im, w) => `/img/blog/${im.file}${w === im.widths[0] ? '' : `-${w}`}.webp`;
 
-/** <figure> for one image. Geen bronregel onder de foto (Dave 1-12-2026); CC-naamsvermelding staat in creditsList onderaan. Hero: eager + fetchpriority=high (LCP); others lazy. */
+/** <figure> for one image. Geen bronregel onder de foto (Dave 1-12-2026); Hero: eager + fetchpriority=high (LCP); others lazy. */
 export function figure(im, { hero = false } = {}) {
   const srcset = [...im.widths].reverse().map((w) => `${src(im, w)} ${w}w`).join(', ');
   const sizes = im.portrait ? '(max-width: 520px) 100vw, 420px' : '(max-width: 760px) 100vw, 704px';
@@ -132,8 +132,3 @@ export function figure(im, { hero = false } = {}) {
   return `<figure class="post-fig${hero ? ' post-hero' : ''}${im.portrait ? ' post-fig-portrait' : ''}"><img src="${src(im, im.widths[0])}" srcset="${srcset}" sizes="${sizes}" width="${im.width}" height="${im.height}" alt="${esc(im.alt)}" ${load}><figcaption>${esc(im.caption)}</figcaption></figure>`;
 }
 
-/** Photo credits list for the bottom of a post. */
-export function creditsList(set) {
-  const all = [set.hero, ...Object.values(set.sections)].filter((im) => im && !im.own);
-  return `<h2 class="src-h">Photo credits</h2><ul class="credits">${all.map((im) => `<li>${esc(im.alt)}: ${esc(im.author)}, <a href="${esc(im.source)}" rel="noopener">${esc(im.site || 'Wikimedia Commons')}</a>, <a href="${esc(im.licenceUrl)}" rel="noopener license">${esc(im.licence)}</a>${im.licence === 'CC0' ? '' : ', cropped'}</li>`).join('')}</ul>`;
-}

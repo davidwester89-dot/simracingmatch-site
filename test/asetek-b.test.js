@@ -1,3 +1,4 @@
+import { POST_IMAGES } from '../src/post-images.mjs';
 // Asetek B-tekstlinks (GB2 18-11-2026, MM-OK via Partnermanager): partnerlink op een bestaand woord, eerste vermelding in p/li per H2,
 // niet in koppen/FAQ/schema/bronnen/tabellen, zichtbaar label, rel sponsored, data-vendor + data-pos. Geen nieuwe tekst, geen datumlift:
 // de hele build is byte-gelijk aan de stand vóór B (PRE_B) zodra de B-links terug het woord zijn.
@@ -129,22 +130,25 @@ test('Asetek B: geen sponsored link in h1-h6, FAQ of schema; per H2 max. 1 op de
 
 const zonderCrop = (s) => s.replace(/<\/a>, cropped<\/li>/g, '</a></li>');
 const zonderCredit = (s) => s.replace(/ <span class="credit">[\s\S]*?<\/span><\/figcaption>/g, '</figcaption>');
+// Dave 1-12-2026: CC-foto's vervangen door fabrikantfoto's en 'Photo credits' weg; foto's zelf vallen buiten deze B-vergelijking.
+const zonderFoto = (s) => s.replace(/<figure class="post-fig[\s\S]*?<\/figure>/g, '‹fig›').replace(/<h2 class="src-h">Photo credits<\/h2><ul class="credits">[\s\S]*?<\/ul>/g, '');
+const FOTO = /[\\/]img[\\/]blog[\\/]/;
 test('Asetek B: alleen bestaande woorden; build byte-gelijk aan de stand vóór B na het terugzetten van de B-links (ranking, datums, tabellen, bronnen)', (t) => {
   build();
   const b = basis(); if (!b) { t.skip(`${PRE_B} niet in deze clone`); return; }
   let metB = 0;
   for (const f of walk('dist')) {
-    if (f === WK48 || WALL_JS.test(f)) continue;
+    if (f === WK48 || WALL_JS.test(f) || FOTO.test(f)) continue;
     const o = join(b, 'dist', relative('dist', f));
     assert.ok(existsSync(o), `nieuw bestand ${f}`);
-    const x = Buffer.from(zonderCrop(readFileSync(f, 'utf8'))), y = Buffer.from(zonderCrop(zonderCredit(readFileSync(o, 'utf8')))); // bronregel onder foto's weg (Dave 1-12-2026)
+    const x = Buffer.from(zonderFoto(zonderCrop(readFileSync(f, 'utf8')))), y = Buffer.from(zonderFoto(zonderCrop(zonderCredit(readFileSync(o, 'utf8'))))); // bronregel onder foto's weg (Dave 1-12-2026)
     if (x.equals(y)) continue;
     const xs = stripNet(zonderWall(naB(f, x.toString('utf8')), y.toString('utf8')));
     if (xs === y.toString('utf8')) continue;
     assert.equal(zonderB(xs), y.toString('utf8'), `${f}: wijkt af buiten de B-linkmarkup`);
     metB++;
   }
-  for (const f of walk(join(b, 'dist'))) assert.ok(existsSync(join('dist', relative(join(b, 'dist'), f))), `weg: ${f}`);
+  for (const f of walk(join(b, 'dist'))) if (!FOTO.test(f)) assert.ok(existsSync(join('dist', relative(join(b, 'dist'), f))), `weg: ${f}`);
   assert.ok(metB > 0);
 });
 
@@ -198,15 +202,16 @@ test('Asetek B: exact 7 links op 3 bestaande pagina\'s, nergens anders (ook niet
   assert.deepEqual(echt, VERWACHT);
 });
 
-test('CC-fotocredits: elke CC BY/BY-SA-foto heeft auteur, bronlink, licentielink en cropped (SC 1-12-2026)', () => {
+test('Geen CC-foto\'s en geen Photo credits meer: alleen fabrikant-persbeeld of Pexels (Dave 1-12-2026)', () => {
   build();
   let n = 0;
   for (const f of walk('dist').filter((f) => f.endsWith('.html'))) {
-    const h = readFileSync(f, 'utf8'); const ul = h.match(/<ul class="credits">([\s\S]*?)<\/ul>/); if (!ul) continue;
-    for (const li of ul[1].match(/<li>[\s\S]*?<\/li>/g) || []) {
-      if (!/CC BY/.test(li)) continue; n++;
-      assert.match(li, /^<li>[^<]+: [^<,]+, <a href="https:\/\/[^"]+" rel="noopener">[^<]+<\/a>, <a href="https:\/\/creativecommons\.org\/[^"]+" rel="noopener license">CC BY[^<]*<\/a>, cropped<\/li>$/, `${f}: ${li}`);
-    }
+    const h = readFileSync(f, 'utf8');
+    assert.doesNotMatch(h, /Photo credits|class="credits"|creativecommons\.org|commons\.wikimedia\.org/, f);
+    n += (h.match(/<figure class="post-fig/g) || []).length;
   }
-  assert.ok(n >= 3, `CC BY-credits gevonden: ${n}`);
+  assert.ok(n >= 9, `foto's gevonden: ${n}`);
+  const fotos = Object.values(POST_IMAGES).flatMap((p) => [p.hero, ...Object.values(p.sections)]);
+  for (const im of fotos) assert.ok(['Press image', 'Pexels License'].includes(im.licence), `${im.file}: ${im.licence}`);
+  assert.equal(fotos.filter((im) => im.licence === 'Press image').length, 4);
 });

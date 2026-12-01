@@ -136,10 +136,10 @@ export function bodyFingerprint(html, cfg = {}) {
     .replace(/<!--[\s\S]*?-->/g, ' ')
     .replace(/<(script|style|noscript|template)\b[\s\S]*?<\/\1>/gi, ' ')
     .replace(/<time\b[^>]*>[\s\S]*?<\/time>/gi, ' ‹datum› ')
-    .replace(/<ul class="credits">[\s\S]*?<\/ul>/gi, ' ‹fotocredits› ') // fotocredits onderaan = fotowijziging, geen bodywijziging
+    .replace(/(?:<h2 class="src-h">Photo credits<\/h2>)?<ul class="credits">[\s\S]*?<\/ul>/gi, ' ') // fotocredits onderaan = fotowijziging, geen bodywijziging
     .replace(/<figcaption\b[^>]*>[\s\S]*?<\/figcaption>/gi, ' ') // GB/Dave 1-12-2026: foto- en captionwijzigingen zijn geen bodywijziging
     .replace(/<(span|div|figure)\b[^>]*class="[^"]*(?:wordmark|logo)[^"]*"[^>]*>[^<]*<\/\1>/gi, ' ') // logo-of-woordmerkvervanger
-    .replace(/<(img|source)\b[^>]*>/gi, (t) => isLogoImg(t) ? ' ' : ` [img ${(t.match(/\salt="([^"]*)"/i) || [, ''])[1]}] `)
+    .replace(/<(img|source)\b[^>]*>/gi, (t) => isLogoImg(t) ? ' ' : ' [img] ') // foto (src/alt) wisselen = geen bodywijziging (Dave 1-12-2026)
     .replace(/<a\b[^>]*?\shref="([^"]*)"[^>]*>/gi, ' [→$1] ')
     .replace(/<[^>]+>/g, ' ');
   return stripPageDates(decode(b).replace(/\s+/g, ' ')).replace(/\s+/g, ' ').trim();
