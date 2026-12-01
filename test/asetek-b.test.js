@@ -127,6 +127,7 @@ test('Asetek B: geen sponsored link in h1-h6, FAQ of schema; per H2 max. 1 op de
   assert.deepEqual(fout, []);
 });
 
+const zonderCredit = (s) => s.replace(/ <span class="credit">[\s\S]*?<\/span><\/figcaption>/g, '</figcaption>');
 test('Asetek B: alleen bestaande woorden; build byte-gelijk aan de stand vóór B na het terugzetten van de B-links (ranking, datums, tabellen, bronnen)', (t) => {
   build();
   const b = basis(); if (!b) { t.skip(`${PRE_B} niet in deze clone`); return; }
@@ -135,7 +136,7 @@ test('Asetek B: alleen bestaande woorden; build byte-gelijk aan de stand vóór 
     if (f === WK48 || WALL_JS.test(f)) continue;
     const o = join(b, 'dist', relative('dist', f));
     assert.ok(existsSync(o), `nieuw bestand ${f}`);
-    const x = readFileSync(f), y = readFileSync(o);
+    const x = readFileSync(f), y = Buffer.from(zonderCredit(readFileSync(o, 'utf8'))); // bronregel onder foto's weg (Dave 1-12-2026)
     if (x.equals(y)) continue;
     const xs = stripNet(zonderWall(naB(f, x.toString('utf8')), y.toString('utf8')));
     if (xs === y.toString('utf8')) continue;

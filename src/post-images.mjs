@@ -124,13 +124,12 @@ export const POST_IMAGES = {
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const src = (im, w) => `/img/blog/${im.file}${w === im.widths[0] ? '' : `-${w}`}.webp`;
 
-/** <figure> for one image. Hero: eager + fetchpriority=high (LCP); others lazy. */
+/** <figure> for one image. Geen bronregel onder de foto (Dave 1-12-2026); CC-naamsvermelding staat in creditsList onderaan. Hero: eager + fetchpriority=high (LCP); others lazy. */
 export function figure(im, { hero = false } = {}) {
   const srcset = [...im.widths].reverse().map((w) => `${src(im, w)} ${w}w`).join(', ');
   const sizes = im.portrait ? '(max-width: 520px) 100vw, 420px' : '(max-width: 760px) 100vw, 704px';
   const load = hero ? 'fetchpriority="high" decoding="async"' : 'loading="lazy" decoding="async"';
-  const credit = im.own ? '' : `Photo: ${esc(im.author)}, <a href="${esc(im.source)}" rel="noopener">${esc(im.site || 'Wikimedia Commons')}</a>, <a href="${esc(im.licenceUrl)}" rel="noopener license">${esc(im.licence)}</a>${im.licence === 'CC0' ? '' : ', cropped'}`;
-  return `<figure class="post-fig${hero ? ' post-hero' : ''}${im.portrait ? ' post-fig-portrait' : ''}"><img src="${src(im, im.widths[0])}" srcset="${srcset}" sizes="${sizes}" width="${im.width}" height="${im.height}" alt="${esc(im.alt)}" ${load}><figcaption>${esc(im.caption)} <span class="credit">${credit}</span></figcaption></figure>`;
+  return `<figure class="post-fig${hero ? ' post-hero' : ''}${im.portrait ? ' post-fig-portrait' : ''}"><img src="${src(im, im.widths[0])}" srcset="${srcset}" sizes="${sizes}" width="${im.width}" height="${im.height}" alt="${esc(im.alt)}" ${load}><figcaption>${esc(im.caption)}</figcaption></figure>`;
 }
 
 /** Photo credits list for the bottom of a post. */
