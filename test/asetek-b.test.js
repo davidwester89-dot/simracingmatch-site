@@ -127,6 +127,7 @@ test('Asetek B: geen sponsored link in h1-h6, FAQ of schema; per H2 max. 1 op de
   assert.deepEqual(fout, []);
 });
 
+const zonderCrop = (s) => s.replace(/<\/a>, cropped<\/li>/g, '</a></li>');
 const zonderCredit = (s) => s.replace(/ <span class="credit">[\s\S]*?<\/span><\/figcaption>/g, '</figcaption>');
 test('Asetek B: alleen bestaande woorden; build byte-gelijk aan de stand vóór B na het terugzetten van de B-links (ranking, datums, tabellen, bronnen)', (t) => {
   build();
@@ -136,7 +137,7 @@ test('Asetek B: alleen bestaande woorden; build byte-gelijk aan de stand vóór 
     if (f === WK48 || WALL_JS.test(f)) continue;
     const o = join(b, 'dist', relative('dist', f));
     assert.ok(existsSync(o), `nieuw bestand ${f}`);
-    const x = readFileSync(f), y = Buffer.from(zonderCredit(readFileSync(o, 'utf8'))); // bronregel onder foto's weg (Dave 1-12-2026)
+    const x = Buffer.from(zonderCrop(readFileSync(f, 'utf8'))), y = Buffer.from(zonderCrop(zonderCredit(readFileSync(o, 'utf8')))); // bronregel onder foto's weg (Dave 1-12-2026)
     if (x.equals(y)) continue;
     const xs = stripNet(zonderWall(naB(f, x.toString('utf8')), y.toString('utf8')));
     if (xs === y.toString('utf8')) continue;
@@ -195,4 +196,17 @@ test('Asetek B: exact 7 links op 3 bestaande pagina\'s, nergens anders (ook niet
     if (n) echt[relative('dist', f)] = (readFileSync(f, 'utf8').match(/data-pos="mid"/g) || []).length;
   }
   assert.deepEqual(echt, VERWACHT);
+});
+
+test('CC-fotocredits: elke CC BY/BY-SA-foto heeft auteur, bronlink, licentielink en cropped (SC 1-12-2026)', () => {
+  build();
+  let n = 0;
+  for (const f of walk('dist').filter((f) => f.endsWith('.html'))) {
+    const h = readFileSync(f, 'utf8'); const ul = h.match(/<ul class="credits">([\s\S]*?)<\/ul>/); if (!ul) continue;
+    for (const li of ul[1].match(/<li>[\s\S]*?<\/li>/g) || []) {
+      if (!/CC BY/.test(li)) continue; n++;
+      assert.match(li, /^<li>[^<]+: [^<,]+, <a href="https:\/\/[^"]+" rel="noopener">[^<]+<\/a>, <a href="https:\/\/creativecommons\.org\/[^"]+" rel="noopener license">CC BY[^<]*<\/a>, cropped<\/li>$/, `${f}: ${li}`);
+    }
+  }
+  assert.ok(n >= 3, `CC BY-credits gevonden: ${n}`);
 });

@@ -135,5 +135,5 @@ export function figure(im, { hero = false } = {}) {
 /** Photo credits list for the bottom of a post. */
 export function creditsList(set) {
   const all = [set.hero, ...Object.values(set.sections)].filter((im) => im && !im.own);
-  return `<h2 class="src-h">Photo credits</h2><ul class="credits">${all.map((im) => `<li>${esc(im.alt)}: ${esc(im.author)}, <a href="${esc(im.source)}" rel="noopener">${esc(im.site || 'Wikimedia Commons')}</a>, <a href="${esc(im.licenceUrl)}" rel="noopener license">${esc(im.licence)}</a></li>`).join('')}</ul>`;
+  return `<h2 class="src-h">Photo credits</h2><ul class="credits">${all.map((im) => `<li>${esc(im.alt)}: ${esc(im.author)}, <a href="${esc(im.source)}" rel="noopener">${esc(im.site || 'Wikimedia Commons')}</a>, <a href="${esc(im.licenceUrl)}" rel="noopener license">${esc(im.licence)}</a>${im.licence === 'CC0' ? '' : ', cropped'}</li>`).join('')}</ul>`;
 }
