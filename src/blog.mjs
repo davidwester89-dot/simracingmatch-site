@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { SITE, esc, ORG, AUTHOR, fmtDate, MATCH_CTA } from './layout.mjs';
 import { renderMarkdown } from './markdown.mjs';
 import { POST_IMAGES, figure } from './post-images.mjs';
+import { amazonBlok } from './lib/partnerlinks.js';
 
 /** Reading time from the real word count (≈220 words per minute). */
 export const readMin = (md) => Math.max(1, Math.round(md.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').split(/\s+/).filter((w) => w && !/^(\||-{3,})$/.test(w)).length / 220)); // table pipes/separators are not words
@@ -76,6 +77,7 @@ export function blogPostPages(posts) {
     const used = new Set();
     const html = renderMarkdown(p.body, imgs ? { afterH2: (t) => { const im = imgs.sections[t]; if (!im) return ''; used.add(t); return figure(im); } } : {});
     if (imgs) for (const k of Object.keys(imgs.sections)) if (!used.has(k)) throw new Error(`${p.slug}: no H2 "${k}" for its photo`);
+    const htmlA = html.replace(/<p>\{\{amazon:([A-Z0-9,]+)\}\}<\/p>/g, (_, a) => amazonBlok(a.split(','), 'blog_amazon')); // {{amazon:ASIN,ASIN}} on its own line
     const hero = imgs?.hero ? figure(imgs.hero, { hero: true }) : '';
     return {
       path,
@@ -106,7 +108,7 @@ export function blogPostPages(posts) {
       }],
       body: `<article class="article-body prose"><header class="article-head"><p class="meta"><span class="kicker">Blog</span><time datetime="${p.datePublished}">${fmtDate(p.datePublished)}</time>${p.dateModified !== p.datePublished || p.updatedLine === 'true' ? ` · Updated <time datetime="${p.dateModified}">${fmtDate(p.dateModified)}</time>` : ''} · ${readMin(p.body)} min read</p><h1>${esc(p.title.replace(/\s*\|\s*SimracingMatch\s*$/i, ''))}</h1>
 <p class="src author">By ${SITE.owner}</p></header>
-${hero}${html}
+${hero}${htmlA}
 </article>`,
     };
   });

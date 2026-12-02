@@ -7,4 +7,6 @@ export const STIJL_PADEN = new Set([
 export const revisieDatum = (pad, vorige) => STIJL_PADEN.has(pad) ? '2026-11-18' : vorige;
 // Golf 3 (AEO/CRO, push 2-12-2026): directe antwoorden + FAQ, lift naar 2026-12-02.
 export const G3_PADEN_TEST = new Set(['/wheel-bases/how-much-torque/', '/wheel-bases/moza-vs-fanatec/']);
-export const g3Datum = (pad, vorige) => G3_PADEN_TEST.has(pad) ? '2026-12-02' : vorige;
+// Amazon.nl-productlinks 2-12: ps5-post krijgt eigen bodywijziging.
+export const AMAZON_PADEN_TEST = new Set(['/blog/ps5-direct-drive-wheels-2026/']);
+export const g3Datum = (pad, vorige) => G3_PADEN_TEST.has(pad) || AMAZON_PADEN_TEST.has(pad) ? '2026-12-02' : vorige;

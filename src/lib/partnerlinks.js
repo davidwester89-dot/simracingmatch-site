@@ -117,3 +117,25 @@ export function partnerNoten(html, opts) {
   for (const b of partnerBlokken(html, opts)) if (b.partner && !html.startsWith(NOOT_HTML, b.end)) { out += html.slice(i, b.end) + NOOT_HTML; i = b.end; }
   return out + html.slice(i);
 }
+
+// Amazon.nl (Amazon Associates, store ID matchcheck-21, 2 Dec 2026). Only products listed on amazon.nl (ASIN checked),
+// no Amazon prices or images (API only). Amazon is the Dutch store: the block says so for visitors from abroad.
+// Never affects the match or ranking. The links sit in <p class="out">, so partnerNoten() adds the usual partner note right after it.
+export const AMAZON_TAG = 'matchcheck-21';
+export const AMAZON_NOOT = 'As an Amazon Associate we earn from qualifying purchases.';
+export const AMAZON = {
+  B0F94B7PTB: 'Fanatec Gran Turismo DD Pro (base and pedals)',
+  B0FKGV88JX: 'Logitech G RS50 System',
+  B0F94F27XV: 'Fanatec CSL Elite Pedals V2',
+  B0FKGWRQ29: 'Logitech G RS Pedals',
+  B07W5JKTTH: 'Logitech G PRO Racing Pedals',
+  B0FKGDN7H6: 'Moza CRP2',
+  B0G3PW11ZD: 'Thrustmaster Raceline Pedals III LC',
+}; // all checked on amazon.nl 2 Dec 2026 (in stock)
+export const amazonUrl = (asin) => `https://www.amazon.nl/dp/${asin}?tag=${AMAZON_TAG}`;
+/** Block with amazon.nl product links (rel sponsored nofollow) and the required Amazon sentence. */
+export function amazonBlok(asins, pos) {
+  for (const a of asins) if (!AMAZON[a]) throw new Error('Unknown ASIN ' + a);
+  const links = asins.map((a) => `<a href="${amazonUrl(a)}" rel="sponsored nofollow noopener" target="_blank" data-vendor="amazon" data-pos="${pos}" data-cta="outbound">${AMAZON[a]}</a>`).join(' · ');
+  return `<div class="amz"><p class="out"><strong>On Amazon.nl (Dutch store):</strong> ${links}</p><p class="pnoot">${AMAZON_NOOT}</p></div>`;
+}

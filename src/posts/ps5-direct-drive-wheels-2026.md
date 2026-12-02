@@ -3,7 +3,7 @@ slug: ps5-direct-drive-wheels-2026
 title: "PS5 Direct Drive Wheels 2026: What Works and What's Coming"
 description: "Which direct drive wheels work on PS5? Licensed bases you can buy today, Thrustmaster's T-GT III from 3 December and Moza's bases awaiting Sony approval."
 datePublished: 2026-10-19
-dateModified: 2026-11-11
+dateModified: 2026-12-02
 keyword: ps5 direct drive wheel
 ---
 
@@ -59,6 +59,8 @@ These bases are on sale now and are listed by their makers as PlayStation-compat
 - **Fanatec Gran Turismo DD Pro Wheel Base (8 Nm):** officially licensed for PS5 and PS4, also works on PC. Includes the Boost Kit 180 for 8 Nm peak torque. €499.95 for the base alone.
 - **Fanatec ClubSport DD+ (18 Nm):** officially licensed for PS5 and PS4, also works on PC. 18 Nm holding torque. €799.95 for the base alone.
 - **Logitech G RS50 System (8 Nm):** RS50 base, wheel hub and round wheel for PlayStation and PC. Pairing the Logitech PlayStation base with the RS Wheel Hub for Xbox also gives you Xbox. Listed at £519.99 to £599.99 on Logitech G's UK store, depending on the version.
+
+{{amazon:B0F94B7PTB,B0FKGV88JX}}
 
 Remember that a base alone needs a steering wheel and pedals. A bundle is often the easier start.
 

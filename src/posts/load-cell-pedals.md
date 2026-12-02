@@ -76,6 +76,8 @@ By budget, using the prices above (for a full rig with base, wheel and cockpit, 
 
 By platform: on PS5 and Xbox, choose pedals from the brand of your wheel base. On PC, you are free to mix brands. Thrustmaster calls its T-GT III bundle for PS5 "the first to natively integrate a load-cell pedal set" (€699.99, from 3 December). Want torque advice for the base too? See [how much torque you need](/wheel-bases/how-much-torque/) and [direct drive vs belt](/wheel-bases/direct-drive-vs-belt/).
 
+{{amazon:B0F94F27XV,B0FKGWRQ29,B07W5JKTTH,B0FKGDN7H6,B0G3PW11ZD}}
+
 [Find your setup](/#setup-match) · [More articles on the blog](/blog/)
 
 ## Sources

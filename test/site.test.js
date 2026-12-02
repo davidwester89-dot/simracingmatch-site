@@ -154,11 +154,12 @@ test('build (production theme A): pages, sitemap, CNAME, English, tracking hooks
   {
     const ps5 = readFileSync('dist/blog/ps5-direct-drive-wheels-2026/index.html', 'utf8');
     assert.equal((ps5.match(/ref=simracingmatch/g) || []).length, 0, 'PS5 page: no Moza partner ref');
-    assert.doesNotMatch(ps5, /rel="[^"]*\bsponsored\b/, 'PS5 page: no sponsored links');
+    // 2-12: only the Amazon.nl block may carry sponsored links on this page (no Moza or other partner refs).
+    for (const a of ps5.match(/<a [^>]*rel="[^"]*\bsponsored\b[^>]*>/g) || []) assert.match(a, /href="https:\/\/www\.amazon\.nl\/dp\/[A-Z0-9]{10}\?tag=matchcheck-21"/, 'PS5 page: only Amazon sponsored links');
     assert.match(ps5, /href="https:\/\/eu\.mozaracing\.com\/blogs\/news\/moza-tgs-2026" rel="noopener">Moza Racing: PS5 racing wheels at TGS 2026<\/a>/);
     assert.doesNotMatch(ps5, /moza-tgs-2026"[^>]*(data-vendor|data-cta)/);
     assert.doesNotMatch(ps5, /<span class="partner">\s*Partner link/i);
-    assert.doesNotMatch(ps5, /<p class="pnoot">/, 'PS5 page: no partner note without partner links');
+    assert.doesNotMatch(ps5.replace(/<div class="amz">[\s\S]*?<\/div>/, ''), /<p class="pnoot">/, 'PS5 page: partner note only in the Amazon block');
   }
 });
 

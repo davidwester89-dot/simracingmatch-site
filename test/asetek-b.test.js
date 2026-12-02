@@ -66,7 +66,10 @@ const G3_0212 = new Set(['dist/wheel-bases/how-much-torque/index.html', 'dist/wh
 const NA_G3 = (s) => s
   .replace('<loc>https://simracingmatch.com/wheel-bases/how-much-torque/</loc><lastmod>2026-12-02</lastmod>', '<loc>https://simracingmatch.com/wheel-bases/how-much-torque/</loc><lastmod>2026-11-18</lastmod>')
   .replace('<loc>https://simracingmatch.com/wheel-bases/moza-vs-fanatec/</loc><lastmod>2026-12-02</lastmod>', '<loc>https://simracingmatch.com/wheel-bases/moza-vs-fanatec/</loc><lastmod>2026-11-05</lastmod>');
-const naB = (f, s00) => { const s0 = f === 'dist/sitemap.xml' ? NA_G3(s00) : s00; const s = NA_0212[f] ? NA_0212[f](s0) : s0; const w = NA_WK49[f] ? NA_WK49[f](s) : s; const n = NA_WK48[f] ? NA_WK48[f](w) : w; return NA_B[f] ? NA_B[f](n) : n; };
+// Amazon.nl-productlinks (2-12-2026): ps5- en load-cell-posts wijken bewust af; vastgepind in test/amazon-0212.test.js.
+const AMAZON_0212 = new Set(['dist/blog/ps5-direct-drive-wheels-2026/index.html']);
+const NA_AMAZON = (s) => s.replace('<loc>https://simracingmatch.com/blog/ps5-direct-drive-wheels-2026/</loc><lastmod>2026-12-02</lastmod>', '<loc>https://simracingmatch.com/blog/ps5-direct-drive-wheels-2026/</loc><lastmod>2026-11-18</lastmod>');
+const naB = (f, s00) => { const s0 = f === 'dist/sitemap.xml' ? NA_AMAZON(NA_G3(s00)) : s00; const s = NA_0212[f] ? NA_0212[f](s0) : s0; const w = NA_WK49[f] ? NA_WK49[f](s) : s; const n = NA_WK48[f] ? NA_WK48[f](w) : w; return NA_B[f] ? NA_B[f](n) : n; };
 // Cookie wall (30 Nov 2026) is shared chrome plus the privacy cookie table. It is not an Asetek B content change.
 // Put the baseline <style> back and strip the wall so this byte check still catches anything outside the partner link.
 const WALL_JS = /(?:^|\/)js\/(?:lib\/)?consent\.js$/;
@@ -162,7 +165,7 @@ test('Asetek B: alleen bestaande woorden; build byte-gelijk aan de stand vóór 
   const b = basis(); if (!b) { t.skip(`${PRE_B} niet in deze clone`); return; }
   let metB = 0;
   for (const f of walk('dist')) {
-    if (f === WK48 || SIMLAB_0212.has(f) || G3_0212.has(f) || WALL_JS.test(f) || FOTO.test(f)) continue;
+    if (f === WK48 || SIMLAB_0212.has(f) || G3_0212.has(f) || AMAZON_0212.has(f) || WALL_JS.test(f) || FOTO.test(f)) continue;
     const o = join(b, 'dist', relative('dist', f));
     assert.ok(existsSync(o), `nieuw bestand ${f}`);
     const x = Buffer.from(zonderFoto(zonderCrop(readFileSync(f, 'utf8')))), y = Buffer.from(zonderFoto(zonderCrop(zonderCredit(readFileSync(o, 'utf8'))))); // bronregel onder foto's weg (Dave 1-12-2026)
