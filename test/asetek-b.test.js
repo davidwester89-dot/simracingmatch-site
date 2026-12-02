@@ -167,7 +167,7 @@ const FOTO = /[\\/]img[\\/]blog[\\/]/;
 const DR_0212 = new Set(['dist/index.html', 'dist/wheel-bases/compare/index.html', 'dist/disclaimer/index.html']);
 const DR_LOCS = ['/', '/wheel-bases/compare/', '/disclaimer/'];
 const zonderDesign = (f, s, basis) => {
-  let r = s.replace(/\.ptag\{[^}]*\}\.ptag svg\{[^}]*\}\.stores \.store\{[^}]*\}/, '').replace('which may earn us a commission; this never affects the match.', 'which may earn us a commission; this never affects the ranking.');
+  let r = s.replace(/\.ptag\{[\s\S]*?(?=<\/style>)/, '').replace('which may earn us a commission; this never affects the match.', 'which may earn us a commission; this never affects the ranking.');
   if (f === 'dist/sitemap.xml') for (const l of DR_LOCS) {
     const loc = `<loc>https://simracingmatch.com${l}</loc><lastmod>`;
     const m = basis.match(new RegExp(loc.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&') + '([^<]*)<'));

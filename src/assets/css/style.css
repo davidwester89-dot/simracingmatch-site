@@ -341,3 +341,8 @@ footer.site li a,.crumbs a{min-width:44px;text-align:center}
 .ptag{display:inline-flex;align-items:center;gap:3px;vertical-align:middle;margin-left:6px;font-size:.72rem;font-weight:700;letter-spacing:.02em;padding:2px 7px 2px 9px;border-radius:99px;background:var(--card);color:var(--ink);border:1px solid var(--line);white-space:nowrap;line-height:1.4}
 .ptag svg{width:13px;height:13px;color:var(--ok)}
 .stores .store{display:inline-flex;align-items:center}
+/* Hero like BoekhoudMatch, ShopMatch and KassaMatch (2-12-2026): brand name large, tagline below in brand colour */
+html[data-theme] .hero-brand{display:block;font:800 clamp(1.6rem,7.4vw,4.2rem)/1.04 var(--head);letter-spacing:-.04em;text-transform:none;color:#fff;margin:0 0 .25em}
+html[data-theme] .hero-brand::before{content:none;display:none}
+html[data-theme] .hero h1{font:700 clamp(1.2rem,2.6vw,1.75rem)/1.25 var(--head);letter-spacing:-.02em;text-transform:none;font-style:normal;color:var(--brand-txt);margin:0 0 .55em}
+html[data-theme] .hero h1 em{font-style:normal;color:inherit}
