@@ -332,3 +332,7 @@ nav.main a.nav-cta{border-radius:12px}
 .band{border-radius:18px}
 details summary:hover{color:var(--brand)}
 footer.site a:hover{color:var(--brand)}
+/* Tapdoelen op touchschermen minimaal 44x44 px (mobiel-optimalisatie 2-12-2026). Alleen layout. */
+@media (pointer:coarse){
+footer.site li a,.crumbs a{min-width:44px;text-align:center}
+}
