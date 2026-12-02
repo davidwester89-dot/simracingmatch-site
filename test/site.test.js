@@ -39,15 +39,11 @@ test('build (production theme A): pages, sitemap, CNAME, English, tracking hooks
   assert.match(home, /<a class="btn lg" href="\/#setup-match" data-cta="home_hero" data-quiz="start">Find your setup<\/a>/);
   assert.ok(!home.includes('Preview the 5 questions'));
   assert.match(home, /html\{scroll-padding-top:80px\}/);
-  assert.match(home, /role="dialog"/);
-  assert.match(home, /aria-modal="true"/);
-  assert.match(home, /aria-labelledby="consent-brand"/);
-  const dialog = home.slice(home.indexOf('<div class="consent"'), home.indexOf('<div id="page">'));
-  assert.match(dialog, /id="consent-brand"/);
-  assert.match(dialog, /class="logo"><span>Simracing<span class="wm-match">match<\/span>\.com<\/span><\/span>/);
-  assert.match(dialog, /class="consent-kicker">Cookies</);
-  assert.ok(dialog.includes(home.match(/<a class="logo" href="\/" aria-label="SimracingMatch, home">([\s\S]*?)<\/a>/)[1]), 'dialog reuses the header logo mark');
-  assert.ok(home.indexOf('role="dialog"') < home.indexOf('<main'), 'cookie wall sits outside main');
+  // Cookie banner (2 Dec 2026), not a wall: no dialog, aria-modal or inert; both buttons the same class and size.
+  assert.doesNotMatch(home, /role="dialog"|aria-modal|\binert\b/);
+  assert.match(home, /<section class="consent" id="consent" aria-labelledby="consent-title"/);
+  assert.ok(home.indexOf('id="consent"') < home.indexOf('<main'), 'cookie banner sits outside main');
+  assert.match(home, /data-c="no">Essential only<\/button><button type="button" class="consent-btn" data-c="yes">Accept<\/button>/);
   assert.match(home, />Accept<\/button>/);
   assert.match(home, />Essential only<\/button>/);
   assert.doesNotMatch(home, />Reject<\/button>|Weigeren|Accepteren|Alleen essentieel/);
@@ -60,14 +56,9 @@ test('build (production theme A): pages, sitemap, CNAME, English, tracking hooks
   assert.doesNotMatch(home, /consent','default',\{[^}]*analytics_storage:'granted'/);
   const css = home.match(/<style>([^<]*)<\/style>/)[1];
   assert.match(css, /\.consent \.consent-btn\{[^}]*min-height:48px/);
-  assert.match(css, /\.consent \.consent-btn\{[^}]*min-width:9\.5rem/);
-  const essential = css.match(/\.consent \.consent-btn\[data-c=no\]\{([^}]*)\}/);
-  assert.ok(essential, 'Essential only is a full button');
-  assert.match(essential[1], /border:/);
-  assert.doesNotMatch(essential[1], /text-decoration|background:none|padding:0(?:;|$)/);
-  assert.match(css, /position:fixed;inset:0/);
-  assert.match(css, /backdrop-filter:blur\(8px\)/);
-  assert.match(css, /filter:blur\(6px\);pointer-events:none/);
+  assert.doesNotMatch(css, /consent-btn\[data-c=no\]/);
+  assert.match(css, /\.consent\{position:fixed;left:0;right:0;bottom:0/);
+  assert.doesNotMatch(css, /backdrop-filter:blur\(8px\)|filter:blur\(6px\);pointer-events:none/);
   for (const m of home.matchAll(/<script>([\s\S]*?)<\/script>/g)) {
     const hash = 'sha256-' + createHash('sha256').update(m[1]).digest('base64');
     assert.ok(home.includes(hash), `CSP allows inline script ${hash}`);
