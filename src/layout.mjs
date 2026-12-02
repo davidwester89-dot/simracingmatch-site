@@ -60,15 +60,14 @@ const CSS = readFileSync(new URL('./assets/css/style.css', import.meta.url), 'ut
 
 const sha256 = (src) => `'sha256-${createHash('sha256').update(src).digest('base64')}'`;
 
-/** Consent Mode v2 default (denied) plus a class when a stored choice already exists, so returning visitors skip the wall. */
+/** Consent Mode v2 default (denied) plus a class when a stored choice already exists, so returning visitors never see the banner. */
 function consentBoot() {
   const head = `(function(){window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments);};window.gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',wait_for_update:500});window.gtag('set','ads_data_redaction',true);window.gtag('set','url_passthrough',false);try{var k=${JSON.stringify(CONSENT_KEY)};var ver=${CONSENT_VERSION};var max=${MAX_AGE_DAYS}*864e5;var now=Date.now();function ok(raw){if(!raw)return false;var c;try{c=JSON.parse(raw);}catch(e){return false;}if(!c||c.v!==ver||(c.choice!=='granted'&&c.choice!=='denied'))return false;var t=Date.parse(c.date);return isFinite(t)&&now-t<=max&&t-now<=864e5;}var ls=null;try{ls=localStorage.getItem(k);}catch(e){}var m=document.cookie.match(/(?:^|; )${CONSENT_KEY}=([^;]*)/);var ck=null;if(m){try{ck=decodeURIComponent(m[1]);}catch(e){}}if(ok(ls)||ok(ck))document.documentElement.classList.add('consent-set');}catch(e){}})();`;
-  const inert = `if(!document.documentElement.classList.contains('consent-set'))document.getElementById('page').setAttribute('inert','');`;
-  return { hashes: `${sha256(head)} ${sha256(inert)}`, head: `<script>${head}</script>`, inert: `<script>${inert}</script>` };
+  return { hashes: sha256(head), head: `<script>${head}</script>` };
 }
 
 function consentDialog() {
-  return `<div class="consent" id="consent" role="dialog" aria-modal="true" aria-labelledby="consent-brand"><div class="consent-in"><div class="consent-brand" id="consent-brand"><span class="logo">${LOGO}<span>${BRAND}</span></span><span class="consent-kicker">Cookies</span></div><p id="consent-text">We use cookies to measure visits and improve the site. See our <a href="/privacy/#cookies">cookie policy</a>.</p><div class="consent-btns"><button type="button" class="consent-btn" data-c="yes">Accept</button><button type="button" class="consent-btn" data-c="no">Essential only</button></div></div></div>`;
+  return `<section class="consent" id="consent" aria-labelledby="consent-title" aria-describedby="consent-text"><div class="consent-in"><p id="consent-text"><strong id="consent-title">Cookies</strong> May we measure visits with Google Analytics? Without your consent we set no analytics cookies. See our <a href="/privacy/#cookies">cookie policy</a>.</p><div class="consent-btns"><button type="button" class="consent-btn" data-c="no">Essential only</button><button type="button" class="consent-btn" data-c="yes">Accept</button></div></div></section>`;
 }
 
 export function networkFooter() {
@@ -130,7 +129,7 @@ ${boot ? boot.head : ''}
 </head>
 <body${GA_ID ? ` data-ga="${GA_ID}"` : ''}${BASE ? ` data-base="${BASE}"` : ''}>
 ${boot ? consentDialog() : ''}
-${boot ? `<div id="page">${boot.inert}` : ''}
+${boot ? '<div id="page">' : ''}
 <a class="skip" href="#content">Skip to content</a>
 ${PREVIEW ? '<p class="preview">Preview of SimracingMatch.com — not live yet</p>' : ''}
 <header class="site"><div class="wrap">

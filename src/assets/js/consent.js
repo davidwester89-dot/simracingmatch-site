@@ -1,4 +1,4 @@
-// Cookie wall + GA4. Loads gtag.js only after Accept. Logic: ./lib/consent.js (tested).
+// Cookie banner + GA4. Loads gtag.js only after Accept. Logic: ./lib/consent.js (tested).
 import { createConsent } from './lib/consent.js';
 
 const body = document.body;
@@ -25,10 +25,9 @@ function htmlEl() {
 function setBlocked(on) {
   if (on) body.classList.add('consent-open');
   else body.classList.remove('consent-open');
-  const page = document.getElementById('page');
-  if (!page) return;
-  if (on) page.setAttribute('inert', '');
-  else page.removeAttribute('inert');
+  // Banner, not a wall: nothing is made inert. Only space at the bottom so the footer stays reachable.
+  const html = htmlEl();
+  if (on && banner && html && html.style) html.style.setProperty('--consent-h', `${banner.offsetHeight}px`);
 }
 
 function close() {
@@ -50,32 +49,11 @@ function choose(ok) {
   close();
 }
 
-function focusables(root) {
-  return [...root.querySelectorAll('a, button')].filter((n) => !n.hidden && n.getAttribute('disabled') == null);
-}
-
 function onKey(e) {
-  if (!banner || banner.hidden) return;
-  if (e.key === 'Escape') {
-    if (e.preventDefault) e.preventDefault();
-    if (e.stopPropagation) e.stopPropagation();
-    // First visit: a choice is required. After a choice, Escape may close the reopened wall.
-    if (consent.choice()) close();
-    return;
-  }
-  if (e.key !== 'Tab') return;
-  const items = focusables(banner);
-  if (!items.length) return;
-  const first = items[0];
-  const last = items[items.length - 1];
-  const active = document.activeElement;
-  if (e.shiftKey && (active === first || !banner.contains(active))) {
-    if (e.preventDefault) e.preventDefault();
-    last.focus();
-  } else if (!e.shiftKey && active === last) {
-    if (e.preventDefault) e.preventDefault();
-    first.focus();
-  }
+  // Reopened (a choice exists): Escape closes. First visit: Escape does nothing; the banner blocks nothing either.
+  if (!banner || banner.hidden || e.key !== 'Escape' || !consent.choice()) return;
+  if (e.preventDefault) e.preventDefault();
+  close();
 }
 
 function onClick(e) {
@@ -87,23 +65,21 @@ function ensure() {
   let el = document.getElementById('consent');
   if (!el && document.querySelector) el = document.querySelector('.consent');
   if (!el) {
-    el = document.createElement('div');
+    el = document.createElement('section');
     el.id = 'consent';
     el.className = 'consent';
-    el.setAttribute('role', 'dialog');
-    el.setAttribute('aria-modal', 'true');
-    el.setAttribute('aria-labelledby', 'consent-brand');
+    el.setAttribute('aria-labelledby', 'consent-title');
     el.hidden = true;
-    el.innerHTML = '<div class="consent-in"><div class="consent-brand" id="consent-brand"><span class="logo"><span>Simracing<span class="wm-match">match</span>.com</span></span><span class="consent-kicker">Cookies</span></div>'
-      + '<p id="consent-text">We use cookies to measure visits and improve the site. See our <a href="' + BASE + '/privacy/#cookies">cookie policy</a>.</p>'
-      + '<div class="consent-btns"><button type="button" class="consent-btn" data-c="yes">Accept</button>'
-      + '<button type="button" class="consent-btn" data-c="no">Essential only</button></div></div>';
+    el.innerHTML = '<div class="consent-in"><p id="consent-text"><strong id="consent-title">Cookies</strong> May we measure visits with Google Analytics? Without your consent we set no analytics cookies. See our <a href="' + BASE + '/privacy/#cookies">cookie policy</a>.</p>'
+      + '<div class="consent-btns"><button type="button" class="consent-btn" data-c="no">Essential only</button>'
+      + '<button type="button" class="consent-btn" data-c="yes">Accept</button></div></div>';
     body.append(el);
   }
   if (!el.dataset.bound) {
     el.dataset.bound = '1';
     el.addEventListener('click', onClick);
     el.addEventListener('keydown', onKey);
+    if (typeof window.addEventListener === 'function') window.addEventListener('resize', () => { if (banner && !banner.hidden && htmlEl() && htmlEl().style) htmlEl().style.setProperty('--consent-h', `${banner.offsetHeight}px`); });
   }
   if (!document.querySelector('.consent-status')) {
     const status = document.createElement('p');

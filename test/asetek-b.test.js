@@ -80,7 +80,9 @@ function zonderWall(neu, oud) {
   s = s.replace(/ 'sha256-[A-Za-z0-9+/=]+'/g, '');
   s = s.replace(/\n<script>\(function\(\)\{window\.dataLayer=window\.dataLayer\|\|\[\];[\s\S]*?\}\)\(\);<\/script>/, '');
   s = s.replace(/\n<div class="consent" id="consent" role="dialog"[\s\S]*?<\/button><\/div><\/div><\/div>/, '');
+  s = s.replace(/\n<section class="consent" id="consent"[\s\S]*?<\/section>/, ''); // cookiebanner (2-12-2026)
   s = s.replace(/\n<div id="page"><script>if\(!document\.documentElement\.classList\.contains\('consent-set'\)\)document\.getElementById\('page'\)\.setAttribute\('inert',''\);<\/script>/, '');
+  s = s.replace(/\n<div id="page">\n/, '\n');
   s = s.replace(/\n<\/div>\n(<script type="module" src="\/js\/menu\.js">)/, '\n$1');
   s = s.replace(/\n<script type="application\/ld\+json">\{"@context":"https:\/\/schema\.org","@type":"WebPage","name":"Privacy & cookies"[\s\S]*?<\/script>/, '');
   s = s.replace(
