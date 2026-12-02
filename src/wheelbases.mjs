@@ -15,6 +15,9 @@ export const MVF_CHECKED = '2026-11-02';
 export const LCP_DATE = '2026-11-05';
 /** Push date of the live setup match: pages whose match link text changed with it carry this as dateModified (L7). */
 export const MATCH_DATE = '2026-11-05';
+// AEO + CRO Golf 3 (2-12-2026): direct answer under the H1, CTA and FAQ (FAQPage) on how-much-torque and moza-vs-fanatec.
+// Chosen on content (search intent + money pages; no GSC export available), not on commission. Only these two pages lift.
+export const G3_DATE = '2026-12-02';
 /** Push date of the Moza GoAffPro ref update on /wheel-bases/compare/ (L7). */
 export const MOZA_REF_DATE = '2026-11-06';
 /** L7 push date of neutral Moza links on /wheel-bases/compare/. */
@@ -82,15 +85,17 @@ const STORES = [
   ['thrustmaster', 'Thrustmaster', 'https://shop.thrustmaster.com/en_eu/products-steering-wheels/plateform.html'],
 ];
 
-const page = ({ path, title, h1, crumb, description, keyword, body, scripts, published = WB_DATE, updated = WB_DATE, checked = WB_CHECKED, updatedLine = updated !== published }) => ({
+const g3FaqHtml = (faq) => `<h2>FAQ</h2>${faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${a}</p></details>`).join('')}`;
+const g3FaqSchema = (faq) => ({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a.replace(/<[^>]+>/g, '') } })) });
+const page = ({ path, title, h1, crumb, description, keyword, body, scripts, faq, published = WB_DATE, updated = WB_DATE, checked = WB_CHECKED, updatedLine = updated !== published }) => ({
   path, title, h1, crumb, description, og: 'home', ogType: 'article', lastmod: updated,
   article: { date: published, updated },
   parents: [['/wheel-bases/compare/', 'Wheel bases']].filter(([h]) => h !== path),
   hreflangNl: '', scripts,
-  schema: [{ '@context': 'https://schema.org', '@type': 'Article', headline: h1, description, datePublished: published, dateModified: updated, author: AUTHOR, publisher: ORG, mainEntityOfPage: SITE.domain + path, inLanguage: 'en', keywords: keyword }],
+  schema: [{ '@context': 'https://schema.org', '@type': 'Article', headline: h1, description, datePublished: published, dateModified: updated, author: AUTHOR, publisher: ORG, mainEntityOfPage: SITE.domain + path, inLanguage: 'en', keywords: keyword }, ...(faq ? [g3FaqSchema(faq)] : [])],
   body: `<article class="article-body prose"><header class="article-head"><p class="meta"><span class="kicker">Wheel bases</span><time datetime="${updated}">${fmtDate(updated)}</time></p><h1>${esc(h1)}</h1>
 <p class="src author">By ${SITE.owner} · Published ${fmtDate(published)}${updatedLine ? ` · Updated ${fmtDate(updated)}` : ''} · Prices and specs checked on the manufacturers’ pages on ${fmtDate(checked)}</p></header>
-${body}
+${body}${faq ? '\n' + g3FaqHtml(faq) : ''}
 <p class="post-cta"><a href="/blog/" class="btn">More articles on the blog</a><a href="/#setup-match" data-cta="wb_match" data-quiz="start">${MATCH_LIVE ? MATCH_CTA : 'Preview the 5 questions'}</a></p></article>`,
 });
 
@@ -259,13 +264,20 @@ ${sources([
 
 export const wbTorque = page({
   path: '/wheel-bases/how-much-torque/',
-  updated: MATCH_DATE,
+  updated: G3_DATE,
+  faq: [
+    ['Is 8 Nm enough for sim racing?', 'For many sim racers, yes. Fanatec writes that 8 Nm “can also be more than sufficient” and that for many it is all they need. In our comparison table, bases from 5 to 8 Nm cost €299.99 to €499.95 (base only).'],
+    ['Do GT and formula cars need more torque than rally cars?', 'No. Fanatec notes that modern race cars such as GT3 and formula cars often have power steering, so high torque is not needed for realism. Extra headroom helps most with rally, drift and older cars without power steering.'],
+    ['Do I need a cockpit for a strong wheel base?', 'Above desk-clamp level, check your mount. Moza asks R16 Ultra buyers to confirm the mount can hold 16 N·m, and for its 25 Nm Podium bases Fanatec says a very strong cockpit is particularly important.'],
+  ],
   title: 'How Much Torque for Sim Racing? | SimracingMatch',
   h1: 'How much torque do you need for sim racing?',
   crumb: 'How much torque',
   keyword: 'how much torque do you need for sim racing',
   description: 'How many Nm you need for sim racing, what makers advise for GT, formula and rally, and what a desk clamp, wheel stand or cockpit must hold at each level.',
-  body: `<p class="lead">Wheel bases are sold by their torque in newton metres (Nm). The bases in our <a href="/wheel-bases/compare/">wheel base comparison</a> range from 5 to 35 Nm. So how much do you actually need? The manufacturers give surprisingly modest answers, and they all point to one thing that is easy to forget: your mount.</p>
+  body: `<p class="lead">For most sim racers, 8 to 15 Nm is enough. Fanatec calls 10–15 Nm “the sweet spot” for most players and says 8 Nm “can also be more than sufficient”. Modern GT and formula cars need less than rally, drift or classic cars. Above 15 Nm, check that your desk, stand or cockpit can hold the force.</p>
+<p><strong>Pick a base by torque:</strong> filter the <a href="/wheel-bases/compare/">wheel base comparison</a> by platform, or let the <a href="/#setup-match" data-cta="wb_match" data-quiz="start">setup match</a> suggest a full setup.</p>
+<p>Wheel bases are sold by their torque in newton metres (Nm). The bases in our <a href="/wheel-bases/compare/">wheel base comparison</a> range from 5 to 35 Nm. So how much do you actually need? The manufacturers give surprisingly modest answers, and they all point to one thing that is easy to forget: your mount.</p>
 <h2>What Nm means on a wheel base</h2>
 <p>Nm is the turning force the motor can put on the steering shaft. More Nm means the base can push back harder in a fast corner or when a wheel hits a kerb. Fanatec explains that “A higher Nm value tends to provide a larger dynamic range of force feedback”.</p>
 <p>Be careful when you compare numbers. Makers use “peak”, “holding”, “sustained”, “constant” and “max” torque, and these are not the same. Moza says the R21 Ultra’s rating “refers to sustained torque, not a short-term peak”. Fanatec lists the Podium DD at 25 Nm holding torque with 33 Nm peak overshoot. Thrustmaster gives the T598 Servo Base “5 Nm of constant torque” with “an overshoot capability of +100%”.</p>
@@ -339,8 +351,15 @@ export const wbMozaFanatec = page({
   keyword: 'moza vs fanatec',
   description: 'Moza or Fanatec? Their direct drive wheel bases side by side: torque, price, PS5, Xbox and PC support, and the wheels and pedals that work with each.',
   scripts: ['/js/wb-filter.js'],
-  published: MVF_DATE, updated: LCP_DATE, checked: MVF_CHECKED, updatedLine: true,
-  body: `<p class="lead">Moza and Fanatec both sell direct drive wheel bases on their own EU stores. This page puts the ${mf('Moza').length} Moza and ${mf('Fanatec').length} Fanatec bases from our <a href="/wheel-bases/compare/">wheel base comparison</a> side by side: torque in the maker’s own wording, platforms, regular price and price per Nm. Every figure comes from the brand’s product page. We do not pick a winner; which base fits depends on your platform, budget and the gear you already own.</p>
+  published: MVF_DATE, updated: G3_DATE, checked: MVF_CHECKED, updatedLine: true,
+  faq: [
+    ['Which Moza or Fanatec wheel bases work on PS5?', `In this table, only Fanatec’s ClubSport DD+ (18 Nm, ${mfEur(byModel('ClubSport DD+ (18 Nm)'))}) and Gran Turismo DD Pro (8 Nm, ${mfEur(byModel('Gran Turismo DD Pro Wheel Base (8 Nm)'))}) list PlayStation. The Moza bases here are for PC; the R16 Ultra also works on Xbox with the Moza ESX wheel.`],
+    ['Is Moza cheaper than Fanatec?', `Per Nm, Moza’s three Ultra bases are the lowest in this table: ${mfPerNm(byModel('R16 Ultra'))} to ${mfPerNm(byModel('R25 Ultra'))}. Fanatec’s bases run from ${mfPerNm(byModel('ClubSport DD (15 Nm)'))} to ${mfPerNm(byModel('CSL DD (5 Nm)'))} per Nm. The makers state torque differently, so compare the wording too.`],
+    ['What is the strongest Moza and Fanatec base?', `Both top out at 25 Nm: the Moza R25 Ultra (sustained, ${mfEur(byModel('R25 Ultra'))}) and the Fanatec Podium DD (holding torque, 33 Nm peak overshoot, ${mfEur(byModel('Podium DD (25 Nm)'))}).`],
+  ],
+  body: `<p class="lead">Moza’s direct drive bases run from 9 Nm (R9 V3, ${mfEur(byModel('R9 V3'))}) to 25 Nm (R25 Ultra, ${mfEur(byModel('R25 Ultra'))}); Fanatec’s from 5 Nm (CSL DD, ${mfEur(byModel('CSL DD (5 Nm)'))}) to 25 Nm (Podium DD, ${mfEur(byModel('Podium DD (25 Nm)'))}). On PS5 only Fanatec has licensed bases in this table. Per Nm, Moza’s Ultra bases cost least. Which fits depends on your platform and budget.</p>
+<p><strong>Compare all six brands:</strong> the full <a href="/wheel-bases/compare/">wheel base comparison</a> adds Simucube, Asetek Racing, Logitech G and Thrustmaster, or let the <a href="/#setup-match" data-cta="wb_match" data-quiz="start">setup match</a> pick a setup for you.</p>
+<p>Moza and Fanatec both sell direct drive wheel bases on their own EU stores. This page puts the ${mf('Moza').length} Moza and ${mf('Fanatec').length} Fanatec bases from our <a href="/wheel-bases/compare/">wheel base comparison</a> side by side: torque in the maker’s own wording, platforms, regular price and price per Nm. Every figure comes from the brand’s product page. We do not pick a winner; which base fits depends on your platform, budget and the gear you already own.</p>
 <h2>Quick comparison table</h2>
 ${compareTable(MF)}
 <p>Every price is for the base only. You still need a steering wheel, pedals and a way to mount it. The full table with Simucube, Asetek Racing, Logitech G and Thrustmaster is on the <a href="/wheel-bases/compare/">comparison page</a>.</p>

@@ -5,3 +5,6 @@ export const STIJL_PADEN = new Set([
   "/wheel-bases/how-much-torque/"
 ]);
 export const revisieDatum = (pad, vorige) => STIJL_PADEN.has(pad) ? '2026-11-18' : vorige;
+// Golf 3 (AEO/CRO, push 2-12-2026): directe antwoorden + FAQ, lift naar 2026-12-02.
+export const G3_PADEN_TEST = new Set(['/wheel-bases/how-much-torque/', '/wheel-bases/moza-vs-fanatec/']);
+export const g3Datum = (pad, vorige) => G3_PADEN_TEST.has(pad) ? '2026-12-02' : vorige;
