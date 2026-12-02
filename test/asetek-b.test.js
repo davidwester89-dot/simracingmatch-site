@@ -33,6 +33,8 @@ const NA_B = {
 // Wk48 (na B, push 26-11): nieuwe post /blog/sim-racing-setup-cost/ (geen B-link). Kaart, hubdatum en sitemapregel exact terugdraaien;
 // de post zelf is een nieuw bestand buiten de B-vergelijking en wordt vastgepind in test/wk48-setup-cost.test.js.
 const WK48 = 'dist/blog/sim-racing-setup-cost/index.html';
+// Sim-Lab-reflinks 2-12-2026 (analyse affiliate-kliks): deze posts wijken bewust af van PRE_B; vastgepind in test/simlab-ref-0212.test.js.
+const SIMLAB_0212 = new Set(['dist/blog/sim-lab-p1x-pro-vs-ultimate/index.html', 'dist/blog/sim-racing-cockpit-guide/index.html', 'dist/blog/load-cell-pedals/index.html']);
 const NA_WK48 = {
   'dist/blog/index.html': (s) => s
     .replace(/<li><a class="card" href="\/blog\/sim-racing-setup-cost\/">[\s\S]*?<\/a><\/li>/, '')
@@ -52,7 +54,14 @@ const NA_WK49 = {
     .replace(WK49_FRAG.new, WK49_FRAG.old),
   'dist/sitemap.xml': (s) => s.replace('<loc>https://simracingmatch.com/blog/load-cell-pedals/</loc><lastmod>2026-12-02</lastmod>', '<loc>https://simracingmatch.com/blog/load-cell-pedals/</loc><lastmod>2026-11-26</lastmod>'),
 };
-const naB = (f, s) => { const w = NA_WK49[f] ? NA_WK49[f](s) : s; const n = NA_WK48[f] ? NA_WK48[f](w) : w; return NA_B[f] ? NA_B[f](n) : n; };
+// Sim-Lab-reflinks 2-12: alleen de sitemapregels van de drie gelifte posts terug naar de stand van main (1-12).
+const NA_0212 = {
+  'dist/sitemap.xml': (s) => s
+    .replace('<loc>https://simracingmatch.com/blog/sim-racing-setup-cost/</loc><lastmod>2026-12-02</lastmod>', '<loc>https://simracingmatch.com/blog/sim-racing-setup-cost/</loc><lastmod>2026-11-26</lastmod>')
+    .replace('<loc>https://simracingmatch.com/blog/sim-racing-cockpit-guide/</loc><lastmod>2026-12-02</lastmod>', '<loc>https://simracingmatch.com/blog/sim-racing-cockpit-guide/</loc><lastmod>2026-11-19</lastmod>')
+    .replace('<loc>https://simracingmatch.com/blog/sim-lab-p1x-pro-vs-ultimate/</loc><lastmod>2026-12-02</lastmod>', '<loc>https://simracingmatch.com/blog/sim-lab-p1x-pro-vs-ultimate/</loc><lastmod>2026-11-19</lastmod>'),
+};
+const naB = (f, s0) => { const s = NA_0212[f] ? NA_0212[f](s0) : s0; const w = NA_WK49[f] ? NA_WK49[f](s) : s; const n = NA_WK48[f] ? NA_WK48[f](w) : w; return NA_B[f] ? NA_B[f](n) : n; };
 // Cookie wall (30 Nov 2026) is shared chrome plus the privacy cookie table. It is not an Asetek B content change.
 // Put the baseline <style> back and strip the wall so this byte check still catches anything outside the partner link.
 const WALL_JS = /(?:^|\/)js\/(?:lib\/)?consent\.js$/;
@@ -148,7 +157,7 @@ test('Asetek B: alleen bestaande woorden; build byte-gelijk aan de stand vóór 
   const b = basis(); if (!b) { t.skip(`${PRE_B} niet in deze clone`); return; }
   let metB = 0;
   for (const f of walk('dist')) {
-    if (f === WK48 || WALL_JS.test(f) || FOTO.test(f)) continue;
+    if (f === WK48 || SIMLAB_0212.has(f) || WALL_JS.test(f) || FOTO.test(f)) continue;
     const o = join(b, 'dist', relative('dist', f));
     assert.ok(existsSync(o), `nieuw bestand ${f}`);
     const x = Buffer.from(zonderFoto(zonderCrop(readFileSync(f, 'utf8')))), y = Buffer.from(zonderFoto(zonderCrop(zonderCredit(readFileSync(o, 'utf8'))))); // bronregel onder foto's weg (Dave 1-12-2026)

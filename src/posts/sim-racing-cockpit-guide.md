@@ -3,7 +3,7 @@ slug: sim-racing-cockpit-guide
 title: "Sim racing cockpit: how to choose the right rig"
 description: "Choosing a sim racing cockpit: aluminium profile or tube frame, seat and monitor mount, what flex does to direct drive, and which rig fits your wheel base."
 datePublished: 2026-11-19
-dateModified: 2026-11-19
+dateModified: 2026-12-02
 updatedLine: true
 keyword: sim racing cockpit
 ---
@@ -79,7 +79,7 @@ Still choosing the wheel base that goes in it? Our match on the [home page](/) a
 
 ## Sources
 
-- [Sim-Lab: GT1 Evo Sim Racing Cockpit](https://sim-lab.eu/en-nl/products/gt1-evo-sim-racing-cockpit)
-- [Sim-Lab: GT1 Pro Sim Racing Cockpit](https://sim-lab.eu/en-nl/products/gt1-pro-sim-racing-cockpit)
-- [Sim-Lab: P1X Pro Sim Racing Cockpit](https://sim-lab.eu/en-nl/products/p1x-pro-sim-racing-cockpit)
-- [Sim-Lab: P1X Ultimate Sim Racing Cockpit](https://sim-lab.eu/en-nl/products/p1x-ultimate-simracing-cockpit)
+- [Sim-Lab: GT1 Evo Sim Racing Cockpit](https://sim-lab.eu/en-nl/products/gt1-evo-sim-racing-cockpit?ref=SINRACINGMATCH)
+- [Sim-Lab: GT1 Pro Sim Racing Cockpit](https://sim-lab.eu/en-nl/products/gt1-pro-sim-racing-cockpit?ref=SINRACINGMATCH)
+- [Sim-Lab: P1X Pro Sim Racing Cockpit](https://sim-lab.eu/en-nl/products/p1x-pro-sim-racing-cockpit?ref=SINRACINGMATCH)
+- [Sim-Lab: P1X Ultimate Sim Racing Cockpit](https://sim-lab.eu/en-nl/products/p1x-ultimate-simracing-cockpit?ref=SINRACINGMATCH)

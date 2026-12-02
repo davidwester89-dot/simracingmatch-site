@@ -3,7 +3,7 @@ slug: sim-lab-p1x-pro-vs-ultimate
 title: "Sim-Lab P1X Pro vs Ultimate: which cockpit fits?"
 description: "Sim-Lab P1X Pro or P1X Ultimate? Frame, mounting options, price and which wheel bases and pedals fit, using only Sim-Lab's own product pages."
 datePublished: 2026-11-11
-dateModified: 2026-11-19
+dateModified: 2026-12-02
 updatedLine: true
 keyword: sim lab p1x pro vs ultimate
 ---
@@ -21,6 +21,8 @@ Sim-Lab sells two aluminium profile cockpits under the P1X name: the P1X Pro and
 - **Uprights:** Ultimate "brings back the iconic straight uprights"
 - **Warranty:** both "3-year warranty"
 - **Colour:** both black
+
+Prices change. See today's price for the [P1X Pro](https://sim-lab.eu/en-nl/products/p1x-pro-sim-racing-cockpit?ref=SINRACINGMATCH) and the [P1X Ultimate](https://sim-lab.eu/en-nl/products/p1x-ultimate-simracing-cockpit?ref=SINRACINGMATCH) on Sim-Lab's EU store.
 
 ## Frame and build
 
@@ -47,7 +49,7 @@ On 9 November, Sim-Lab's store listed these regular prices for the Netherlands, 
 - **P1X Pro:** €789.00 without monitor mount, €979.00 with the Integrated Vario™ Single, €1,089.00 with the Integrated Vario™ Triple.
 - **P1X Ultimate:** €899.00 without monitor mount, €1,088.00 with the Integrated Vario™ Single, €1,198.00 with the Integrated Vario™ Triple.
 
-So the Ultimate costs €110 more as a bare cockpit and €109 more with either monitor mount. Both can also be ordered with a seat. Those seat bundles showed a lower price without an end date, so we leave them out. Check the delivery time on Sim-Lab's product page before you order.
+So the Ultimate costs €110 more as a bare cockpit and €109 more with either monitor mount. Both can also be ordered with a seat. Those seat bundles showed a lower price without an end date, so we leave them out. Check the current price and delivery time before you order: [P1X Pro on sim-lab.eu](https://sim-lab.eu/en-nl/products/p1x-pro-sim-racing-cockpit?ref=SINRACINGMATCH) · [P1X Ultimate on sim-lab.eu](https://sim-lab.eu/en-nl/products/p1x-ultimate-simracing-cockpit?ref=SINRACINGMATCH).
 
 ## Which bases and pedals fit
 
@@ -76,8 +78,8 @@ Sim-Lab's store is in the brand stores list on our [wheel base comparison](/whee
 
 ## Sources
 
-- [Sim-Lab: P1X Pro Sim Racing Cockpit](https://sim-lab.eu/en-nl/products/p1x-pro-sim-racing-cockpit)
-- [Sim-Lab: P1X Ultimate Sim Racing Cockpit](https://sim-lab.eu/en-nl/products/p1x-ultimate-simracing-cockpit)
-- [Sim-Lab: P1X Pro Front Mount](https://sim-lab.eu/en-nl/products/p1x-pro-front-wheel-mount)
-- [Sim-Lab: P1X Pro Wheeldeck](https://sim-lab.eu/en-nl/products/p1x-pro-wheeldeck-mount)
-- [Sim-Lab: P1X Pro Podium Bracket Set](https://sim-lab.eu/en-nl/products/p1x-pro-podium-wheel-brackets)
+- [Sim-Lab: P1X Pro Sim Racing Cockpit](https://sim-lab.eu/en-nl/products/p1x-pro-sim-racing-cockpit?ref=SINRACINGMATCH)
+- [Sim-Lab: P1X Ultimate Sim Racing Cockpit](https://sim-lab.eu/en-nl/products/p1x-ultimate-simracing-cockpit?ref=SINRACINGMATCH)
+- [Sim-Lab: P1X Pro Front Mount](https://sim-lab.eu/en-nl/products/p1x-pro-front-wheel-mount?ref=SINRACINGMATCH)
+- [Sim-Lab: P1X Pro Wheeldeck](https://sim-lab.eu/en-nl/products/p1x-pro-wheeldeck-mount?ref=SINRACINGMATCH)
+- [Sim-Lab: P1X Pro Podium Bracket Set](https://sim-lab.eu/en-nl/products/p1x-pro-podium-wheel-brackets?ref=SINRACINGMATCH)
