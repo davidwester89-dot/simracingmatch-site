@@ -346,3 +346,28 @@ html[data-theme] .hero-brand{display:block;font:800 clamp(1.6rem,7.4vw,4.2rem)/1
 html[data-theme] .hero-brand::before{content:none;display:none}
 html[data-theme] .hero h1{font:700 clamp(1.2rem,2.6vw,1.75rem)/1.25 var(--head);letter-spacing:-.02em;text-transform:none;font-style:normal;color:var(--brand-txt);margin:0 0 .55em}
 html[data-theme] .hero h1 em{font-style:normal;color:inherit}
+.qwrap{margin:8px 0 28px}
+.hero-q{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 24px 60px -30px rgba(0,0,0,.8)}
+.hero-q-step{margin:0 0 4px;font-size:.85rem;font-weight:800;color:var(--brand-txt);text-transform:uppercase;letter-spacing:.06em}
+.hero-q-title{font:800 1.3rem/1.25 var(--head);letter-spacing:-.02em;margin:0 0 14px;color:var(--ink)}
+.hero-q-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.choice{display:flex;align-items:center;justify-content:center;min-height:56px;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg2);color:var(--ink)!important;font-weight:700;text-decoration:none;text-align:center;transition:border-color .15s,transform .15s}
+.choice:hover{border-color:var(--brand);transform:translateY(-2px)}
+@media(min-width:800px){.hero-q{padding:26px 30px}.hero-q-opts{grid-template-columns:repeat(4,1fr)}.choice{min-height:72px}}
+.picks-sec,.ov-sec{margin:8px 0 32px}.picks-sec h2,.ov-sec h2{margin-top:0}
+.picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:16px 0 10px;align-items:stretch}
+.pick{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.pick-badge{align-self:flex-start;margin:0 0 12px;background:var(--brand);color:#0b0c0f;font-size:.78rem;font-weight:800;padding:4px 11px;border-radius:99px;line-height:1.3}
+.pick-name{font-size:1.05rem;margin:2px 0 0;line-height:1.3}
+.pick-price{margin:4px 0 10px;color:var(--muted)}.pick-price b{font-size:1.15rem;color:var(--ink)}
+.pick-pts{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:6px;font-size:.93rem}
+.pick-pts li{display:flex;gap:8px;align-items:flex-start}
+.pick-pts li::before{content:"";flex:none;width:16px;height:16px;margin-top:4px;border-radius:50%;background:rgba(61,214,140,.16) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' fill='none' stroke='%233dd68c' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
+.pick-rule{margin:auto 0 14px;padding-top:10px;border-top:1px dashed var(--line);font-size:.83rem;color:var(--muted);line-height:1.45}
+.pick-act .btn{width:100%;min-height:50px;font-size:1rem;padding:10px 14px}
+.pick-q{border-color:var(--brand)}
+@media(max-width:699px){.picks{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:84%;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px}.pick{scroll-snap-align:start}}
+.ov-t{width:100%;border-collapse:collapse;font-size:.95rem}.ov-t th,.ov-t td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left}.ov-t thead th{color:var(--muted);font-size:.85rem}
+@media(max-width:699px){.ov-sec .table-wrap{border:0;overflow:visible}.ov-sec .table-wrap table.ov-t{min-width:0}.ov-t thead{display:none}.ov-t,.ov-t tbody,.ov-t tr,.ov-t th,.ov-t td{display:block}.ov-t tr{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 10px;background:var(--card)}.ov-t th,.ov-t td{border:0;padding:3px 0}.ov-t td{display:flex;justify-content:space-between;gap:12px}.ov-t td::before{content:attr(data-l);color:var(--muted)}}
+.method-band{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:4px 24px 8px;margin:28px 0}
+.cta-band{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;background:linear-gradient(135deg,#1f1308,#181b22);border:1px solid var(--brand);border-radius:16px;padding:24px;margin:28px 0}.cta-band h2{margin:0 0 4px}.cta-band p{margin:0;color:var(--muted)}

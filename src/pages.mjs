@@ -1,9 +1,9 @@
 import { SITE, esc, ORG, GA_ID, ICONS, SVG, fmtDate, MATCH_LIVE, MATCH_CTA } from './layout.mjs';
 import { PRIVACY_UPDATED, PRIVACY_UPDATED_ISO, cookieTable, partnerNetwork, legalBasis, transfers, retention, rights } from './privacy-gdpr.mjs';
 import { CONSENT_KEY } from './lib/consent.js';
-import { PARTNERLINKS, mozaEuProductExit } from './lib/partnerlinks.js';
+import { PARTNERLINKS, mozaEuProductExit, knop } from './lib/partnerlinks.js';
 import { loadPosts, blogIndexPage, blogPostPages } from './blog.mjs';
-import { wheelBasePages, MVF_DATE, BASES, WB_LOGOS, WB_CHECKED, MATCH_DATE, HOME_DATE, DR_DATE } from './wheelbases.mjs';
+import { wheelBasePages, MVF_DATE, BASES, WB_LOGOS, WB_CHECKED, MATCH_DATE, HOME_DATE, DR_DATE, PTAG, sortedBases, perNm } from './wheelbases.mjs';
 export { MATCH_DATE };
 /** Quiz data. `url` stays the editorial manufacturer page. `exit` is a neutral manufacturer href only; match-logic.js never reads it. */
 export const matchJson = () => JSON.stringify({
@@ -29,6 +29,33 @@ const homeFaq = [
   ['How does the match pick wheel bases?', 'With fixed rules: your platform and budget filter the bases in our comparison table, your mount adds the makers’ mount warnings, and your experience and driving style set the torque range to aim for. Within that, the order is price per Nm. Partner links are never an input. Email <a href="mailto:info@simracingmatch.com">info@simracingmatch.com</a> with questions.'],
 ];
 
+// ---- Home in the BoekhoudMatch order (2-12-2026): question 1, best pick per situation (partners first), table, how we work ----
+const eurH = (n) => '€' + n.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const BUDGETS = [['u300', 'Under €300'], ['300-700', 'Up to €700'], ['700-1500', 'Up to €1,500'], ['o1500', 'Over €1,500']];
+const Q1 = `<div class="qwrap"><div class="hero-q"><p class="hero-q-step">Question 1 of 5</p><p class="hero-q-title" id="hq">Budget for the wheel base</p><div class="hero-q-opts" role="group" aria-labelledby="hq">${BUDGETS.map(([v, l]) => `<a class="choice" href="/#setup-match" data-pre="budget=${v}" data-cta="home_q1" data-quiz="start"><span class="choice-lbl">${l}</span></a>`).join('')}</div></div></div>`;
+const PICK_PTS = (pts) => `<ul class="pick-pts">${pts.map((x) => `<li>${x}</li>`).join('')}</ul>`;
+const bestePer = sortedBases();
+const firstPs = bestePer.find((b) => b.platforms.includes('PlayStation'));
+const firstXb = bestePer.find((b) => b.platforms.includes('Xbox'));
+const basePick = (badge, b, rule) => `<article class="pick"><p class="pick-badge">${badge}</p><h3 class="pick-name">${esc(b.brand)} ${esc(b.model)}</h3><p class="pick-price"><b>${eurH(b.price)}</b> regular price</p>${PICK_PTS([esc(b.torque), `Platforms: ${b.platforms.join(', ')}`, `${eurH(Math.round(perNm(b) * 100) / 100)} per Nm`])}<p class="pick-rule">${rule}</p><div class="pick-act"><a class="btn" href="/wheel-bases/compare/" data-cta="home_pick">Compare wheel bases</a></div></article>`;
+const PICKS_HTML = `<section class="picks-sec" aria-labelledby="h-picks">
+<h2 id="h-picks">Best pick per situation</h2>
+<p class="muted">Each pick follows a fixed rule from the makers’ own data. Not sure? Take the 5-question match.</p>
+<div class="picks out">
+<article class="pick"><p class="pick-badge">All in one box</p><h3 class="pick-name">PXN V10 Pro Bundle${PTAG}</h3><p class="pick-price"><b>€259.00</b> on PXN’s EU store</p>${PICK_PTS(['3.2 Nm dual-motor direct drive base', 'Wheel and magnetic pedals in the box', 'PC, PS4, Xbox One and Series X|S'])}<p class="pick-rule">The budget set in our <a href="/blog/sim-racing-setup-cost/">setup cost guide</a>.</p><div class="pick-act">${knop(PARTNERLINKS.pxn, 'home_pick', { partner: true, label: 'Visit PXN', vendor: 'pxn' })}</div></article>
+<article class="pick"><p class="pick-badge">A cockpit for direct drive</p><h3 class="pick-name">Sim-Lab P1X Pro${PTAG}</h3><p class="pick-price"><b>€789.00</b> bare cockpit</p>${PICK_PTS(['Aluminium profile frame', 'Wheel deck or front mount', 'Same footprint as the P1X Ultimate, €110 less'])}<p class="pick-rule">Compared in <a href="/blog/sim-lab-p1x-pro-vs-ultimate/">P1X Pro vs Ultimate</a>.</p><div class="pick-act">${knop(PARTNERLINKS.simlab, 'home_pick', { partner: true, label: 'Visit Sim-Lab', vendor: 'simlab' })}</div></article>
+${basePick('Lowest price per Nm', bestePer[0], 'First in our comparison table, sorted by price per Nm.')}
+${basePick('On PlayStation 5', firstPs, 'Lowest price per Nm among bases the maker lists for PlayStation.')}
+<article class="pick pick-q"><p class="pick-badge">Not sure yet?</p><h3 class="pick-name">The setup match</h3><p class="pick-price"><b>5 questions</b></p>${PICK_PTS(['Budget and platform', 'Space and mount', 'Torque to aim for'])}<p class="pick-rule">Free, no account. Your answers stay in your browser.</p><div class="pick-act"><a class="btn" href="/#setup-match" data-cta="home_pick" data-quiz="start">Find your setup</a></div></article>
+</div>
+</section>`;
+const OV_HTML = `<section class="ov-sec">
+<h2>Wheel bases at a glance</h2>
+<p class="muted">The eight lowest prices per Nm from our comparison. Regular EU prices, checked ${fmtDate(WB_CHECKED)}.</p>
+<div class="table-wrap ov-wrap"><table class="ov-t"><thead><tr><th scope="col">Wheel base</th><th scope="col">Torque</th><th scope="col">Platforms</th><th scope="col">Price</th><th scope="col">Per Nm</th></tr></thead><tbody>${bestePer.slice(0, 8).map((b) => `<tr><th scope="row"><strong>${esc(b.brand)}</strong> ${esc(b.model)}</th><td data-l="Torque">${b.nm} Nm</td><td data-l="Platforms">${b.platforms.join(', ')}</td><td data-l="Price">${eurH(b.price)}</td><td data-l="Per Nm">${eurH(Math.round(perNm(b) * 100) / 100)}</td></tr>`).join('')}</tbody></table></div>
+<p><a class="btn ghost" href="/wheel-bases/compare/" data-cta="home_table">All ${BASES.length} wheel bases, with platform filter</a></p>
+</section>`;
+
 export const home = {
   path: '/',
   title: 'Find your sim racing setup | SimracingMatch',
@@ -36,7 +63,7 @@ export const home = {
   h1: 'Find the sim racing setup that fits you',
   og: 'home',
   lastmod: HOME_DATE,
-  scripts: ['/js/match.js'],
+  scripts: ['/js/match.js', '/js/q1.js'],
   description: 'Match a sim racing wheel, pedals and rig to your budget, platform and space. Manufacturer data only. Partner links disclosed — they never change the match.',
   schema: [{ '@context': 'https://schema.org', '@type': 'WebPage', url: SITE.domain + '/', dateModified: HOME_DATE }, faqSchema(homeFaq)],
   // hreflangNl left empty until /nl/ exists
@@ -79,27 +106,17 @@ ${MATCH_LIVE ? `<a class="btn lg" href="/#setup-match" data-cta="home_hero" data
 </div>
 </section>
 
+${Q1}
+
 <ul class="trustbar">
 <li>${ICONS.source}<span>Manufacturer data only, with check dates</span></li>
 <li>${ICONS.shield}<span>Match never paid for · partner links disclosed</span></li>
 <li>${ICONS.free}<span>Free, no account</span></li>
 </ul>
 
-<h2>How it works</h2>
-<ol class="steps">
-<li><strong>Answer 5 questions</strong><span class="muted"> Budget, platform, space, experience and driving style.</span></li>
-<li><strong>See setups that fit</strong><span class="muted"> Filtered by compatibility and your budget. Missing prices stay “unknown”.</span></li>
-<li><strong>Check the sources</strong><span class="muted"> Every figure links back to the manufacturer or official shop.</span></li>
-</ol>
+${PICKS_HTML}
 
-<h2>Wheel base guides</h2>
-<ul class="wb-links">
-<li><a href="/wheel-bases/compare/" data-cta="home_wb">Compare direct drive wheel bases</a><span class="muted"> Torque, platforms, EU price and price per Nm for six brands.</span></li>
-<li><a href="/wheel-bases/direct-drive-vs-belt/" data-cta="home_wb">Direct drive vs belt driven wheels</a><span class="muted"> How gear, belt and direct drive differ.</span></li>
-<li><a href="/wheel-bases/how-much-torque/" data-cta="home_wb">How much torque do you need?</a><span class="muted"> What makers advise, and what your mount must hold.</span></li>
-<li><a href="/wheel-bases/moza-vs-fanatec/" data-cta="home_wb">Moza vs Fanatec</a><span class="muted"> Both brands’ direct drive bases: torque, price and platforms.</span></li>
-</ul>
-<p class="muted">Updated <time datetime="${HOME_DATE}">${fmtDate(HOME_DATE)}</time></p>
+${OV_HTML}
 
 <section id="setup-match" class="band">
 <h2>The setup match: 5 questions</h2>
@@ -120,14 +137,32 @@ ${q(5, 'style', 'Driving style', [['casual', 'Casual (GT, F1, Forza)'], ['compet
 <script type="application/json" id="match-data">${matchJson()}</script>
 </section>
 
+<section class="method-band">
+<h2>How it works</h2>
+<ol class="steps">
+<li><strong>Answer 5 questions</strong><span class="muted"> Budget, platform, space, experience and driving style.</span></li>
+<li><strong>See setups that fit</strong><span class="muted"> Filtered by compatibility and your budget. Missing prices stay “unknown”.</span></li>
+<li><strong>Check the sources</strong><span class="muted"> Every figure links back to the manufacturer or official shop.</span></li>
+</ol>
 <h2>How we work</h2>
 <ol class="steps">
 <li><strong>Source only.</strong><span class="muted"> Specs and prices from the manufacturer or official shop, with a check date. If it is not public, we write “unknown”.</span></li>
 <li><strong>No stars.</strong><span class="muted"> We do not invent scores or show buyer star ratings. The match follows fixed rules on your answers.</span></li>
 <li><strong>The match stays honest.</strong><span class="muted"> Links through which we may earn a fee are disclosed where they appear. They never change the match. In store lists, partner stores come first, marked Partner.</span></li>
 </ol>
+</section>
+
+<h2>Wheel base guides</h2>
+<ul class="wb-links">
+<li><a href="/wheel-bases/compare/" data-cta="home_wb">Compare direct drive wheel bases</a><span class="muted"> Torque, platforms, EU price and price per Nm for six brands.</span></li>
+<li><a href="/wheel-bases/direct-drive-vs-belt/" data-cta="home_wb">Direct drive vs belt driven wheels</a><span class="muted"> How gear, belt and direct drive differ.</span></li>
+<li><a href="/wheel-bases/how-much-torque/" data-cta="home_wb">How much torque do you need?</a><span class="muted"> What makers advise, and what your mount must hold.</span></li>
+<li><a href="/wheel-bases/moza-vs-fanatec/" data-cta="home_wb">Moza vs Fanatec</a><span class="muted"> Both brands’ direct drive bases: torque, price and platforms.</span></li>
+</ul>
+<p class="muted">Updated <time datetime="${HOME_DATE}">${fmtDate(HOME_DATE)}</time></p>
 
 ${faqHtml(homeFaq)}
+<section class="cta-band"><div><h2>Ready to choose?</h2><p>Answer five questions and see which wheel bases fit your platform, budget and space.</p></div><a class="btn lg" href="/#setup-match" data-cta="home_band" data-quiz="start">Find your setup</a></section>
 <p class="author">By ${SITE.owner} · Questions? <a href="mailto:${SITE.email}">${SITE.email}</a></p>`,
 };
 

@@ -89,7 +89,7 @@ export function productExitAnchor(href) {
 export const PARTNER_NOOT = 'Some links are partner links; this never affects the ranking.';
 export const NOOT_HTML = `<p class="pnoot">${PARTNER_NOOT}</p>`;
 // Partners first (Dave 2-12-2026): pages whose store list puts partners first get this shorter note instead.
-export const PEERST_PADEN = new Set(['/wheel-bases/compare/']);
+export const PEERST_PADEN = new Set(['/wheel-bases/compare/', '/']);
 export const NOOT_KORT = '<p class="pnoot">Some links are partner links.</p>';
 // Footer (fine print, every page): the fuller disclosure, says what a partner link is (SC review e4176d2). The notes next to the buttons stay PARTNER_NOOT.
 export const FOOTER_NOOT = 'Some links are partner links, which may earn us a commission; this never affects the match.';

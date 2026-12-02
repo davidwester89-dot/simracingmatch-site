@@ -164,7 +164,7 @@ const zonderFoto = (s) => s.replace(/<figure class="post-fig[\s\S]*?<\/figure>/g
 const FOTO = /[\\/]img[\\/]blog[\\/]/;
 // Partners eerst (Dave 2-12): drie pagina's met bodywijziging overslaan; overal de nieuwe CSS (.ptag/.stores) en de footerzin
 // terugzetten, en in de sitemap de lastmod van die drie pagina's gelijk aan de basis.
-const DR_0212 = new Set(['dist/index.html', 'dist/wheel-bases/compare/index.html', 'dist/disclaimer/index.html']);
+const DR_0212 = new Set(['dist/index.html', 'dist/js/q1.js', 'dist/wheel-bases/compare/index.html', 'dist/disclaimer/index.html']);
 const DR_LOCS = ['/', '/wheel-bases/compare/', '/disclaimer/'];
 const zonderDesign = (f, s, basis) => {
   let r = s.replace(/\.ptag\{[\s\S]*?(?=<\/style>)/, '').replace('which may earn us a commission; this never affects the match.', 'which may earn us a commission; this never affects the ranking.');
