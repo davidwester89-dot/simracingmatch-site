@@ -3,7 +3,7 @@ slug: sim-racing-setup-cost
 title: "Sim racing setup cost: budget, mid-range and high-end"
 description: "What does a sim racing setup cost? Wheel base, wheel, pedals, cockpit and screen per budget tier from brand pages, plus where to spend first."
 datePublished: 2026-11-26
-dateModified: 2026-11-26
+dateModified: 2026-12-02
 updatedLine: true
 keyword: sim racing setup cost
 ---
@@ -86,8 +86,8 @@ Not sure which base fits your platform and budget? Our match on the [home page](
 - [Asetek Racing: Initium Steering Wheel (PC)](https://www.asetek.com/simsports/product/initium-steering-wheel-pc/)
 - [Asetek Racing: Forte Direct Drive Wheelbase 18Nm](https://www.asetek.com/simsports/product/forte-direct-drive-wheelbase-18nm/)
 - [Asetek Racing: Forte Formula Pro Steering Wheel](https://www.asetek.com/simsports/product/forte-formula-pro-steering-wheel/)
-- [Sim-Lab: XP1 Loadcell Pedal Set](https://sim-lab.eu/en-nl/products/pedal-set-xp1-loadcell-sim-racing)
-- [Sim-Lab: GT1 Evo Sim Racing Cockpit](https://sim-lab.eu/en-nl/products/gt1-evo-sim-racing-cockpit)
-- [Sim-Lab: P1X Pro Sim Racing Cockpit](https://sim-lab.eu/en-nl/products/p1x-pro-sim-racing-cockpit)
-- [Sim-Lab: GT1 Integrated Vario Monitor Mount](https://sim-lab.eu/en-nl/products/gt1-pro-integrated-monitor-mount-1)
-- [Sim-Lab: Freestanding Vario Monitor Mount](https://sim-lab.eu/en-nl/products/vario-triple-monitor-mount-sim-racing)
+- [Sim-Lab: XP1 Loadcell Pedal Set](https://sim-lab.eu/en-nl/products/pedal-set-xp1-loadcell-sim-racing?ref=SINRACINGMATCH)
+- [Sim-Lab: GT1 Evo Sim Racing Cockpit](https://sim-lab.eu/en-nl/products/gt1-evo-sim-racing-cockpit?ref=SINRACINGMATCH)
+- [Sim-Lab: P1X Pro Sim Racing Cockpit](https://sim-lab.eu/en-nl/products/p1x-pro-sim-racing-cockpit?ref=SINRACINGMATCH)
+- [Sim-Lab: GT1 Integrated Vario Monitor Mount](https://sim-lab.eu/en-nl/products/gt1-pro-integrated-monitor-mount-1?ref=SINRACINGMATCH)
+- [Sim-Lab: Freestanding Vario Monitor Mount](https://sim-lab.eu/en-nl/products/vario-triple-monitor-mount-sim-racing?ref=SINRACINGMATCH)
