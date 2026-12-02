@@ -371,3 +371,6 @@ html[data-theme] .hero h1 em{font-style:normal;color:inherit}
 @media(max-width:699px){.ov-sec .table-wrap{border:0;overflow:visible}.ov-sec .table-wrap table.ov-t{min-width:0}.ov-t thead{display:none}.ov-t,.ov-t tbody,.ov-t tr,.ov-t th,.ov-t td{display:block}.ov-t tr{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 10px;background:var(--card)}.ov-t th,.ov-t td{border:0;padding:3px 0}.ov-t td{display:flex;justify-content:space-between;gap:12px}.ov-t td::before{content:attr(data-l);color:var(--muted)}}
 .method-band{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:4px 24px 8px;margin:28px 0}
 .cta-band{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;background:linear-gradient(135deg,#1f1308,#181b22);border:1px solid var(--brand);border-radius:16px;padding:24px;margin:28px 0}.cta-band h2{margin:0 0 4px}.cta-band p{margin:0;color:var(--muted)}
+
+/* Partnertag: label "Official Partner" (3-12) */
+.ptag::before{content:"Official";margin-right:.25em}
