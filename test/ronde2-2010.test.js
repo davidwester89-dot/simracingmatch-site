@@ -14,7 +14,7 @@ test('footer and disclaimer: no "score"; order never depends on commission', () 
   const footer = h.slice(h.indexOf('<footer'), h.indexOf('</footer>'));
   assert.doesNotMatch(main, /score/i);
   assert.doesNotMatch(footer, /score/i);
-  assert.match(main, /never affect the match or on-page order/);
+  assert.match(main, /never affect the match or the order of our comparison table\. In store lists, partner stores come first and are marked Partner\./); // partners eerst (Dave 2-12)
 });
 
 test('fee wording is a possibility ("may earn"), not a certainty', () => {
@@ -38,7 +38,7 @@ test('small body/source text at least 16px; consent link and crumbs at least 44p
 });
 
 test('SC ronde 2 fix: plural "They never change", 44px tap targets, hero/brands/kicker 1rem', () => {
-  assert.match(read('src/pages.mjs'), /They never change the match or the order\./);
+  assert.match(read('src/pages.mjs'), /They never change the match\. In store lists, partner stores come first, marked Partner\./); // partners eerst (Dave 2-12)
   assert.doesNotMatch(read('src/pages.mjs'), /It never changes the match/);
   const css = read('src/assets/css/style.css');
   assert.match(css, /footer\.site li a, \.article-body h2\.src-h\+ul a, \.post-cta a\{display:inline-block;min-height:44px;padding-block:12px;box-sizing:border-box\}/);

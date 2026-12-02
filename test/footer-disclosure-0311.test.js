@@ -12,7 +12,7 @@ test('footer: partner disclosure on every page', () => {
   execSync('node build.mjs', { env: { ...process.env, BASE: '', PREVIEW: '' }, stdio: 'ignore' });
   const pages = files('dist');
   assert.ok(pages.length > 5);
-  assert.equal(FOOTER_NOOT, 'Some links are partner links, which may earn us a commission; this never affects the ranking.');
+  assert.equal(FOOTER_NOOT, 'Some links are partner links, which may earn us a commission; this never affects the match.'); // partners eerst (Dave 2-12)
   for (const f of pages) {
     const h = readFileSync(f, 'utf8');
     if (!h.includes('<footer')) continue;

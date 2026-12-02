@@ -3,7 +3,7 @@ import { mkdirSync, writeFileSync, cpSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { layout, SITE, BASE, PREVIEW } from './src/layout.mjs';
 import { allPages } from './src/pages.mjs';
-import { partnerNoten } from './src/lib/partnerlinks.js';
+import { partnerNoten, NOOT_HTML, NOOT_KORT, PEERST_PADEN } from './src/lib/partnerlinks.js'; // partners first (2-12): shorter note on store-list pages
 
 const OUT = 'dist';
 const THEME = (process.env.THEME || 'A').toUpperCase(); // A = Night Race, B = Pit Wall Telemetry
@@ -15,6 +15,7 @@ const write = (p, s) => { mkdirSync(dirname(p), { recursive: true }); writeFileS
 const pages = allPages().map(nuchterDatum);
 for (const p of pages) {
   let html = partnerNoten(layout(p));
+  if (PEERST_PADEN.has(p.path)) html = html.replaceAll(NOOT_HTML, NOOT_KORT);
   // Theme class on <html> for CSS variants
   html = html.replace('<html lang="en">', `<html lang="en" data-theme="${THEME}">`);
   write(p.path.endsWith('.html') ? join(OUT, p.path) : join(OUT, p.path, 'index.html'), html);

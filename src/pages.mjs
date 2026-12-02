@@ -3,7 +3,7 @@ import { PRIVACY_UPDATED, PRIVACY_UPDATED_ISO, cookieTable, partnerNetwork, lega
 import { CONSENT_KEY } from './lib/consent.js';
 import { PARTNERLINKS, mozaEuProductExit } from './lib/partnerlinks.js';
 import { loadPosts, blogIndexPage, blogPostPages } from './blog.mjs';
-import { wheelBasePages, MVF_DATE, BASES, WB_LOGOS, WB_CHECKED, MATCH_DATE, HOME_DATE } from './wheelbases.mjs';
+import { wheelBasePages, MVF_DATE, BASES, WB_LOGOS, WB_CHECKED, MATCH_DATE, HOME_DATE, DR_DATE } from './wheelbases.mjs';
 export { MATCH_DATE };
 /** Quiz data. `url` stays the editorial manufacturer page. `exit` is a neutral manufacturer href only; match-logic.js never reads it. */
 export const matchJson = () => JSON.stringify({
@@ -25,7 +25,7 @@ const faqHtml = (faq) => `<h2>FAQ</h2>${faq.map(([q, a]) => `<details><summary>$
 const homeFaq = [
   ['What is SimracingMatch?', 'An English-language site that helps you choose a sim racing setup. The setup match asks five questions about budget, platform, space, experience and driving style, and shows the wheel bases that fit your answers.'],
   ['Where do the specs and prices come from?', 'Only from the manufacturer or the official shop, with the date we checked them. No invented specs, prices or stars.'],
-  ['Do you earn from recommendations?', 'Sometimes, via a partner link. Those links are disclosed where they appear and never affect the match or the order.'],
+  ['Do you earn from recommendations?', 'Sometimes, via a partner link. Those links are disclosed where they appear and never affect the match. In store lists, partner stores come first and are marked Partner.'],
   ['How does the match pick wheel bases?', 'With fixed rules: your platform and budget filter the bases in our comparison table, your mount adds the makers’ mount warnings, and your experience and driving style set the torque range to aim for. Within that, the order is price per Nm. Partner links are never an input. Email <a href="mailto:info@simracingmatch.com">info@simracingmatch.com</a> with questions.'],
 ];
 
@@ -37,7 +37,7 @@ export const home = {
   og: 'home',
   lastmod: HOME_DATE,
   scripts: ['/js/match.js'],
-  description: 'Match a sim racing wheel, pedals and rig to your budget, platform and space. Manufacturer data only. Partner links disclosed — they never change the order.',
+  description: 'Match a sim racing wheel, pedals and rig to your budget, platform and space. Manufacturer data only. Partner links disclosed — they never change the match.',
   schema: [{ '@context': 'https://schema.org', '@type': 'WebPage', url: SITE.domain + '/', dateModified: HOME_DATE }, faqSchema(homeFaq)],
   // hreflangNl left empty until /nl/ exists
   hreflangNl: '',
@@ -81,7 +81,7 @@ ${MATCH_LIVE ? `<a class="btn lg" href="/#setup-match" data-cta="home_hero" data
 
 <ul class="trustbar">
 <li>${ICONS.source}<span>Manufacturer data only, with check dates</span></li>
-<li>${ICONS.shield}<span>Ranking never paid for · partner links disclosed</span></li>
+<li>${ICONS.shield}<span>Match never paid for · partner links disclosed</span></li>
 <li>${ICONS.free}<span>Free, no account</span></li>
 </ul>
 
@@ -124,7 +124,7 @@ ${q(5, 'style', 'Driving style', [['casual', 'Casual (GT, F1, Forza)'], ['compet
 <ol class="steps">
 <li><strong>Source only.</strong><span class="muted"> Specs and prices from the manufacturer or official shop, with a check date. If it is not public, we write “unknown”.</span></li>
 <li><strong>No stars.</strong><span class="muted"> We do not invent scores or show buyer star ratings. The match follows fixed rules on your answers.</span></li>
-<li><strong>Partner links change nothing.</strong><span class="muted"> Links through which we may earn a fee are disclosed where they appear. They never change the match or the order.</span></li>
+<li><strong>The match stays honest.</strong><span class="muted"> Links through which we may earn a fee are disclosed where they appear. They never change the match. In store lists, partner stores come first, marked Partner.</span></li>
 </ol>
 
 ${faqHtml(homeFaq)}
@@ -156,15 +156,15 @@ ${rights(SITE.email)}</article>`,
 };
 
 export const disclaimer = {
-  path: '/disclaimer/', title: 'Disclaimer | SimracingMatch', h1: 'Disclaimer', crumb: 'Disclaimer', og: 'home', lastmod: MATCH_DATE,
+  path: '/disclaimer/', title: 'Disclaimer | SimracingMatch', h1: 'Disclaimer', crumb: 'Disclaimer', og: 'home', lastmod: DR_DATE,
   description: 'Terms for SimracingMatch: where specs and prices come from, how partner links work, and what the match result means.',
   hreflangNl: '',
   body: `<article class="prose"><h1>Disclaimer</h1>
-<p class="muted">Updated <time datetime="${MATCH_DATE}">${fmtDate(MATCH_DATE)}</time></p>
+<p class="muted">Updated <time datetime="${DR_DATE}">${fmtDate(DR_DATE)}</time></p>
 <p>SimracingMatch summarises sim racing hardware from what manufacturers and official shops publish. We aim to keep pages accurate and current, and we show the last check date on each page.</p>
 <h2>Specs and prices</h2><p>All specs and prices come from the manufacturer or official shop on the date shown. Prices, stock and platform compatibility can change. The seller’s offer always wins.</p>
 <h2>The match</h2><p>The setup match is a helper based on fixed rules and your answers. It is a first shortlist, not personal advice. Always confirm compatibility with the manufacturer.</p>
-<h2>Partner links</h2><p>For some products we may earn a fee if you buy through us. Those links are always disclosed where they appear. They never affect the match or on-page order.</p>
+<h2>Partner links</h2><p>For some products we may earn a fee if you buy through us. Those links are always disclosed where they appear. They never affect the match or the order of our comparison table. In store lists, partner stores come first and are marked Partner.</p>
 <h2>No reviews or stars</h2><p>We do not show star ratings or invented tests we have not done.</p>
 <h2>Brands</h2><p>Brand names belong to their owners. SimracingMatch is not affiliated with those brands.</p>
 <h2>Spotted an error?</h2><p>Email <a href="mailto:${SITE.email}">${SITE.email}</a> and we will fix it with a source.</p></article>`,

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { execSync } from 'node:child_process';
-import { partnerBlokken, partnerNoten, metNoot, NOOT_HTML, PARTNER_NOOT, B_RE, B_LABEL } from '../src/lib/partnerlinks.js';
+import { NOOT_KORT, partnerBlokken, partnerNoten, metNoot, NOOT_HTML, PARTNER_NOOT, B_RE, B_LABEL } from '../src/lib/partnerlinks.js';
 
 // Partnerzin i.p.v. label per knop: precies één zin per blok met partnerlinks; rel sponsored nofollow noopener blijft.
 const A = '<a class="btn" href="https://example.com/a" rel="sponsored nofollow noopener" data-vendor="x">Naar A</a>';
@@ -41,10 +41,10 @@ test('build: geen label per knop, precies 1 zin per partnerblok, rel sponsored n
     const bl = partnerBlokken(s, { kaal: true }).filter((b) => b.partner);
     for (const m of ls) assert.ok(bl.some((b) => m.index > b.start && m.index < b.end), `${f}: partnerlink buiten een blok`);
     for (const b of bl) {
-      assert.ok(s.startsWith(NOOT_HTML, b.end), `${f}: blok met partnerlink zonder zin`);
+      assert.ok(s.startsWith(NOOT_HTML, b.end) || s.startsWith(NOOT_KORT, b.end), `${f}: blok met partnerlink zonder zin`);
       assert.ok(!s.slice(b.start, b.end).includes(NOOT_HTML), `${f}: zin binnen een blok`);
     }
-    assert.equal(s.split(NOOT_HTML).length - 1, bl.length, `${f}: aantal zinnen ≠ aantal partnerblokken`);
+    assert.equal(s.split(NOOT_HTML).length - 1 + s.split(NOOT_KORT).length - 1, bl.length, `${f}: aantal zinnen ≠ aantal partnerblokken`);
     links += ls.length; blokken += bl.length;
   }
   assert.ok(links > 0 && blokken > 0, 'live partnerlinks verwacht');

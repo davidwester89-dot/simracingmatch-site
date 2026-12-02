@@ -23,7 +23,11 @@ export const MOZA_REF_DATE = '2026-11-06';
 /** L7 push date of neutral Moza links on /wheel-bases/compare/. */
 export const MOZA_EU_EXIT_DATE = '2026-11-11';
 /** L7 push date of / for neutral quiz exits and removal of the quiz partner note. */
-export const HOME_DATE = '2026-11-11';
+export const HOME_DATE = '2026-12-02'; // partners first 2-12 (was 2026-11-11)
+// Partners first (Dave 2-12-2026): partner stores first in store lists, with the tag Partner. The match and the table order
+// (price per Nm) stay as they are. Body change on /, /wheel-bases/compare/ and /disclaimer/.
+export const DR_DATE = '2026-12-02';
+export const PTAG = '<span class="ptag">Partner<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 10.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
 /** Day we read every price and spec on the manufacturer pages. */
 export const WB_CHECKED = '2026-10-28';
 
@@ -85,6 +89,7 @@ const STORES = [
   ['thrustmaster', 'Thrustmaster', 'https://shop.thrustmaster.com/en_eu/products-steering-wheels/plateform.html'],
 ];
 
+const STORES_PEERST = [...STORES.filter(([, , h]) => Object.values(PARTNERLINKS).includes(h)), ...STORES.filter(([, , h]) => !Object.values(PARTNERLINKS).includes(h))];
 const g3FaqHtml = (faq) => `<h2>FAQ</h2>${faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${a}</p></details>`).join('')}`;
 const g3FaqSchema = (faq) => ({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a.replace(/<[^>]+>/g, '') } })) });
 const page = ({ path, title, h1, crumb, description, keyword, body, scripts, faq, published = WB_DATE, updated = WB_DATE, checked = WB_CHECKED, updatedLine = updated !== published }) => ({
@@ -152,7 +157,7 @@ export const wbCompare = page({
   keyword: 'direct drive wheel base comparison',
   description: 'Compare direct drive wheel bases from Moza, Fanatec, Simucube, Asetek, Logitech G and Thrustmaster: torque, platforms, EU price and price per Nm.',
   scripts: ['/js/wb-filter.js'],
-  updated: MOZA_EU_EXIT_DATE,
+  updated: DR_DATE,
   body: `<p class="lead">This table puts the direct drive wheel bases that six brands sell on their own EU stores side by side: torque, platforms, regular price and price per Nm. We read every figure on the maker’s product page on ${fmtDate(WB_CHECKED)}. The order is price per Nm, lowest first, and it never depends on commission.</p>
 <p>New to direct drive? Read <a href="/wheel-bases/direct-drive-vs-belt/">how direct drive differs from belt and gear drive</a> first. Not sure how strong a base you need? See <a href="/wheel-bases/how-much-torque/">how much torque you need for sim racing</a>. Choosing between two brands? Read <a href="/wheel-bases/moza-vs-fanatec/">Moza vs Fanatec</a>.</p>
 <h2>The comparison table</h2>
@@ -188,8 +193,8 @@ ${compareTable()}
 <li><strong>Announced, not yet on sale:</strong> Moza’s PS5 bases and the Thrustmaster T-GT III. See the <a href="/blog/ps5-direct-drive-wheels-2026/">PS5 article</a> and the <a href="/blog/simracing-expo-2026-announcements/">SimRacing Expo 2026 round-up</a>.</li>
 </ul>
 <h2>Brand stores</h2>
-<p>The brand stores below are listed in alphabetical order. That order says nothing about the table.</p>
-<div class="out actions">${STORES.map(([v, n, h], i) => knop(h, `wb_compare_${i + 1}`, { partner: Object.values(PARTNERLINKS).includes(h), label: n, vendor: v, cls: 'btn ghost', track: v !== 'moza' })).join('')}</div>
+<p>Partner stores come first, then the other brand stores in alphabetical order. That order says nothing about the table.</p>
+<div class="out actions stores">${STORES_PEERST.map(([v, n, h], i) => { const partner = Object.values(PARTNERLINKS).includes(h); return `<span class="store">${knop(h, `wb_compare_${i + 1}`, { partner, label: n, vendor: v, cls: 'btn ghost', track: v !== 'moza' })}${partner ? PTAG : ''}</span>`; }).join('')}</div>
 ${cluster('/wheel-bases/compare/')}
 ${sources(sortedBases().map((b) => [`${b.brand}: ${b.model}`, b.url]).concat([
   ['Simucube FAQ (platforms)', 'https://simucube.com/pages/faq'],

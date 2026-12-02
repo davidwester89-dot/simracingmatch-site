@@ -9,7 +9,7 @@ import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { matchBases } from '../src/assets/js/match-logic.js';
 import { quizShopLink } from '../src/assets/js/match-exit.js';
-import { MOZA_EU_PRODUCT_EXITS, PARTNERLINKS, NOOT_HTML, partnerVendor, mozaEuProductExit, mozaExitSlug, productExitAnchor } from '../src/lib/partnerlinks.js';
+import { NOOT_KORT, MOZA_EU_PRODUCT_EXITS, PARTNERLINKS, NOOT_HTML, partnerVendor, mozaEuProductExit, mozaExitSlug, productExitAnchor } from '../src/lib/partnerlinks.js';
 import { BASES, sortedBases } from '../src/wheelbases.mjs';
 import { matchJson } from '../src/pages.mjs';
 import { renderMarkdown } from '../src/markdown.mjs';
@@ -118,8 +118,8 @@ test('all served Moza links are neutral in production and preview; only genuine 
       assert.equal(anchors(table).filter((t) => hrefOf(t) === href).length, 1, model);
     }
     assert.ok(!c.includes('</table></div></div>' + NOOT_HTML), 'table: no partner note after neutral product links');
-    assert.ok(c.includes('<div class="out actions">'), 'store block retained');
-    assert.ok(c.includes('</a></div>' + NOOT_HTML), 'store note retained for PXN and Sim-Lab');
+    assert.ok(c.includes('<div class="out actions stores">'), 'store block retained'); // partners eerst 2-12
+    assert.ok(c.includes('</span></div>' + NOOT_KORT), 'store note retained for PXN and Sim-Lab'); // partners eerst 2-12: korte zin
     for (const vendor of ['simlab', 'pxn']) assert.match(c, new RegExp(`rel="sponsored nofollow noopener"[^>]*data-vendor="${vendor}"`));
     const store = anchors(c).find((tag) => hrefOf(tag) === 'https://eu.mozaracing.com/');
     assert.ok(store, 'Moza store remains in its original row');
@@ -137,7 +137,8 @@ test('all served Moza links are neutral in production and preview; only genuine 
 test('neutralisation dates: visible, dateModified and sitemap lastmod all equal 11 Nov 2026', () => {
   execSync('node build.mjs', { stdio: 'ignore', env: { ...process.env, BASE: '', PREVIEW: '', GO_LIVE: '1', THEME: 'A' } });
   const sitemap = readFileSync('dist/sitemap.xml', 'utf8');
-  for (const path of ['/', '/wheel-bases/compare/', '/blog/simracing-expo-2026-announcements/']) {
+  // '/' en /wheel-bases/compare/ staan sinds 2-12 op de datum van partners eerst (test/wheelbases.test.js, test/match.test.js).
+  for (const path of ['/blog/simracing-expo-2026-announcements/']) {
     const s = readFileSync(`dist${path}index.html`, 'utf8');
     assert.match(s, new RegExp(`(?:Updated\\s+|<time datetime="${revisieDatum(path, '2026-11-11')}">)${revisieDatum(path, '2026-11-11').endsWith('18') ? '18' : '11'} November 2026`));
     assert.match(s, new RegExp(`"dateModified":"${revisieDatum(path, '2026-11-11')}"`));

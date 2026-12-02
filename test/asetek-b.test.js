@@ -162,15 +162,29 @@ const zonderCredit = (s) => s.replace(/ <span class="credit">[\s\S]*?<\/span><\/
 // Dave 1-12-2026: CC-foto's vervangen door fabrikantfoto's en 'Photo credits' weg; foto's zelf vallen buiten deze B-vergelijking.
 const zonderFoto = (s) => s.replace(/<figure class="post-fig[\s\S]*?<\/figure>/g, '‹fig›').replace(/<h2 class="src-h">Photo credits<\/h2><ul class="credits">[\s\S]*?<\/ul>/g, '');
 const FOTO = /[\\/]img[\\/]blog[\\/]/;
+// Partners eerst (Dave 2-12): drie pagina's met bodywijziging overslaan; overal de nieuwe CSS (.ptag/.stores) en de footerzin
+// terugzetten, en in de sitemap de lastmod van die drie pagina's gelijk aan de basis.
+const DR_0212 = new Set(['dist/index.html', 'dist/wheel-bases/compare/index.html', 'dist/disclaimer/index.html']);
+const DR_LOCS = ['/', '/wheel-bases/compare/', '/disclaimer/'];
+const zonderDesign = (f, s, basis) => {
+  let r = s.replace(/\.ptag\{[^}]*\}\.ptag svg\{[^}]*\}\.stores \.store\{[^}]*\}/, '').replace('which may earn us a commission; this never affects the match.', 'which may earn us a commission; this never affects the ranking.');
+  if (f === 'dist/sitemap.xml') for (const l of DR_LOCS) {
+    const loc = `<loc>https://simracingmatch.com${l}</loc><lastmod>`;
+    const m = basis.match(new RegExp(loc.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&') + '([^<]*)<'));
+    if (m) r = r.replace(new RegExp(loc.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&') + '[^<]*<'), loc + m[1] + '<');
+  }
+  return r;
+};
 test('Asetek B: alleen bestaande woorden; build byte-gelijk aan de stand vóór B na het terugzetten van de B-links (ranking, datums, tabellen, bronnen)', (t) => {
   build();
   const b = basis(); if (!b) { t.skip(`${PRE_B} niet in deze clone`); return; }
   let metB = 0;
   for (const f of walk('dist')) {
-    if (f === WK48 || SIMLAB_0212.has(f) || G3_0212.has(f) || AMAZON_0212.has(f) || WALL_JS.test(f) || FOTO.test(f)) continue;
+    if (DR_0212.has(f) || f === WK48 || SIMLAB_0212.has(f) || G3_0212.has(f) || AMAZON_0212.has(f) || WALL_JS.test(f) || FOTO.test(f)) continue;
     const o = join(b, 'dist', relative('dist', f));
     assert.ok(existsSync(o), `nieuw bestand ${f}`);
-    const x = Buffer.from(zonderFoto(zonderCrop(readFileSync(f, 'utf8')))), y = Buffer.from(zonderFoto(zonderCrop(zonderCredit(readFileSync(o, 'utf8'))))); // bronregel onder foto's weg (Dave 1-12-2026)
+    const yRaw = readFileSync(o, 'utf8');
+    const x = Buffer.from(zonderDesign(f, zonderFoto(zonderCrop(readFileSync(f, 'utf8'))), yRaw)), y = Buffer.from(zonderFoto(zonderCrop(zonderCredit(yRaw)))); // bronregel onder foto's weg (Dave 1-12-2026)
     if (x.equals(y)) continue;
     const xs = stripNet(zonderWall(naB(f, x.toString('utf8')), y.toString('utf8')));
     if (xs === y.toString('utf8')) continue;
