@@ -115,13 +115,55 @@ if (consent.enabled) {
   banner = ensure();
   if (consent.init()) open(false);
   else hideQuiet();
+  // Anonieme klikteller (geen cookies, geen IP, geen ID's; telt ook zonder toestemming).
+  // Stuurt per partnerklik: site, pagina, partner, doel (host+pad van de link), bron van het bezoek, apparaattype en knoppositie.
+  // De bron (bijv. "google" of "chatgpt") staat alleen tijdens dit tabblad in sessionStorage; niets wordt aan een persoon gekoppeld.
+  var ktBron = (function () {
+    var K = "kt_bron", eigen = location.hostname.replace(/^www\./, ""), lijst = [
+      [/(^|\.)gemini\.google\./, "gemini"], [/(^|\.)(chatgpt\.com|chat\.openai\.com)$/, "chatgpt"], [/(^|\.)perplexity\.ai$/, "perplexity"],
+      [/(^|\.)copilot\.microsoft\.com$/, "copilot"], [/(^|\.)claude\.ai$/, "claude"], [/(^|\.)google\./, "google"], [/(^|\.)bing\.com$/, "bing"],
+      [/(^|\.)duckduckgo\.com$/, "duckduckgo"], [/(^|\.)ecosia\.org$/, "ecosia"], [/(^|\.)yahoo\./, "yahoo"], [/(^|\.)(facebook\.com|fb\.com)$/, "facebook"],
+      [/(^|\.)instagram\.com$/, "instagram"], [/(^|\.)reddit\.com$/, "reddit"], [/(^|\.)(youtube\.com|youtu\.be)$/, "youtube"], [/(^|\.)tiktok\.com$/, "tiktok"],
+      [/(^|\.)(linkedin\.com|lnkd\.in)$/, "linkedin"], [/(^|\.)(x\.com|twitter\.com|t\.co)$/, "x"], [/(^|\.)discord(app)?\.com$/, "discord"],
+      [/(^|\.)pinterest\./, "pinterest"], [/(^|\.)whatsapp\.(com|net)$/, "whatsapp"]
+    ], bron = null, opgeslagen = null;
+    try { opgeslagen = sessionStorage.getItem(K); } catch (e) {}
+    try {
+      var utm = new URLSearchParams(location.search).get("utm_source");
+      if (utm) bron = "utm-" + utm.toLowerCase().replace(/[^a-z0-9.-]/g, "").slice(0, 30);
+      else if (!document.referrer) bron = opgeslagen ? null : "direct";
+      else {
+        var h = new URL(document.referrer).hostname.replace(/^www\./, "");
+        if (h !== eigen) {
+          bron = h.replace(/[^a-z0-9.-]/g, "").slice(0, 40);
+          for (var i = 0; i < lijst.length; i++) if (lijst[i][0].test(h)) { bron = lijst[i][1]; break; }
+        }
+      }
+    } catch (e) {}
+    if (bron) { try { sessionStorage.setItem(K, bron); } catch (e) {} return bron; }
+    return opgeslagen || "intern";
+  })();
+  function ktKlik(site, a, partner) {
+    try {
+      var doel = "";
+      try {
+        var u = new URL(a.href, location.href);
+        // netwerk-redirects (Daisycon, Awin, TradeTracker): het echte productadres staat in een parameter
+        u.searchParams.forEach(function (v) { if (/^https?:\/\//.test(v)) { try { u = new URL(v); } catch (e) {} } });
+        doel = u.hostname.replace(/^www\./, "") + u.pathname;
+      } catch (e) {}
+      var w = window.innerWidth || 1200, grof = window.matchMedia && matchMedia("(pointer: coarse)").matches;
+      var app = w < 768 ? "mobiel" : (grof && w < 1280 ? "tablet" : "desktop");
+      var body = JSON.stringify({ s: site, p: location.pathname, l: partner, t: doel, b: ktBron, d: app, k: (a.dataset && (a.dataset.pos || a.dataset.cta)) || "" });
+      fetch("https://klikteller.matchteller.workers.dev/", { method: "POST", body: body, keepalive: true, credentials: "omit", mode: "no-cors", headers: { "Content-Type": "text/plain" } }).catch(function () {});
+    } catch (err) {}
+  }
   document.addEventListener('click', (e) => {
     const t = e.target.closest('[data-consent-open], a[data-vendor], a[data-cta], a[data-quiz], [data-quiz]');
     if (!t) return;
     if (t.matches('[data-consent-open]')) { e.preventDefault(); open(true); return; }
     if (t.dataset.vendor) track('vendor_click', { vendor: t.dataset.vendor, page: location.pathname, position: t.dataset.pos || '', cta_type: t.dataset.cta || 'outbound' });
-    // anonieme klikteller (geen cookies/IP; telt ook zonder toestemming): alleen site, pagina en partner
-    if (t.dataset.vendor) try { fetch('https://klikteller.matchteller.workers.dev/', { method: 'POST', body: JSON.stringify({ s: 'srm', p: location.pathname, l: t.dataset.vendor }), keepalive: true, credentials: 'omit', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' } }).catch(function () {}); } catch (err) {}
+    if (t.dataset.vendor) ktKlik('srm', t, t.dataset.vendor);
     if (t.dataset.quiz === 'start' || t.dataset.cta === 'home_hero' || t.dataset.cta === 'match_teaser' || t.dataset.cta === 'nav_match') {
       if (track('quiz_start', { page: location.pathname, cta_type: t.dataset.cta || 'quiz_start' })) {
         document.dispatchEvent(new CustomEvent('sm:quiz-started'));
