@@ -3,7 +3,7 @@ slug: sim-racing-cockpit-guide
 title: "Sim racing cockpit: how to choose the right rig"
 description: "Choosing a sim racing cockpit: aluminium profile or tube frame, seat and monitor mount, what flex does to direct drive, and which rig fits your wheel base."
 datePublished: 2026-11-19
-dateModified: 2026-12-02
+dateModified: 2026-12-03
 updatedLine: true
 keyword: sim racing cockpit
 ---
@@ -57,10 +57,10 @@ The Sim-Lab cockpits in this guide are bolted profile frames, and Sim-Lab lists 
 
 On 16 November, Sim-Lab's EU store listed these regular prices for the Netherlands, without seat:
 
-- **GT1 Evo:** €379.00 bare, €508.00 with the Integrated Vario™ Single, €658.00 with the Integrated Vario™ Triple.
-- **GT1 Pro:** €649.00 bare, €778.00 with the Integrated Vario™ Single, €928.00 with the Integrated Vario™ Triple.
-- **P1X Pro:** €789.00 bare, €979.00 with the Integrated Vario™ Single, €1,089.00 with the Integrated Vario™ Triple.
-- **P1X Ultimate:** €899.00 bare, €1,088.00 with the Integrated Vario™ Single, €1,198.00 with the Integrated Vario™ Triple.
+- **[GT1 Evo](https://sim-lab.eu/en-nl/products/gt1-evo-sim-racing-cockpit?ref=SINRACINGMATCH):** €379.00 bare, €508.00 with the Integrated Vario™ Single, €658.00 with the Integrated Vario™ Triple.
+- **[GT1 Pro](https://sim-lab.eu/en-nl/products/gt1-pro-sim-racing-cockpit?ref=SINRACINGMATCH):** €649.00 bare, €778.00 with the Integrated Vario™ Single, €928.00 with the Integrated Vario™ Triple.
+- **[P1X Pro](https://sim-lab.eu/en-nl/products/p1x-pro-sim-racing-cockpit?ref=SINRACINGMATCH):** €789.00 bare, €979.00 with the Integrated Vario™ Single, €1,089.00 with the Integrated Vario™ Triple.
+- **[P1X Ultimate](https://sim-lab.eu/en-nl/products/p1x-ultimate-simracing-cockpit?ref=SINRACINGMATCH):** €899.00 bare, €1,088.00 with the Integrated Vario™ Single, €1,198.00 with the Integrated Vario™ Triple.
 
 So within one brand, a bare profile cockpit runs from €379 to €899. Seat bundles showed a lower price without an end date, so we leave those out. We only list prices from makers' own pages; other brands are not in this guide. For the P1X pair in detail, read [Sim-Lab P1X Pro vs Ultimate](/blog/sim-lab-p1x-pro-vs-ultimate/).
 

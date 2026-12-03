@@ -7,7 +7,8 @@ import { readFileSync } from 'node:fs';
 import { execSync } from 'node:child_process';
 import { NOOT_HTML } from '../src/lib/partnerlinks.js';
 execSync('node build.mjs', { stdio: 'ignore', env: { ...process.env, BASE: '', PREVIEW: '' } });
-const VERWACHT = { 'sim-lab-p1x-pro-vs-ultimate': 9, 'sim-racing-cockpit-guide': 4, 'load-cell-pedals': 2, 'sim-racing-setup-cost': 5 };
+// 3-12 (optimalisatieronde): productnamen in de tekst linken naar de productpagina; bronnen blijven. Cockpit +4, load cell +1, setup cost +5.
+const VERWACHT = { 'sim-lab-p1x-pro-vs-ultimate': 9, 'sim-racing-cockpit-guide': 8, 'load-cell-pedals': 3, 'sim-racing-setup-cost': 10 };
 const main = (slug) => (readFileSync(`dist/blog/${slug}/index.html`, 'utf8').match(/<main[\s\S]*<\/main>/) || [''])[0];
 
 test('Sim-Lab-reflinks: exact aantal, exacte ref, rel sponsored, data-vendor simlab, geen kale sim-lab-link meer', () => {

@@ -3,7 +3,7 @@ slug: sim-racing-setup-cost
 title: "Sim racing setup cost: budget, mid-range and high-end"
 description: "What does a sim racing setup cost? Wheel base, wheel, pedals, cockpit and screen per budget tier from brand pages, plus where to spend first."
 datePublished: 2026-11-26
-dateModified: 2026-12-02
+dateModified: 2026-12-03
 updatedLine: true
 keyword: sim racing setup cost
 ---
@@ -26,8 +26,8 @@ The base is the biggest single cost. Our [wheel base comparison](/wheel-bases/co
 
 Three examples from brand stores:
 
-- **PXN V10 Pro Bundle:** €259.00. PXN lists a "3.2 Nm dual-motor direct-drive" base with a 270 mm wheel and magnetic pedals in the box, for PC, PS4, Xbox One and Xbox Series X|S.
-- **PXN VD6 Bundle:** €419.00. A 6 Nm direct drive base (7 Nm peak), a 280 mm wheel and a 2-pedal set with Hall sensors, for PC.
+- **[PXN V10 Pro Bundle](https://pxnsimracing.sjv.io/7X6qgd?u=https%3A%2F%2Feu.e-pxn.com%2Fproducts%2Fpxn-v10-pro-bundle):** €259.00. PXN lists a "3.2 Nm dual-motor direct-drive" base with a 270 mm wheel and magnetic pedals in the box, for PC, PS4, Xbox One and Xbox Series X|S.
+- **[PXN VD6 Bundle](https://pxnsimracing.sjv.io/7X6qgd?u=https%3A%2F%2Feu.e-pxn.com%2Fproducts%2Fpxn-vd6-w-as-bundle-for-pc-new):** €419.00. A 6 Nm direct drive base (7 Nm peak), a 280 mm wheel and a 2-pedal set with Hall sensors, for PC.
 - **Asetek Initium:** €354.87 for the base (5.5 Nm, PC) and €151.50 for the Initium Steering Wheel (PC). Asetek shows prices excl. VAT; we add 21% Dutch VAT (our sum).
 
 How much torque you need is in [how much torque do you need?](/wheel-bases/how-much-torque/). Gear, belt or direct drive? See [direct drive vs belt](/wheel-bases/direct-drive-vs-belt/). On PS5, check the platform first: our [PS5 direct drive article](/blog/ps5-direct-drive-wheels-2026/) covers that.
@@ -36,9 +36,9 @@ How much torque you need is in [how much torque do you need?](/wheel-bases/how-m
 
 Many bundles include pedals. A load cell brake, which measures pressure instead of travel, is the usual first upgrade.
 
-- **PXN PD HM:** €79.99 for throttle and brake with Hall sensors.
-- **Sim-Lab XP1:** €399.00 for throttle and brake with a load cell, €549.00 with clutch.
-- **PXN Vector X:** €519.00 for throttle and brake, with a load cell and an angle sensor.
+- **[PXN PD HM](https://pxnsimracing.sjv.io/7X6qgd?u=https%3A%2F%2Feu.e-pxn.com%2Fproducts%2Fpxn-pd-hm-brake-throttle-pedals):** €79.99 for throttle and brake with Hall sensors.
+- **[Sim-Lab XP1](https://sim-lab.eu/en-nl/products/pedal-set-xp1-loadcell-sim-racing?ref=SINRACINGMATCH):** €399.00 for throttle and brake with a load cell, €549.00 with clutch.
+- **[PXN Vector X](https://pxnsimracing.sjv.io/7X6qgd?u=https%3A%2F%2Feu.e-pxn.com%2Fproducts%2Fpxn-vector-x-pedals):** €519.00 for throttle and brake, with a load cell and an angle sensor.
 
 All sets with brake force and platform are in our guide to [load cell pedals](/blog/load-cell-pedals/).
 
@@ -46,15 +46,15 @@ All sets with brake force and platform are in our guide to [load cell pedals](/b
 
 A desk clamp costs least, but a strong base or a load cell brake will move a desk or a chair. A wheel stand or cockpit keeps everything in place.
 
-- **PXN A10 wheel stand:** €99.99, steel and foldable.
-- **Sim-Lab GT1 Evo:** €379.00 for the bare aluminium profile cockpit, rated for 40 Nm.
-- **Sim-Lab P1X Pro:** €789.00 for the bare cockpit.
+- **[PXN A10 wheel stand](https://pxnsimracing.sjv.io/7X6qgd?u=https%3A%2F%2Feu.e-pxn.com%2Fproducts%2Fpxn-a10-sim-racing-steering-wheel-stand):** €99.99, steel and foldable.
+- **[Sim-Lab GT1 Evo](https://sim-lab.eu/en-nl/products/gt1-evo-sim-racing-cockpit?ref=SINRACINGMATCH):** €379.00 for the bare aluminium profile cockpit, rated for 40 Nm.
+- **[Sim-Lab P1X Pro](https://sim-lab.eu/en-nl/products/p1x-pro-sim-racing-cockpit?ref=SINRACINGMATCH):** €789.00 for the bare cockpit.
 
 A seat is extra on Sim-Lab's cockpits. Frame types, rigidity and space are in the [sim racing cockpit guide](/blog/sim-racing-cockpit-guide/), and the P1X pair in [Sim-Lab P1X Pro vs Ultimate](/blog/sim-lab-p1x-pro-vs-ultimate/).
 
 ## Screen or VR
 
-None of these three brands sells screens or VR headsets, so we give no price for them here. Start with the monitor or TV you already have. If you need a mount for it, Sim-Lab sells the GT1 Integrated Vario monitor mount for €129.00 and a freestanding Vario monitor mount for €279.00.
+None of these three brands sells screens or VR headsets, so we give no price for them here. Start with the monitor or TV you already have. If you need a mount for it, Sim-Lab sells the [GT1 Integrated Vario monitor mount](https://sim-lab.eu/en-nl/products/gt1-pro-integrated-monitor-mount-1?ref=SINRACINGMATCH) for €129.00 and a [freestanding Vario monitor mount](https://sim-lab.eu/en-nl/products/vario-triple-monitor-mount-sim-racing?ref=SINRACINGMATCH) for €279.00.
 
 ## Three budget tiers
 
