@@ -295,7 +295,7 @@ export const wbTorque = page({
 <li>“For most players, the sweet spot for force feedback lies between 10-15Nm, as this range provides a great balance between immersion and control. However, 8Nm can also be more than sufficient”.</li>
 <li>“At 8 Nm, the feedback is notably stronger. […] For many sim racers, 8 Nm is all they need for a great experience.”</li>
 </ul>
-<p>${bTekstlink('asetek', 'Asetek Racing')} answers the same question for its 18 Nm Forte: “Few run a base anywhere near maximum, so 18 Nm already sits above the forces you drive with day to day.” And Moza writes about the R16 Ultra: “You do not have to use the full 16 N·m output.”</p>
+<p>${bTekstlink('asetek', 'Asetek Racing', 'forte')} answers the same question for its 18 Nm Forte: “Few run a base anywhere near maximum, so 18 Nm already sits above the forces you drive with day to day.” And Moza writes about the R16 Ultra: “You do not have to use the full 16 N·m output.”</p>
 <h2>Torque per discipline: GT, formula, rally and drift</h2>
 <p>The car you drive matters more than the game. Fanatec notes that extra torque helps “especially when driving older cars without power steering or rally vehicles. However, modern race cars, like those in GT3 or Formula racing, often have power steering, meaning high torque levels are not necessary for realism.”</p>
 <ul>
@@ -314,7 +314,7 @@ export const wbTorque = page({
 <h2>What your mount has to hold</h2>
 <p>The stronger the base, the more force goes into whatever it is bolted to. If the desk or rig flexes, you lose detail and the setup can move. The makers say so plainly:</p>
 <ul>
-<li><strong>Desk clamp:</strong> the usual choice at lower torque. Fanatec’s CSL DD page lists the CSL DD Table Clamp and the ClubSport DD Table Clamp as compatible mounts. ${bTekstlink('asetek')} includes a table clamp with the Initium. Asetek lists no included table clamp for the DD10 or the Forte.</li>
+<li><strong>Desk clamp:</strong> the usual choice at lower torque. Fanatec’s CSL DD page lists the CSL DD Table Clamp and the ClubSport DD Table Clamp as compatible mounts. ${bTekstlink('asetek', '', 'initium')} includes a table clamp with the Initium. Asetek lists no included table clamp for the DD10 or the Forte.</li>
 <li><strong>Wheel stand or cockpit:</strong> Moza asks buyers of the R16 Ultra to “confirm that the mounting solution can securely support a 16 N·m direct drive wheelbase”.</li>
 <li><strong>Rigid cockpit for the strongest bases:</strong> for its 25 Nm Podium bases Fanatec says “it is particularly important to have a very strong sim cockpit, not just because of the torque, but also the physical weight (approx 10 KG).”</li>
 </ul>

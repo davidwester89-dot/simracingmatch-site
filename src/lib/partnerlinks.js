@@ -20,13 +20,31 @@ export const PARTNERLINKS = {
 export const B_PARTNERLINKS = Object.freeze({ asetek: 'https://www.asetek.com/simsports/?aff=SIMRACINGMATCH' });
 export const B_NAAM = Object.freeze({ asetek: 'Asetek' });
 export const B_LABEL = ' (partner link)';
+// Product deep links (Dave 3-12-2026: a partner link lands on the product the text is about, never on the home page).
+// Asetek: GoAffPro reads ?aff= on every page (tested 3-12: product page sets ref=SIMRACINGMATCH).
+export const ASETEK_PRODUCT = Object.freeze({
+  dd10: 'https://www.asetek.com/simsports/product/asetek-racing-dd10-eu/',
+  forte: 'https://www.asetek.com/simsports/product/forte-direct-drive-wheelbase-18nm/',
+  initium: 'https://www.asetek.com/simsports/product/initium-direct-drive-wheelbase-eu/',
+});
+export const asetekProduct = (k) => {
+  if (!ASETEK_PRODUCT[k]) throw new Error(`Unknown Asetek product ${k}`);
+  return `${ASETEK_PRODUCT[k]}?aff=SIMRACINGMATCH`;
+};
+/** Impact deep link: same tracking link, ?u= = the product page (tested 3-12 for PXN). */
+export const impactDeep = (link, url) => `${link}?u=${encodeURIComponent(url)}`;
+export const PRODUCTLINKS = Object.freeze({
+  pxnV10ProBundle: impactDeep(PARTNERLINKS.pxn, 'https://eu.e-pxn.com/products/pxn-v10-pro-bundle'),
+  simlabP1xPro: 'https://sim-lab.eu/en-nl/products/p1x-pro-sim-racing-cockpit?ref=SINRACINGMATCH',
+  asetekDd10: asetekProduct('dd10'),
+});
 /** Exactly the B links: rel sponsored + data-pos="mid" + visible label, no nested tags. Same rule as scripts/l7.config.mjs stripCta. */
 export const B_RE = /<a\b(?=[^>]*\srel="sponsored nofollow noopener")(?=[^>]*\sdata-pos="mid")[^>]*>([^<]*?) \(partner link\)<\/a>/g;
 /** html with every B link reduced to its existing word (markup and label removed). */
 export const zonderB = (html) => html.replace(new RegExp(B_RE.source, B_RE.flags), '$1');
 /** In-text partner link on an existing word. tekst = the word that is already there (default: brand name). */
-export function bTekstlink(vendor, tekst) {
-  const href = B_PARTNERLINKS[vendor];
+export function bTekstlink(vendor, tekst, product) {
+  const href = product ? asetekProduct(product) : B_PARTNERLINKS[vendor];
   if (!href) throw new Error(`bTekstlink: no B partner link for ${vendor}`);
   const t = tekst || B_NAAM[vendor];
   return `<a href="${href}" rel="sponsored nofollow noopener" target="_blank" data-vendor="${vendor}" data-cta="outbound" data-pos="mid">${t}${B_LABEL}</a>`;
@@ -65,6 +83,7 @@ export function partnerVendor(href) {
   let u; try { u = new URL(href); } catch { return ''; }
   for (const [vendor, p] of Object.entries(PARTNERLINKS)) {
     if (href === p) return vendor;
+    if (href.startsWith(`${p}?u=`)) return vendor; // Impact deep link
     const q = new URL(p);
     const ref = q.searchParams.get('ref');
     if (ref != null && u.hostname === q.hostname && u.searchParams.get('ref') === ref) return vendor;

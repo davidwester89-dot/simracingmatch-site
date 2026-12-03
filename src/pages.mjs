@@ -1,7 +1,7 @@
 import { SITE, esc, ORG, GA_ID, ICONS, SVG, fmtDate, MATCH_LIVE, MATCH_CTA } from './layout.mjs';
 import { PRIVACY_UPDATED, PRIVACY_UPDATED_ISO, cookieTable, partnerNetwork, legalBasis, transfers, retention, rights } from './privacy-gdpr.mjs';
 import { CONSENT_KEY } from './lib/consent.js';
-import { PARTNERLINKS, B_PARTNERLINKS, mozaEuProductExit, knop } from './lib/partnerlinks.js';
+import { PARTNERLINKS, B_PARTNERLINKS, PRODUCTLINKS, mozaEuProductExit, knop } from './lib/partnerlinks.js';
 import { loadPosts, blogIndexPage, blogPostPages } from './blog.mjs';
 import { wheelBasePages, MVF_DATE, BASES, WB_LOGOS, WB_CHECKED, MATCH_DATE, HOME_DATE, DR_DATE, PTAG, sortedBases, perNm } from './wheelbases.mjs';
 export { MATCH_DATE };
@@ -39,9 +39,9 @@ const PICKS_HTML = `<section class="picks-sec" aria-labelledby="h-picks">
 <h2 id="h-picks">Best pick per situation</h2>
 <p class="muted">Not sure which one fits? Take the 5-question match.</p>
 <div class="picks">
-<article class="pick"><p class="pick-badge">All in one box</p><h3 class="pick-name">PXN V10 Pro Bundle${PTAG}</h3><p class="pick-price"><b>€259.00</b> on PXN’s EU store</p>${PICK_PTS(['3.2 Nm dual-motor direct drive base', 'Wheel and magnetic pedals in the box', 'PC, PS4, Xbox One and Series X|S'])}<div class="pick-act">${knop(PARTNERLINKS.pxn, 'home_pick', { partner: true, label: 'Visit PXN', vendor: 'pxn' })}</div></article>
-<article class="pick"><p class="pick-badge">Direct drive cockpit</p><h3 class="pick-name">Sim-Lab P1X Pro${PTAG}</h3><p class="pick-price"><b>€789.00</b> bare cockpit</p>${PICK_PTS(['Aluminium profile frame', 'Wheel deck or front mount', 'Same footprint as the P1X Ultimate, €110 less'])}<div class="pick-act">${knop(PARTNERLINKS.simlab, 'home_pick', { partner: true, label: 'Visit Sim-Lab', vendor: 'simlab' })}</div></article>
-<article class="pick"><p class="pick-badge">Step up to direct drive</p><h3 class="pick-name">Asetek Racing Initium DD10${PTAG}</h3><p class="pick-price"><b>€507.39</b> regular price</p>${PICK_PTS(['10 Nm, or 14 Nm with the Boost Kit', 'PC, and Xbox with an Asetek Xbox wheel', 'From the Danish maker Asetek'])}<div class="pick-act">${knop(B_PARTNERLINKS.asetek, 'home_pick', { partner: true, label: 'Visit Asetek', vendor: 'asetek' })}</div></article>
+<article class="pick"><p class="pick-badge">All in one box</p><h3 class="pick-name">PXN V10 Pro Bundle${PTAG}</h3><p class="pick-price"><b>€259.00</b> on PXN’s EU store</p>${PICK_PTS(['3.2 Nm dual-motor direct drive base', 'Wheel and magnetic pedals in the box', 'PC, PS4, Xbox One and Series X|S'])}<div class="pick-act">${knop(PRODUCTLINKS.pxnV10ProBundle, 'home_pick', { partner: true, label: 'Visit PXN', vendor: 'pxn' })}</div></article>
+<article class="pick"><p class="pick-badge">Direct drive cockpit</p><h3 class="pick-name">Sim-Lab P1X Pro${PTAG}</h3><p class="pick-price"><b>€789.00</b> bare cockpit</p>${PICK_PTS(['Aluminium profile frame', 'Wheel deck or front mount', 'Same footprint as the P1X Ultimate, €110 less'])}<div class="pick-act">${knop(PRODUCTLINKS.simlabP1xPro, 'home_pick', { partner: true, label: 'Visit Sim-Lab', vendor: 'simlab' })}</div></article>
+<article class="pick"><p class="pick-badge">Step up to direct drive</p><h3 class="pick-name">Asetek Racing Initium DD10${PTAG}</h3><p class="pick-price"><b>€507.39</b> regular price</p>${PICK_PTS(['10 Nm, or 14 Nm with the Boost Kit', 'PC, and Xbox with an Asetek Xbox wheel', 'From the Danish maker Asetek'])}<div class="pick-act">${knop(PRODUCTLINKS.asetekDd10, 'home_pick', { partner: true, label: 'Visit Asetek', vendor: 'asetek' })}</div></article>
 <article class="pick pick-q"><p class="pick-badge">Not sure yet?</p><h3 class="pick-name">The setup match</h3><p class="pick-price"><b>5 questions</b></p>${PICK_PTS(['Budget and platform', 'Space and mount', 'Torque to aim for'])}<div class="pick-act"><a class="btn" href="/#setup-match" data-cta="home_pick" data-quiz="start">Find your setup</a></div></article>
 </div>
 </section>`;
