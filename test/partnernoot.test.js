@@ -30,7 +30,9 @@ test('build: geen label per knop, precies 1 zin per partnerblok, rel sponsored n
   execSync('node build.mjs', { stdio: 'ignore', env: { ...process.env, BASE: '', PREVIEW: '' } });
   let links = 0, blokken = 0;
   for (const f of html('dist')) {
-    const s = readFileSync(f, 'utf8');
+    let s = readFileSync(f, 'utf8');
+    // Dave 3-12-2026: geen tekstje onder de partnerkaarten op home; de vermelding staat in de footer en op /privacy/.
+    if (f.endsWith(join('dist', 'index.html')) && !f.includes(join('dist', 'blog'))) s = s.replace(/<div class="picks">[\s\S]*?<\/section>/, '');
     assert.doesNotMatch(s, /<span class="(partner|plabel)">\s*partner ?link/i, `${f}: label per knop`);
     const alle = [...s.matchAll(/<a\s[^>]*rel="[^"]*sponsored[^"]*"[^>]*>/g)];
     for (const m of alle) assert.match(m[0], /rel="sponsored nofollow noopener"/, `${f}: rel`);

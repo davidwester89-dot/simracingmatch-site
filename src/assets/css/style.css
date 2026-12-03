@@ -364,7 +364,7 @@ html[data-theme] .hero h1 em{font-style:normal;color:inherit}
 .pick-pts li{display:flex;gap:8px;align-items:flex-start}
 .pick-pts li::before{content:"";flex:none;width:16px;height:16px;margin-top:4px;border-radius:50%;background:rgba(61,214,140,.16) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' fill='none' stroke='%233dd68c' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
 .pick-rule{margin:auto 0 14px;padding-top:10px;border-top:1px dashed var(--line);font-size:.83rem;color:var(--muted);line-height:1.45}
-.pick-act .btn{width:100%;min-height:50px;font-size:1rem;padding:10px 14px}
+.pick-act{margin-top:auto}.pick-act .btn{width:100%;min-height:50px;font-size:1rem;padding:10px 14px}
 .pick-q{border-color:var(--brand)}
 @media(max-width:699px){.picks{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:84%;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px}.pick{scroll-snap-align:start}}
 .ov-t{width:100%;border-collapse:collapse;font-size:.95rem}.ov-t th,.ov-t td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left}.ov-t thead th{color:var(--muted);font-size:.85rem}
