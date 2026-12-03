@@ -40,12 +40,13 @@ export function partnerNetwork(siteName, partnerUrls) {
 export function legalBasis() {
   return `<h2>Legal basis</h2><ul>
 <li><strong>Analytics (Google Analytics):</strong> only with your consent (Article 6(1)(a) GDPR). Placing the cookies also requires your consent under the Dutch Telecommunications Act (Article 11.7a).</li>
+<li><strong>Click counter:</strong> when you click a link to a retailer, we count that click anonymously: only the date, the page and the retailer. No cookies, no IP address or other identifier, so no consent is needed. Basis: legitimate interest (Article 6(1)(f) GDPR), namely knowing which comparisons actually help visitors. The count runs via Cloudflare. Cloudflare technically sees your IP address to handle the request, but we do not receive or store it.</li>
 <li><strong>Email to us:</strong> we use your message and email address to answer your question. This is our legitimate interest (Article 6(1)(f) GDPR).</li>
 <li><strong>Hosting:</strong> technical data such as your IP address is needed to deliver the site securely. This is also legitimate interest (Article 6(1)(f) GDPR).</li></ul>`;
 }
 
 export function transfers() {
-  return `<h2>Data outside the EU</h2><p>Google (Google Analytics) and GitHub (hosting) may process data in the United States. Google LLC and GitHub, Inc. take part in the EU-US Data Privacy Framework. The European Commission has decided that data at participating companies is adequately protected (<a href="https://eur-lex.europa.eu/eli/dec_impl/2023/1795/oj" rel="noopener">Decision (EU) 2023/1795</a>). You can look up participants in the <a href="https://www.dataprivacyframework.gov/list" rel="noopener">DPF list</a>.</p>`;
+  return `<h2>Data outside the EU</h2><p>Google (Google Analytics), GitHub (hosting) and Cloudflare (click counter) may process data in the United States. Google LLC, GitHub, Inc. and Cloudflare, Inc. take part in the EU-US Data Privacy Framework. The European Commission has decided that data at participating companies is adequately protected (<a href="https://eur-lex.europa.eu/eli/dec_impl/2023/1795/oj" rel="noopener">Decision (EU) 2023/1795</a>). You can look up participants in the <a href="https://www.dataprivacyframework.gov/list" rel="noopener">DPF list</a>.</p>`;
 }
 
 export function retention(eventMonths) {

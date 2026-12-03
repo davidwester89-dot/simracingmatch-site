@@ -94,6 +94,7 @@ function zonderWall(neu, oud) {
   const style = String(oud).match(/<style>[\s\S]*?<\/style>/);
   if (style) s = s.replace(/<style>[\s\S]*?<\/style>/, style[0]);
   s = s.replace(/ 'sha256-[A-Za-z0-9+/=]+'/g, '');
+  s = s.replace(' https://klikteller.matchteller.workers.dev', ''); // anonieme klikteller in CSP (3-12-2026)
   s = s.replace(/\n<script>\(function\(\)\{window\.dataLayer=window\.dataLayer\|\|\[\];[\s\S]*?\}\)\(\);<\/script>/, '');
   s = s.replace(/\n<div class="consent" id="consent" role="dialog"[\s\S]*?<\/button><\/div><\/div><\/div>/, '');
   s = s.replace(/\n<section class="consent" id="consent"[\s\S]*?<\/section>/, ''); // cookiebanner (2-12-2026)

@@ -120,6 +120,8 @@ if (consent.enabled) {
     if (!t) return;
     if (t.matches('[data-consent-open]')) { e.preventDefault(); open(true); return; }
     if (t.dataset.vendor) track('vendor_click', { vendor: t.dataset.vendor, page: location.pathname, position: t.dataset.pos || '', cta_type: t.dataset.cta || 'outbound' });
+    // anonieme klikteller (geen cookies/IP; telt ook zonder toestemming): alleen site, pagina en partner
+    if (t.dataset.vendor) try { fetch('https://klikteller.matchteller.workers.dev/', { method: 'POST', body: JSON.stringify({ s: 'srm', p: location.pathname, l: t.dataset.vendor }), keepalive: true, credentials: 'omit', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' } }).catch(function () {}); } catch (err) {}
     if (t.dataset.quiz === 'start' || t.dataset.cta === 'home_hero' || t.dataset.cta === 'match_teaser' || t.dataset.cta === 'nav_match') {
       if (track('quiz_start', { page: location.pathname, cta_type: t.dataset.cta || 'quiz_start' })) {
         document.dispatchEvent(new CustomEvent('sm:quiz-started'));
