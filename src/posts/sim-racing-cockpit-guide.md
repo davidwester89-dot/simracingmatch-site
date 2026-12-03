@@ -26,9 +26,9 @@ The stronger the base, the more force goes into whatever it is bolted to. If the
 
 Sim-Lab lists a maximum wheel base torque on each cockpit page. Here is what it publishes for its current cockpits:
 
-- **GT1 Evo:** 40 x 80 mm profiles, max wheel base torque 40 Nm, max driver weight 100 kg, weight 39 kg. Sim-Lab lists "More than enough rigidity for most wheels" and sells direct drive upgrades separately.
-- **GT1 Pro:** 40 x 80 mm profiles, max wheel base torque 40 Nm, max driver weight 200 kg. Front mounting brackets are included next to the wheel deck.
-- **P1X Pro and P1X Ultimate:** a 160 x 40 mm base, 120 x 40 mm uprights, max wheel base torque 40 Nm, max driver weight 200 kg.
+- **GT1 Evo:** 40 x 80 mm profiles, max wheel base torque 40 Nm, max driver weight 180 kg, weight 39 kg. Sim-Lab lists "More than enough rigidity for most wheels" and sells direct drive upgrades separately.
+- **GT1 Pro:** 40 x 80 mm profiles, max wheel base torque 40 Nm, max driver weight 180 kg. Front mounting brackets are included next to the wheel deck.
+- **P1X Pro and P1X Ultimate:** a 160 x 40 mm base, 120 x 40 mm uprights, max wheel base torque 40 Nm, max driver weight 180 kg.
 
 So on paper, all four take a 40 Nm base. The difference is in the frame around it: thicker base profiles on the P1X, a wheel deck or front mount, and how the pedal deck is built. If you run a strong base or plan to upgrade, read the [direct drive vs belt](/wheel-bases/direct-drive-vs-belt/) guide first and size the rig for the base you will end up with, not the one you start with.
 
@@ -69,8 +69,8 @@ So within one brand, a bare profile cockpit runs from €379 to €899. Seat bun
 Using only the facts above:
 
 - **Small space, belt or entry wheel:** a wheel stand or a compact rig. Check the maximum torque the maker allows.
-- **First direct drive base, tight budget:** the GT1 Evo is the lowest-priced profile cockpit here, at €379.00 bare, with a 40 Nm limit. Note the 100 kg driver weight limit.
-- **Strong base, heavy braking, accessories:** the GT1 Pro or a P1X. Both carry a 200 kg driver weight limit, and the P1X has the thicker base profiles and a front mount option.
+- **First direct drive base, tight budget:** the GT1 Evo is the lowest-priced profile cockpit here, at €379.00 bare, with a 40 Nm limit and a 180 kg driver weight limit. [GT1 Evo vs GT1 Pro](/blog/sim-lab-gt1-evo-vs-gt1-pro/) shows what the extra €270 buys.
+- **Strong base, heavy braking, accessories:** the GT1 Pro or a P1X. Both carry the same 180 kg driver weight limit as the Evo, and the P1X has the thicker base profiles and a front mount option.
 - **Triple screens:** pick the rig with the triple mount from the start, and plan the floor space for it.
 
 Still choosing the wheel base that goes in it? Our match on the [home page](/) asks five questions, and the [wheel base comparison](/wheel-bases/compare/) lists torque, platform and price per Nm, with Sim-Lab's store in the brand stores list.

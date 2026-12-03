@@ -69,7 +69,7 @@ const NA_G3 = (s) => s
 // Amazon.nl-productlinks (2-12-2026): ps5- en load-cell-posts wijken bewust af; vastgepind in test/amazon-0212.test.js.
 const AMAZON_0212 = new Set(['dist/blog/ps5-direct-drive-wheels-2026/index.html']);
 // Razer (Daisycon) 3-12-2026: nieuwe blogpost + blog-hub (nieuwste post), sitemap en /privacy/ (Daisycon-netwerk, datumlift).
-const RAZER_0312 = new Set(['dist/blog/razer-headset-sim-racing/index.html', 'dist/blog/teufel-speakers-sim-racing/index.html' /* Teufel 3-12 */, 'dist/blog/sim-racing-button-box/index.html' /* Apex 3-12 */, 'dist/blog/moza-ford-mustang-gtd-wheel/index.html' /* Apex Moza 3-12 */, 'dist/blog/index.html', 'dist/sitemap.xml', 'dist/privacy/index.html']);
+const RAZER_0312 = new Set(['dist/blog/razer-headset-sim-racing/index.html', 'dist/blog/teufel-speakers-sim-racing/index.html' /* Teufel 3-12 */, 'dist/blog/sim-racing-button-box/index.html' /* Apex 3-12 */, 'dist/blog/moza-ford-mustang-gtd-wheel/index.html' /* Apex Moza 3-12 */, 'dist/blog/best-direct-drive-wheel-base-under-500/index.html', 'dist/blog/sim-lab-gt1-evo-vs-gt1-pro/index.html' /* EN koopvergelijkingen 3-12 */, 'dist/blog/index.html', 'dist/sitemap.xml', 'dist/privacy/index.html']);
 const NA_AMAZON = (s) => s.replace('<loc>https://simracingmatch.com/blog/ps5-direct-drive-wheels-2026/</loc><lastmod>2026-12-02</lastmod>', '<loc>https://simracingmatch.com/blog/ps5-direct-drive-wheels-2026/</loc><lastmod>2026-11-18</lastmod>');
 // Spellingcheck 3-12-2026: P1X-zin ("a set of adjustable feet") en merk niet dubbel in de vergelijktabel (Simucube); lift naar 2026-12-03.
 const SC = 'https://simracingmatch.com';
@@ -255,7 +255,7 @@ test('Asetek B: reflink valt onder een bekend affiliate-netwerk (GoAffPro, PM 18
 test('Asetek B: exact 7 links op 3 bestaande pagina\'s, nergens anders (ook niet op de cockpit-blog uit c88ca08)', () => {
   build();
   // Home: Asetek-kaart met knop in 'Best pick per situation' (Dave 3-12-2026: alleen Official Partners), geen B-tekstlink.
-  const VERWACHT = { 'index.html': 0, 'blog/simracing-expo-2026-announcements/index.html': 3, 'wheel-bases/compare/index.html': 2, 'wheel-bases/how-much-torque/index.html': 2 };
+  const VERWACHT = { 'index.html': 0, 'blog/simracing-expo-2026-announcements/index.html': 3, 'wheel-bases/compare/index.html': 2, 'wheel-bases/how-much-torque/index.html': 2, 'blog/best-direct-drive-wheel-base-under-500/index.html': 0 /* 3-12: alleen tabelknop (deeplink Initium), geen B-tekstlink */ };
   const echt = {};
   for (const f of walk('dist')) {
     const n = (readFileSync(f, 'utf8').match(/asetek\.com\/simsports\/(product\/[a-z0-9-]+\/)?\?aff=|data-vendor="asetek"[^>]*data-pos="mid"/g) || []).length;

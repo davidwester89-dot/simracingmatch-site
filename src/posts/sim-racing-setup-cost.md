@@ -22,7 +22,7 @@ Bundles save you from matching parts yourself. Separate parts let you upgrade on
 
 ## Wheel base and wheel
 
-The base is the biggest single cost. Our [wheel base comparison](/wheel-bases/compare/) lists 27 direct drive bases from six brands. Their regular prices run from €299.99 to €3,241.59: 6 bases under €400, 12 between €400 and €800, and 9 above €800. Those prices are for the base only.
+The base is the biggest single cost. Our [wheel base comparison](/wheel-bases/compare/) lists 27 direct drive bases from six brands. Their regular prices run from €299.99 to €3,241.59: 6 bases under €400, 12 between €400 and €800, and 9 above €800. Those prices are for the base only. Our [best direct drive wheel base under €500](/blog/best-direct-drive-wheel-base-under-500/) picks one per platform.
 
 Three examples from brand stores:
 
