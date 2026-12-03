@@ -47,7 +47,7 @@ test('cluster pages: title <60, meta 120-155, one og:image, Article dates = push
     assert.ok(sm.includes(`<loc>https://simracingmatch.com${p}</loc><lastmod>${mod}</lastmod>`), `${p}: sitemap`);
     const hrefs = (x) => [...x.matchAll(/<a\s[^>]*rel="sponsored nofollow noopener"[^>]*>/g)].map((m) => m[0].match(/href="([^"]+)"/)[1]);
     // B-tekstlinks (Asetek, 18-11) dragen hun eigen label en tellen niet als winkelblok; de rest blijft PXN/Sim-Lab met één zin.
-    for (const h of hrefs(s)) assert.ok(new Set([...Object.values(PARTNERLINKS), ...Object.values(B_PARTNERLINKS)]).has(h), `${p}: ${h}`);
+    for (const h of hrefs(s)) assert.ok(new Set([...Object.values(PARTNERLINKS), ...Object.values(B_PARTNERLINKS)]).has(h) || /^https:\/\/www\.asetek\.com\/simsports\/product\/[a-z0-9-]+\/\?aff=SIMRACINGMATCH$/.test(h), `${p}: ${h}`); // Asetek product deep links (Dave 3-12)
     const sponsored = hrefs(zonderB(s));
     const allowed = new Set(Object.values(PARTNERLINKS));
     for (const h of sponsored) assert.ok(allowed.has(h), `${p}: ${h}`);

@@ -148,7 +148,8 @@ test('Asetek B: exacte reflink, rel, label, target, data-vendor/cta/pos; linktek
   for (const f of paginas()) {
     for (const a of bLinks(readFileSync(f, 'utf8'))) {
       n++;
-      assert.match(a, new RegExp(`^<a href="${REF.replace(/[.?/]/g, '\\$&')}" rel="sponsored nofollow noopener" target="_blank" data-vendor="asetek" data-cta="outbound" data-pos="mid">(Asetek|Asetek Racing)${B_LABEL.replace(/[()]/g, '\\$&')}</a>$`), `${f}: ${a}`);
+      // Dave 3-12-2026: product deep link (asetek.com/simsports/product/...?aff=) where the text names a product, else the shop link
+      assert.match(a, new RegExp(`^<a href="(${REF.replace(/[.?/]/g, '\\$&')}|https://www\\.asetek\\.com/simsports/product/[a-z0-9-]+/\\?aff=SIMRACINGMATCH)" rel="sponsored nofollow noopener" target="_blank" data-vendor="asetek" data-cta="outbound" data-pos="mid">(Asetek|Asetek Racing)${B_LABEL.replace(/[()]/g, '\\$&')}</a>$`), `${f}: ${a}`);
     }
   }
   assert.ok(n > 0);
@@ -257,7 +258,7 @@ test('Asetek B: exact 7 links op 3 bestaande pagina\'s, nergens anders (ook niet
   const VERWACHT = { 'index.html': 0, 'blog/simracing-expo-2026-announcements/index.html': 3, 'wheel-bases/compare/index.html': 2, 'wheel-bases/how-much-torque/index.html': 2 };
   const echt = {};
   for (const f of walk('dist')) {
-    const n = (readFileSync(f, 'utf8').match(/asetek\.com\/simsports\/\?aff=|data-vendor="asetek"[^>]*data-pos="mid"/g) || []).length;
+    const n = (readFileSync(f, 'utf8').match(/asetek\.com\/simsports\/(product\/[a-z0-9-]+\/)?\?aff=|data-vendor="asetek"[^>]*data-pos="mid"/g) || []).length;
     if (n) echt[relative('dist', f)] = (readFileSync(f, 'utf8').match(/data-pos="mid"/g) || []).length;
   }
   assert.deepEqual(echt, VERWACHT);

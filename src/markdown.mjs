@@ -29,7 +29,7 @@ export function renderMarkdown(md, { afterH2, matchLive = MATCH_LIVE } = {}) {
     .replace(/\*(.+?)\*/g, '<em>$1</em>')
     .replace(/`([^`]+)`/g, '<code>$1</code>')
     .replace(LINK_RE, (m, t, h) => link(t, h))
-    .replace(/\{\{tekstlink:([a-z]+)(?:\|([^}]+))?\}\}/g, (m, v, t) => bTekstlink(v, t)) // B: existing word, see partnerlinks.js
+    .replace(/\{\{tekstlink:([a-z]+)(?:@([a-z0-9]+))?(?:\|([^}]+))?\}\}/g, (m, v, prod, t) => bTekstlink(v, t, prod)) // B: existing word, see partnerlinks.js
     .replace(/\{\{ptag\}\}/g, PTAG) // 'Official Partner' tag (label via CSS) right after a paying partner's name
     .replace(/\{\{knop:([^;}]+);([^}]+)\}\}/g, (m, label, href) => { // partner button in a table row (Dave 3-12): only approved partner links
       const h = href.replace(/&amp;/g, '&'); const vendor = partnerVendor(h);
