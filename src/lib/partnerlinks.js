@@ -9,6 +9,8 @@ export const PARTNERLINKS = {
   pxn: 'https://pxnsimracing.sjv.io/7X6qgd',
   // Razer, Daisycon campaign 13299, media SimracingMatch 445229, approved 3-12-2026. Deep links keep si + wi.
   razer: 'https://lt45.net/c/?si=13299&li=1584209&wi=445229&ws=srm&dl=eu-en%2Fshop%2Faudio%2Fgaming-headsets',
+  // Teufel (NL), Daisycon campaign 15574, media SimracingMatch 445229, approved 3-12-2026 (fr135.net). Deep links keep si + wi.
+  teufel: 'https://fr135.net/c/?si=15574&li=1673006&wi=445229&ws=srm&dl=consono-25-concept-21-set-106297000',
 };
 
 // B: in-text partner links on an existing brand word (GB2 18-11-2026, MM-OK via Partnermanager; rules as SEO decision E-CTA-1 B).
