@@ -69,7 +69,7 @@ const NA_G3 = (s) => s
 // Amazon.nl-productlinks (2-12-2026): ps5- en load-cell-posts wijken bewust af; vastgepind in test/amazon-0212.test.js.
 const AMAZON_0212 = new Set(['dist/blog/ps5-direct-drive-wheels-2026/index.html']);
 // Razer (Daisycon) 3-12-2026: nieuwe blogpost + blog-hub (nieuwste post), sitemap en /privacy/ (Daisycon-netwerk, datumlift).
-const RAZER_0312 = new Set(['dist/blog/razer-headset-sim-racing/index.html', 'dist/blog/index.html', 'dist/sitemap.xml', 'dist/privacy/index.html']);
+const RAZER_0312 = new Set(['dist/blog/razer-headset-sim-racing/index.html', 'dist/blog/teufel-speakers-sim-racing/index.html' /* Teufel 3-12 */, 'dist/blog/index.html', 'dist/sitemap.xml', 'dist/privacy/index.html']);
 const NA_AMAZON = (s) => s.replace('<loc>https://simracingmatch.com/blog/ps5-direct-drive-wheels-2026/</loc><lastmod>2026-12-02</lastmod>', '<loc>https://simracingmatch.com/blog/ps5-direct-drive-wheels-2026/</loc><lastmod>2026-11-18</lastmod>');
 // Spellingcheck 3-12-2026: P1X-zin ("a set of adjustable feet") en merk niet dubbel in de vergelijktabel (Simucube); lift naar 2026-12-03.
 const SC = 'https://simracingmatch.com';
