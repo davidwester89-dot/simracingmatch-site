@@ -7,6 +7,8 @@ export const PARTNERLINKS = {
   simlab: 'https://sim-lab.eu/?ref=SINRACINGMATCH',
   // PXN SIM Racing, Impact (sjv.io deep link, no ?ref=), approved 6-11-2026.
   pxn: 'https://pxnsimracing.sjv.io/7X6qgd',
+  // Razer, Daisycon campaign 13299, media SimracingMatch 445229, approved 3-12-2026. Deep links keep si + wi.
+  razer: 'https://lt45.net/c/?si=13299&li=1584209&wi=445229&ws=srm&dl=eu-en%2Fshop%2Faudio%2Fgaming-headsets',
 };
 
 // B: in-text partner links on an existing brand word (GB2 18-11-2026, MM-OK via Partnermanager; rules as SEO decision E-CTA-1 B).
@@ -64,6 +66,8 @@ export function partnerVendor(href) {
     const q = new URL(p);
     const ref = q.searchParams.get('ref');
     if (ref != null && u.hostname === q.hostname && u.searchParams.get('ref') === ref) return vendor;
+    const si = q.searchParams.get('si'); // Daisycon deep link: same campaign + same media
+    if (si != null && u.hostname === q.hostname && u.searchParams.get('si') === si && u.searchParams.get('wi') === q.searchParams.get('wi')) return vendor;
   }
   return '';
 }

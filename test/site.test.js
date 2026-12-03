@@ -127,7 +127,7 @@ test('build (production theme A): pages, sitemap, CNAME, English, tracking hooks
       assert.ok(existsSync(t), `${f}: broken ${path}`);
     }
   }
-  assert.deepEqual(Object.keys(PARTNERLINKS), ['simlab', 'pxn']);
+  assert.deepEqual(Object.keys(PARTNERLINKS), ['simlab', 'pxn', 'razer']);
   const k = knop('https://example.com/', 'test_pos', { partner: true, vendor: 'simlab', label: 'Sim-Lab' });
   assert.match(k, /data-vendor="simlab"/);
   assert.match(k, /data-pos="test_pos"/);
