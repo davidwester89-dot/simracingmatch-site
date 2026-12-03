@@ -74,22 +74,22 @@ export const POST_IMAGES = {
   },
   'sim-lab-p1x-pro-vs-ultimate': {
     hero: img({
-      file: 'expo-sim-racing-cockpits-row',
-      alt: 'Row of empty sim racing cockpits with bucket seats and pedal sets under blue light',
-      caption: 'A row of sim racing cockpits at a gaming event. They are not Sim-Lab P1X cockpits.',
-      author: 'Matheus Bertelli', licence: 'Pexels License', site: 'Pexels',
-      source: 'https://www.pexels.com/photo/28993113/',
+      file: 'sim-lab-p1x-pro-cockpit',
+      alt: 'Sim-Lab P1X Pro cockpit with a blue bucket seat, steering wheel and curved monitor on the monitor stand',
+      caption: 'The Sim-Lab P1X Pro with a curved monitor on the monitor stand.',
+      author: 'Sim-Lab', licence: 'Press image', site: 'Sim-Lab',
+      source: 'https://sim-lab.eu/products/p1x-pro-sim-racing-cockpit', // 3-12-2026 (Dave): official Sim-Lab product photo, widened to 3:2 with extended dark backdrop
     }),
     sections: {},
     noPhoto: ['Quick comparison table', 'Frame and build', 'Mounting: front mount, wheel deck, pedal plate', 'Price (sim-lab.eu, euro)', 'Which bases and pedals fit', 'Which one fits you'],
   },
   'sim-racing-cockpit-guide': {
     hero: img({
-      file: 'expo-sim-racing-cockpits-row',
-      alt: 'Row of empty sim racing cockpits with bucket seats and pedal sets under blue light',
-      caption: 'A row of sim racing cockpits at a gaming event. They are not the Sim-Lab cockpits named in this guide.',
-      author: 'Matheus Bertelli', licence: 'Pexels License', site: 'Pexels',
-      source: 'https://www.pexels.com/photo/28993113/',
+      file: 'sim-lab-p1x-pro-cockpit',
+      alt: 'Sim-Lab P1X Pro cockpit with a blue bucket seat, steering wheel and curved monitor on the monitor stand',
+      caption: 'A Sim-Lab P1X Pro aluminium profile cockpit.',
+      author: 'Sim-Lab', licence: 'Press image', site: 'Sim-Lab',
+      source: 'https://sim-lab.eu/products/p1x-pro-sim-racing-cockpit', // 3-12-2026 (Dave): official Sim-Lab product photo, widened to 3:2 with extended dark backdrop
     }),
     sections: {},
     noPhoto: ['Profile rig, tube frame or wheel stand', 'Rigidity and direct drive torque', 'Seat, monitor mount and pedal plate', 'Space and foldable options', 'Price ranges (brand pages only)', 'Which rig fits you'],
