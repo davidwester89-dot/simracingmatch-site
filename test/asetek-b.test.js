@@ -68,6 +68,8 @@ const NA_G3 = (s) => s
   .replace('<loc>https://simracingmatch.com/wheel-bases/moza-vs-fanatec/</loc><lastmod>2026-12-02</lastmod>', '<loc>https://simracingmatch.com/wheel-bases/moza-vs-fanatec/</loc><lastmod>2026-11-05</lastmod>');
 // Amazon.nl-productlinks (2-12-2026): ps5- en load-cell-posts wijken bewust af; vastgepind in test/amazon-0212.test.js.
 const AMAZON_0212 = new Set(['dist/blog/ps5-direct-drive-wheels-2026/index.html']);
+// Razer (Daisycon) 3-12-2026: nieuwe blogpost + blog-hub (nieuwste post), sitemap en /privacy/ (Daisycon-netwerk, datumlift).
+const RAZER_0312 = new Set(['dist/blog/razer-headset-sim-racing/index.html', 'dist/blog/index.html', 'dist/sitemap.xml', 'dist/privacy/index.html']);
 const NA_AMAZON = (s) => s.replace('<loc>https://simracingmatch.com/blog/ps5-direct-drive-wheels-2026/</loc><lastmod>2026-12-02</lastmod>', '<loc>https://simracingmatch.com/blog/ps5-direct-drive-wheels-2026/</loc><lastmod>2026-11-18</lastmod>');
 // Spellingcheck 3-12-2026: P1X-zin ("a set of adjustable feet") en merk niet dubbel in de vergelijktabel (Simucube); lift naar 2026-12-03.
 const SC = 'https://simracingmatch.com';
@@ -194,7 +196,7 @@ test('Asetek B: alleen bestaande woorden; build byte-gelijk aan de stand vóór 
   const b = basis(); if (!b) { t.skip(`${PRE_B} niet in deze clone`); return; }
   let metB = 0;
   for (const f of walk('dist')) {
-    if (DR_0212.has(f) || f === WK48 || SIMLAB_0212.has(f) || G3_0212.has(f) || AMAZON_0212.has(f) || WALL_JS.test(f) || FOTO.test(f)) continue;
+    if (DR_0212.has(f) || f === WK48 || SIMLAB_0212.has(f) || G3_0212.has(f) || AMAZON_0212.has(f) || RAZER_0312.has(f) || WALL_JS.test(f) || FOTO.test(f)) continue;
     const o = join(b, 'dist', relative('dist', f));
     assert.ok(existsSync(o), `nieuw bestand ${f}`);
     const yRaw = readFileSync(o, 'utf8');
