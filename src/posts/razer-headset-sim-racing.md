@@ -23,9 +23,9 @@ Not always. Speakers are fine for solo races. A headset helps in three cases:
 
 | Headset | Regular price | Connection | Weight | Battery | Extra |
 |---|---|---|---|---|---|
-| BlackShark V3 X HyperSpeed{{ptag}} | €119.99 | 2.4 GHz wireless, Bluetooth, USB cable | 270 g | up to 70 h | Detachable 9.9 mm mic |
-| BlackShark V3{{ptag}} | €169.99 | 2.4 GHz (HyperSpeed Gen-2), Bluetooth, USB cable | 270 g | up to 70 h | THX Spatial Audio, Super Wideband mic |
-| Kraken V4 X Sensa HD Haptics{{ptag}} | €109.99 | Wired | not listed | wired | Sensa HD Haptics, 7.1 surround |
+| BlackShark V3 X HyperSpeed{{ptag}} {{knop:View model;https://lt45.net/c/?si=13299&li=1584209&wi=445229&ws=srm-headset&dl=eu-en%2Fgaming-headsets%2Frazer-blackshark-v3-x-hyperspeed}} | €119.99 | 2.4 GHz wireless, Bluetooth, USB cable | 270 g | up to 70 h | Detachable 9.9 mm mic |
+| BlackShark V3{{ptag}} {{knop:View model;https://lt45.net/c/?si=13299&li=1584209&wi=445229&ws=srm-headset&dl=eu-en%2Fgaming-headsets%2Frazer-blackshark-v3}} | €169.99 | 2.4 GHz (HyperSpeed Gen-2), Bluetooth, USB cable | 270 g | up to 70 h | THX Spatial Audio, Super Wideband mic |
+| Kraken V4 X Sensa HD Haptics{{ptag}} {{knop:View model;https://lt45.net/c/?si=13299&li=1584209&wi=445229&ws=srm-headset&dl=eu-en%2Fgaming-headsets%2Frazer-kraken-v4-x-sensa-hd-haptics}} | €109.99 | Wired | not listed | wired | Sensa HD Haptics, 7.1 surround |
 
 Razer sells separate versions of the BlackShark V3 X HyperSpeed for PlayStation and PC and for Xbox and PC. On a console, pick the version for your platform.
 
