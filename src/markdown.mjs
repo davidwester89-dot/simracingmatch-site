@@ -1,5 +1,5 @@
 import { esc, MATCH_LIVE } from './layout.mjs';
-import { partnerVendor, bTekstlink } from './lib/partnerlinks.js';
+import { partnerVendor, bTekstlink, knop } from './lib/partnerlinks.js';
 import { PTAG } from './wheelbases.mjs';
 
 const MATCH_HASH = '/#setup-match';
@@ -30,7 +30,12 @@ export function renderMarkdown(md, { afterH2, matchLive = MATCH_LIVE } = {}) {
     .replace(/`([^`]+)`/g, '<code>$1</code>')
     .replace(LINK_RE, (m, t, h) => link(t, h))
     .replace(/\{\{tekstlink:([a-z]+)(?:\|([^}]+))?\}\}/g, (m, v, t) => bTekstlink(v, t)) // B: existing word, see partnerlinks.js
-    .replace(/\{\{ptag\}\}/g, PTAG); // 'Official Partner' tag (label via CSS) right after a paying partner's name
+    .replace(/\{\{ptag\}\}/g, PTAG) // 'Official Partner' tag (label via CSS) right after a paying partner's name
+    .replace(/\{\{knop:([^;}]+);([^}]+)\}\}/g, (m, label, href) => { // partner button in a table row (Dave 3-12): only approved partner links
+      const h = href.replace(/&amp;/g, '&'); const vendor = partnerVendor(h);
+      if (!vendor) throw new Error(`{{knop}} needs an approved partner link: ${h}`);
+      return knop(href, 'blog_table', { partner: true, label, vendor, cls: 'btn' });
+    });
 
   while (i < lines.length) {
     const line = lines[i];

@@ -101,7 +101,7 @@ const SPONSORED = /<a\s[^>]*rel="[^"]*\bsponsored\b/;
 /** Eén blok als string: de zin erachter als er een partnerlink in staat. */
 export const metNoot = (html) => (SPONSORED.test(zonderB(html)) ? html + NOOT_HTML : html);
 /** Blokken (op class) met knoppen of links naar aanbieders. Het buitenste blok telt; binnen een blok komt geen tweede zin. */
-export const BLOKKEN = ['out', 'pc-cta'];
+export const BLOKKEN = ['out', 'pc-cta', 'table-wrap']; // table-wrap: tables with a partner button per row (Dave 3-12)
 /** Begin en eind van elk blok in html (buitenste eerst), en of er een partnerlink in staat. kaal = ook <p>, <ul>, <ol> zonder class. */
 export function partnerBlokken(html, { blokken = BLOKKEN, kaal = true } = {}) {
   const cls = `<(div|ol|ul|p|aside|section)\\s[^>]*class="(?:[^"]*\\s)?(?:${blokken.join('|')})(?:\\s[^"]*)?"[^>]*>`;
