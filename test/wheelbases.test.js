@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execSync } from 'node:child_process';
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
-import { BASES, sortedBases, perNm, WB_DATE, MVF_DATE, LCP_DATE, WB_LOGOS, MATCH_DATE, MOZA_EU_EXIT_DATE, DR_DATE } from '../src/wheelbases.mjs';
+import { BASES, sortedBases, perNm, WB_DATE, MVF_DATE, LCP_DATE, WB_LOGOS, MATCH_DATE, MOZA_EU_EXIT_DATE, DR_DATE, SPELL_DATE } from '../src/wheelbases.mjs';
 import { PARTNERLINKS, B_PARTNERLINKS, zonderB } from '../src/lib/partnerlinks.js';
 
 const unesc = (s) => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
@@ -11,7 +11,7 @@ const PAGES = ['/wheel-bases/compare/', '/wheel-bases/direct-drive-vs-belt/', '/
 // [datePublished, dateModified] per page.
 // Compare: neutral Moza EU product exits on MOZA_EU_EXIT_DATE (L7). Torque: live match link since MATCH_DATE.
 // Belt stays WB_DATE (template-only). Moza vs Fanatec links to the load-cell post since LCP_DATE.
-const DATES = { '/wheel-bases/compare/': [WB_DATE, DR_DATE], '/wheel-bases/direct-drive-vs-belt/': [WB_DATE, WB_DATE], '/wheel-bases/how-much-torque/': [WB_DATE, '2026-12-02'], '/wheel-bases/moza-vs-fanatec/': [MVF_DATE, '2026-12-02'] }; // Golf 3 (2-12-2026): beide gelift
+const DATES = { '/wheel-bases/compare/': [WB_DATE, SPELL_DATE], '/wheel-bases/direct-drive-vs-belt/': [WB_DATE, WB_DATE], '/wheel-bases/how-much-torque/': [WB_DATE, '2026-12-02'], '/wheel-bases/moza-vs-fanatec/': [MVF_DATE, '2026-12-02'] }; // Golf 3 (2-12-2026): beide gelift
 
 test('compare order: price per Nm low to high, unknown prices last; no commission input', () => {
   const s = sortedBases();

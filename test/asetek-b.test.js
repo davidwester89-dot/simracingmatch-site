@@ -69,7 +69,21 @@ const NA_G3 = (s) => s
 // Amazon.nl-productlinks (2-12-2026): ps5- en load-cell-posts wijken bewust af; vastgepind in test/amazon-0212.test.js.
 const AMAZON_0212 = new Set(['dist/blog/ps5-direct-drive-wheels-2026/index.html']);
 const NA_AMAZON = (s) => s.replace('<loc>https://simracingmatch.com/blog/ps5-direct-drive-wheels-2026/</loc><lastmod>2026-12-02</lastmod>', '<loc>https://simracingmatch.com/blog/ps5-direct-drive-wheels-2026/</loc><lastmod>2026-11-18</lastmod>');
-const naB = (f, s00) => { const s0 = f === 'dist/sitemap.xml' ? NA_AMAZON(NA_G3(s00)) : s00; const s = NA_0212[f] ? NA_0212[f](s0) : s0; const w = NA_WK49[f] ? NA_WK49[f](s) : s; const n = NA_WK48[f] ? NA_WK48[f](w) : w; return NA_B[f] ? NA_B[f](n) : n; };
+// Spellingcheck 3-12-2026: P1X-zin ("a set of adjustable feet") en merk niet dubbel in de vergelijktabel (Simucube); lift naar 2026-12-03.
+const SC = 'https://simracingmatch.com';
+const NA_SPELL = (f, s) => {
+  if (f === 'dist/sitemap.xml') return s
+    .replace(`<loc>${SC}/blog/sim-lab-p1x-pro-vs-ultimate/</loc><lastmod>2026-12-03</lastmod>`, `<loc>${SC}/blog/sim-lab-p1x-pro-vs-ultimate/</loc><lastmod>2026-12-02</lastmod>`)
+    .replace(`<loc>${SC}/wheel-bases/compare/</loc><lastmod>2026-12-03</lastmod>`, `<loc>${SC}/wheel-bases/compare/</loc><lastmod>2026-12-02</lastmod>`);
+  if (f === 'dist/blog/sim-lab-p1x-pro-vs-ultimate/index.html') return s
+    .replaceAll('2026-12-03', '2026-12-02').replaceAll('3 December 2026', '2 December 2026')
+    .replace('and a set of adjustable feet.', 'and an adjustable feet set.');
+  if (f === 'dist/wheel-bases/compare/index.html') return s
+    .replaceAll('2026-12-03', '2026-12-02').replaceAll('3 December 2026', '2 December 2026')
+    .replace(/(<strong>Simucube<\/strong> )(?!Simucube )/g, '$1Simucube ');
+  return s;
+};
+const naB = (f, s000) => { const s00 = NA_SPELL(f, s000); const s0 = f === 'dist/sitemap.xml' ? NA_AMAZON(NA_G3(s00)) : s00; const s = NA_0212[f] ? NA_0212[f](s0) : s0; const w = NA_WK49[f] ? NA_WK49[f](s) : s; const n = NA_WK48[f] ? NA_WK48[f](w) : w; return NA_B[f] ? NA_B[f](n) : n; };
 // Cookie wall (30 Nov 2026) is shared chrome plus the privacy cookie table. It is not an Asetek B content change.
 // Put the baseline <style> back and strip the wall so this byte check still catches anything outside the partner link.
 const WALL_JS = /(?:^|\/)js\/(?:lib\/)?consent\.js$/;

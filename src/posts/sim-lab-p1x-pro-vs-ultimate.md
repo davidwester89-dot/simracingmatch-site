@@ -3,7 +3,7 @@ slug: sim-lab-p1x-pro-vs-ultimate
 title: "Sim-Lab P1X Pro vs Ultimate: which cockpit fits?"
 description: "Sim-Lab P1X Pro or P1X Ultimate? Frame, mounting options, price and which wheel bases and pedals fit, using only Sim-Lab's own product pages."
 datePublished: 2026-11-11
-dateModified: 2026-12-02
+dateModified: 2026-12-03
 updatedLine: true
 keyword: sim lab p1x pro vs ultimate
 ---
@@ -40,7 +40,7 @@ Both cockpits come with the same three wheel mount choices, and the choice does 
 - **Wheel deck:** "the most flexible, allowing virtually any wheelbase to be mounted".
 - **Fanatec DD mount:** a dedicated mount for Fanatec's direct drive bases.
 
-The box contents are the same for both: aluminium profiles and mounting materials, the wheel deck or front/side mount, brackets for front mount wheels, a pedal deck, a side mount for accessories, bolts for mounting seats and an adjustable feet set. Sim-Lab says the Pro's side mount lets you "easily attach your handbrake/shifter". Seat, seat brackets and seat slider are optional on both. Want to switch mounts later? Sim-Lab sells the P1X Pro Front Mount, P1X Pro Wheeldeck and P1X Pro Podium Bracket Set separately at €99.00 each.
+The box contents are the same for both: aluminium profiles and mounting materials, the wheel deck or front/side mount, brackets for front mount wheels, a pedal deck, a side mount for accessories, bolts for mounting seats and a set of adjustable feet. Sim-Lab says the Pro's side mount lets you "easily attach your handbrake/shifter". Seat, seat brackets and seat slider are optional on both. Want to switch mounts later? Sim-Lab sells the P1X Pro Front Mount, P1X Pro Wheeldeck and P1X Pro Podium Bracket Set separately at €99.00 each.
 
 ## Price (sim-lab.eu, euro)
 
