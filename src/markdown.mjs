@@ -32,7 +32,9 @@ export function renderMarkdown(md, { afterH2, matchLive = MATCH_LIVE } = {}) {
     .replace(/\{\{tekstlink:([a-z]+)(?:@([a-z0-9]+))?(?:\|([^}]+))?\}\}/g, (m, v, prod, t) => bTekstlink(v, t, prod)) // B: existing word, see partnerlinks.js
     .replace(/\{\{ptag\}\}/g, PTAG) // 'Official Partner' tag (label via CSS) right after a paying partner's name
     .replace(/\{\{knop:([^;}]+);([^}]+)\}\}/g, (m, label, href) => { // partner button in a table row (Dave 3-12): only approved partner links
-      const h = href.replace(/&amp;/g, '&'); const vendor = partnerVendor(h);
+      const h = href.replace(/&amp;/g, '&');
+      // Asetek (GoAffPro, B programme): a product deep link with ?aff=SIMRACINGMATCH also gets a table button (Dave 3-12).
+      const vendor = partnerVendor(h) || (/^https:\/\/www\.asetek\.com\/simsports\/product\/[a-z0-9-]+\/\?aff=SIMRACINGMATCH$/.test(h) ? 'asetek' : '');
       if (!vendor) throw new Error(`{{knop}} needs an approved partner link: ${h}`);
       return knop(href, 'blog_table', { partner: true, label, vendor, cls: 'btn' });
     });
