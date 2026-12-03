@@ -137,13 +137,13 @@ function compareTable(brands = null) {
   const rows = sortedBases().filter((b) => !brands || brands.includes(b.brand)).map((b) => {
     const pn = perNm(b);
     const priceCell = b.price == null ? `unknown <span class="muted">(${esc(b.shown)})</span>`
-      : `${eur(b.price)}${b.exVat ? `<br><span class="muted">our sum: ${eur(b.exVat)} excl. VAT + 21% Dutch VAT</span>` : ''}`;
+      : `${eur(b.price)}${b.exVat ? `<br><span class="muted bronregel">our sum: ${eur(b.exVat)} excl. VAT + 21% Dutch VAT</span>` : ''}`;
     const exit = commercial ? mozaEuProductExit(b.model, b.url) : '';
     const source = exit ? productExitAnchor(exit) : a(b.url, 'product page');
     return `<tr data-platforms="${b.platforms.join(' ').toLowerCase()}"><td>${brandLogo(b.brand)}<strong>${esc(b.brand)}</strong> ${esc(b.model.startsWith(b.brand + ' ') ? b.model.slice(b.brand.length + 1) : b.model)}</td><td>${esc(b.torque)}</td><td>${b.platforms.join(', ')}${b.note ? ` <span class="muted">(${esc(b.note)})</span>` : ''}</td><td>${priceCell}</td><td>${pn == null ? 'unknown' : eur(Math.round(pn * 100) / 100)}</td><td>${source}</td></tr>`;
   }).join('\n');
   const table = `<div class="wb-filter" hidden><p class="muted">Show bases for:</p><div class="actions"><button type="button" class="btn ghost" data-wb="all" aria-pressed="true">All platforms</button><button type="button" class="btn ghost" data-wb="pc" aria-pressed="false">PC</button><button type="button" class="btn ghost" data-wb="playstation" aria-pressed="false">PlayStation</button><button type="button" class="btn ghost" data-wb="xbox" aria-pressed="false">Xbox</button></div></div>
-<div class="table-wrap wb-wrap"><table class="wb-table"><caption class="muted">Ordered by price per Nm, lowest first. Our sum: regular price ÷ Nm as the maker states it. Prices checked ${fmtDate(brands ? MVF_CHECKED : WB_CHECKED)}.</caption>
+<div class="table-wrap wb-wrap"><table class="wb-table"><caption class="muted bronregel">Ordered by price per Nm, lowest first. Our sum: regular price ÷ Nm as the maker states it. Prices checked ${fmtDate(brands ? MVF_CHECKED : WB_CHECKED)}.</caption>
 <thead><tr><th scope="col">Wheel base</th><th scope="col">Torque (maker’s wording)</th><th scope="col">Platforms (maker)</th><th scope="col">Regular price, EU store</th><th scope="col">Price per Nm</th><th scope="col">Source</th></tr></thead>
 <tbody>
 ${rows}
