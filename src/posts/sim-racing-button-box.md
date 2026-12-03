@@ -20,7 +20,7 @@ Not on day one. Most wheels already have enough buttons for a sprint race. A but
 - **Your wheel has few buttons.** Entry wheels and round wheels leave you short of inputs.
 - **You switch between cars and sims.** A screen-based box can show different labels per car, so you stop guessing which button does what.
 
-If you are still choosing a wheel base or pedals, spend there first. A button box is a late upgrade, like audio.
+Some wheels make a button box unnecessary: the [Moza Ford Mustang GTD wheel](/blog/moza-ford-mustang-gtd-wheel/) has 4 encoders, 2 funky switches and 14 buttons on the rim. If you are still choosing a wheel base or pedals, spend there first. A button box is a late upgrade, like audio.
 
 ## Apex button boxes compared
 
