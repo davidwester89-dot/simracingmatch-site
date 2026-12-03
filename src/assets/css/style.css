@@ -375,3 +375,5 @@ html[data-theme] .hero h1 em{font-style:normal;color:inherit}
 /* Partnertag: label "Official Partner" (3-12) */
 .ptag::before{content:"Official";margin-right:.25em}
 .table-wrap .btn{display:flex;width:max-content;white-space:nowrap;min-height:44px;padding:8px 14px;font-size:.9rem;margin-top:8px}
+/* 3-12-2026: no small source/explanation lines visible (sources blocks, photo credits, captions, sum notes). */
+.bronregel,.src-h,.src-h + ul,.credits,figcaption{display:none!important}
