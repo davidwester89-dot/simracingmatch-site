@@ -67,7 +67,7 @@ The Moza R16 Ultra is not on Sim-Lab's list, so check with Sim-Lab before you or
 Using only the facts above:
 
 - **Choose the P1X Pro** if you want the lower price for the same footprint, mounts and compatibility. It is €110 cheaper as a bare cockpit.
-- **Choose the P1X Ultimate** if you plan to add a dashboard, button box or other accessories. Its fully slotted profiles and straight uprights are what Sim-Lab changed to make that easier.
+- **Choose the P1X Ultimate** if you plan to add a dashboard, [button box](/blog/sim-racing-button-box/) or other accessories. Its fully slotted profiles and straight uprights are what Sim-Lab changed to make that easier.
 - **Either way,** pick the mount by wheel base: front mount for Simucube or a Fanatec DD with front holes, the Fanatec DD mount for Fanatec, the wheel deck for nearly everything else.
 
 This page compares two P1X models. For frame types, rigidity, seat and monitor mount, and how Sim-Lab's GT1 range compares, see the [sim racing cockpit guide](/blog/sim-racing-cockpit-guide/).
