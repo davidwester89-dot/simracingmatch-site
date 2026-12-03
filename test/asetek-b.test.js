@@ -256,5 +256,5 @@ test('Geen CC-foto\'s en geen Photo credits meer: alleen fabrikant-persbeeld of 
   assert.ok(n >= 9, `foto's gevonden: ${n}`);
   const fotos = Object.values(POST_IMAGES).flatMap((p) => [p.hero, ...Object.values(p.sections)]);
   for (const im of fotos) assert.ok(['Press image', 'Pexels License'].includes(im.licence), `${im.file}: ${im.licence}`);
-  assert.equal(fotos.filter((im) => im.licence === 'Press image').length, 4);
+  assert.equal(fotos.filter((im) => im.licence === 'Press image').length, 5); // +Sim-Lab-pedaalfoto load-cell-pedals (Dave 3-12)
 });
