@@ -7,23 +7,27 @@ import { execSync } from 'node:child_process';
 execSync('node build.mjs', { stdio: 'ignore', env: { ...process.env, BASE: '', PREVIEW: '' } });
 const h = readFileSync('dist/blog/sim-racing-setup-cost/index.html', 'utf8');
 const main = (h.match(/<main[\s\S]*<\/main>/) || [''])[0];
-test('wk48 setup cost: title, meta, byline, datums (gepubliceerd 26-11, bijgewerkt 2-12)', () => {
+test('wk48 setup cost: title, meta, byline, datums (gepubliceerd 26-11, bijgewerkt 3-12)', () => {
   assert.match(h, /<title>Sim racing setup cost: budget, mid-range and high-end/);
   const meta = h.match(/<meta name="description" content="([^"]*)"/)[1];
   assert.ok(meta.length >= 120 && meta.length <= 155, 'meta ' + meta.length);
   assert.match(h, /SimracingMatch Editorial/);
   assert.match(h, /"author":\{"@type":"Organization","name":"SimracingMatch Editorial"/);
-  assert.match(h, /"datePublished":"2026-11-26","dateModified":"2026-12-02"/);
+  assert.match(h, /"datePublished":"2026-11-26","dateModified":"2026-12-03"/);
   const sm = readFileSync('dist/sitemap.xml', 'utf8');
-  assert.ok(sm.includes('<loc>https://simracingmatch.com/blog/sim-racing-setup-cost/</loc><lastmod>2026-12-02</lastmod>'));
+  assert.ok(sm.includes('<loc>https://simracingmatch.com/blog/sim-racing-setup-cost/</loc><lastmod>2026-12-03</lastmod>'));
 });
 test('wk48 setup cost: geen sponsored link, geen CTA-blok, geen niet-partnermerken bij naam, geen reddit', () => {
-  // Alleen Sim-Lab (GoAffPro, goedgekeurd 28-10) als partnerlink, en alleen in de bronnenlijst; geen CTA-blok.
+  // Sim-Lab (GoAffPro) en PXN (Impact-deeplink ?u= naar de productpagina). Sinds 3-12 ook in de tekst op de productnaam
+  // (5 Sim-Lab + 5 PXN); de bronnenlijst houdt zijn 5 Sim-Lab-links. Geen CTA-blok.
   const sp = [...main.matchAll(/<a\s[^>]*rel="sponsored nofollow noopener"[^>]*>/g)].map((m) => m[0]);
-  assert.equal(sp.length, 5);
-  for (const a of sp) { assert.match(a, /href="https:\/\/sim-lab\.eu\/[^"?]+\?ref=SINRACINGMATCH"/); assert.match(a, /data-vendor="simlab"/); }
+  assert.equal(sp.length, 15);
+  for (const a of sp) {
+    if (/data-vendor="pxn"/.test(a)) assert.match(a, /href="https:\/\/pxnsimracing\.sjv\.io\/7X6qgd\?u=https%3A%2F%2Feu\.e-pxn\.com%2Fproducts%2F[^"]+"/);
+    else { assert.match(a, /href="https:\/\/sim-lab\.eu\/[^"?]+\?ref=SINRACINGMATCH"/); assert.match(a, /data-vendor="simlab"/); }
+  }
   const bron = main.slice(main.indexOf('class="src-h"'));
-  assert.equal([...bron.matchAll(/rel="sponsored/g)].length, 5, 'partnerlinks alleen onder Sources');
+  assert.equal([...bron.matchAll(/rel="sponsored/g)].length, 5, 'bronnenlijst: 5 Sim-Lab');
   assert.doesNotMatch(main, /data-partner-slot/);
   assert.doesNotMatch(main, /\b(Moza|Fanatec|Logitech|Thrustmaster)\b/);
   assert.doesNotMatch(h, /reddit/i);

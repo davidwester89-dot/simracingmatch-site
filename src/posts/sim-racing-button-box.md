@@ -1,7 +1,7 @@
 ---
 slug: sim-racing-button-box
 title: "Sim racing button box: Apex Race Deck XL vs Slim Racer"
-description: "Which sim racing button box? The Apex Race Deck XL turns an Elgato Stream Deck XL into a button box with 4 encoders and 10 buttons. Price, specs and the cheaper Slim Racer."
+description: "Which sim racing button box? The Apex Race Deck XL turns a Stream Deck XL into a button box with 4 encoders and 10 buttons. Price, specs and a cheaper pick."
 datePublished: 2026-12-03
 dateModified: 2026-12-03
 keyword: sim racing button box
