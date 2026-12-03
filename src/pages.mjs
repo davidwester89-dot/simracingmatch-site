@@ -1,7 +1,7 @@
 import { SITE, esc, ORG, GA_ID, ICONS, SVG, fmtDate, MATCH_LIVE, MATCH_CTA } from './layout.mjs';
 import { PRIVACY_UPDATED, PRIVACY_UPDATED_ISO, cookieTable, partnerNetwork, legalBasis, transfers, retention, rights } from './privacy-gdpr.mjs';
 import { CONSENT_KEY } from './lib/consent.js';
-import { PARTNERLINKS, mozaEuProductExit, knop } from './lib/partnerlinks.js';
+import { PARTNERLINKS, B_PARTNERLINKS, mozaEuProductExit, knop } from './lib/partnerlinks.js';
 import { loadPosts, blogIndexPage, blogPostPages } from './blog.mjs';
 import { wheelBasePages, MVF_DATE, BASES, WB_LOGOS, WB_CHECKED, MATCH_DATE, HOME_DATE, DR_DATE, PTAG, sortedBases, perNm } from './wheelbases.mjs';
 export { MATCH_DATE };
@@ -35,18 +35,14 @@ const BUDGETS = [['u300', 'Under €300'], ['300-700', 'Up to €700'], ['700-15
 const Q1 = `<div class="qwrap"><div class="hero-q"><p class="hero-q-step">Question 1 of 5</p><p class="hero-q-title" id="hq">Budget for the wheel base</p><div class="hero-q-opts" role="group" aria-labelledby="hq">${BUDGETS.map(([v, l]) => `<a class="choice" href="/#setup-match" data-pre="budget=${v}" data-cta="home_q1" data-quiz="start"><span class="choice-lbl">${l}</span></a>`).join('')}</div></div></div>`;
 const PICK_PTS = (pts) => `<ul class="pick-pts">${pts.map((x) => `<li>${x}</li>`).join('')}</ul>`;
 const bestePer = sortedBases();
-const firstPs = bestePer.find((b) => b.platforms.includes('PlayStation'));
-const firstXb = bestePer.find((b) => b.platforms.includes('Xbox'));
-const basePick = (badge, b, rule) => `<article class="pick"><p class="pick-badge">${badge}</p><h3 class="pick-name">${esc(b.brand)} ${esc(b.model)}</h3><p class="pick-price"><b>${eurH(b.price)}</b> regular price</p>${PICK_PTS([esc(b.torque), `Platforms: ${b.platforms.join(', ')}`, `${eurH(Math.round(perNm(b) * 100) / 100)} per Nm`])}<p class="pick-rule">${rule}</p><div class="pick-act"><a class="btn" href="/wheel-bases/compare/" data-cta="home_pick">Compare wheel bases</a></div></article>`;
 const PICKS_HTML = `<section class="picks-sec" aria-labelledby="h-picks">
 <h2 id="h-picks">Best pick per situation</h2>
-<p class="muted">Each pick follows a fixed rule from the makers’ own data. Not sure? Take the 5-question match.</p>
-<div class="picks out">
-<article class="pick"><p class="pick-badge">All in one box</p><h3 class="pick-name">PXN V10 Pro Bundle${PTAG}</h3><p class="pick-price"><b>€259.00</b> on PXN’s EU store</p>${PICK_PTS(['3.2 Nm dual-motor direct drive base', 'Wheel and magnetic pedals in the box', 'PC, PS4, Xbox One and Series X|S'])}<p class="pick-rule">The budget set in our <a href="/blog/sim-racing-setup-cost/">setup cost guide</a>.</p><div class="pick-act">${knop(PARTNERLINKS.pxn, 'home_pick', { partner: true, label: 'Visit PXN', vendor: 'pxn' })}</div></article>
-<article class="pick"><p class="pick-badge">A cockpit for direct drive</p><h3 class="pick-name">Sim-Lab P1X Pro${PTAG}</h3><p class="pick-price"><b>€789.00</b> bare cockpit</p>${PICK_PTS(['Aluminium profile frame', 'Wheel deck or front mount', 'Same footprint as the P1X Ultimate, €110 less'])}<p class="pick-rule">Compared in <a href="/blog/sim-lab-p1x-pro-vs-ultimate/">P1X Pro vs Ultimate</a>.</p><div class="pick-act">${knop(PARTNERLINKS.simlab, 'home_pick', { partner: true, label: 'Visit Sim-Lab', vendor: 'simlab' })}</div></article>
-${basePick('Lowest price per Nm', bestePer[0], 'First in our comparison table, sorted by price per Nm.')}
-${basePick('On PlayStation 5', firstPs, 'Lowest price per Nm among bases the maker lists for PlayStation.')}
-<article class="pick pick-q"><p class="pick-badge">Not sure yet?</p><h3 class="pick-name">The setup match</h3><p class="pick-price"><b>5 questions</b></p>${PICK_PTS(['Budget and platform', 'Space and mount', 'Torque to aim for'])}<p class="pick-rule">Free, no account. Your answers stay in your browser.</p><div class="pick-act"><a class="btn" href="/#setup-match" data-cta="home_pick" data-quiz="start">Find your setup</a></div></article>
+<p class="muted">Not sure which one fits? Take the 5-question match.</p>
+<div class="picks">
+<article class="pick"><p class="pick-badge">All in one box</p><h3 class="pick-name">PXN V10 Pro Bundle${PTAG}</h3><p class="pick-price"><b>€259.00</b> on PXN’s EU store</p>${PICK_PTS(['3.2 Nm dual-motor direct drive base', 'Wheel and magnetic pedals in the box', 'PC, PS4, Xbox One and Series X|S'])}<div class="pick-act">${knop(PARTNERLINKS.pxn, 'home_pick', { partner: true, label: 'Visit PXN', vendor: 'pxn' })}</div></article>
+<article class="pick"><p class="pick-badge">Direct drive cockpit</p><h3 class="pick-name">Sim-Lab P1X Pro${PTAG}</h3><p class="pick-price"><b>€789.00</b> bare cockpit</p>${PICK_PTS(['Aluminium profile frame', 'Wheel deck or front mount', 'Same footprint as the P1X Ultimate, €110 less'])}<div class="pick-act">${knop(PARTNERLINKS.simlab, 'home_pick', { partner: true, label: 'Visit Sim-Lab', vendor: 'simlab' })}</div></article>
+<article class="pick"><p class="pick-badge">Step up to direct drive</p><h3 class="pick-name">Asetek Racing Initium DD10${PTAG}</h3><p class="pick-price"><b>€507.39</b> regular price</p>${PICK_PTS(['10 Nm, or 14 Nm with the Boost Kit', 'PC, and Xbox with an Asetek Xbox wheel', 'From the Danish maker Asetek'])}<div class="pick-act">${knop(B_PARTNERLINKS.asetek, 'home_pick', { partner: true, label: 'Visit Asetek', vendor: 'asetek' })}</div></article>
+<article class="pick pick-q"><p class="pick-badge">Not sure yet?</p><h3 class="pick-name">The setup match</h3><p class="pick-price"><b>5 questions</b></p>${PICK_PTS(['Budget and platform', 'Space and mount', 'Torque to aim for'])}<div class="pick-act"><a class="btn" href="/#setup-match" data-cta="home_pick" data-quiz="start">Find your setup</a></div></article>
 </div>
 </section>`;
 const OV_HTML = `<section class="ov-sec">

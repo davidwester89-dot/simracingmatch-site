@@ -252,7 +252,8 @@ test('Asetek B: reflink valt onder een bekend affiliate-netwerk (GoAffPro, PM 18
 
 test('Asetek B: exact 7 links op 3 bestaande pagina\'s, nergens anders (ook niet op de cockpit-blog uit c88ca08)', () => {
   build();
-  const VERWACHT = { 'blog/simracing-expo-2026-announcements/index.html': 3, 'wheel-bases/compare/index.html': 2, 'wheel-bases/how-much-torque/index.html': 2 };
+  // Home: Asetek-kaart met knop in 'Best pick per situation' (Dave 3-12-2026: alleen Official Partners), geen B-tekstlink.
+  const VERWACHT = { 'index.html': 0, 'blog/simracing-expo-2026-announcements/index.html': 3, 'wheel-bases/compare/index.html': 2, 'wheel-bases/how-much-torque/index.html': 2 };
   const echt = {};
   for (const f of walk('dist')) {
     const n = (readFileSync(f, 'utf8').match(/asetek\.com\/simsports\/\?aff=|data-vendor="asetek"[^>]*data-pos="mid"/g) || []).length;
