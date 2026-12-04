@@ -10,3 +10,6 @@ export const G3_PADEN_TEST = new Set(['/wheel-bases/how-much-torque/', '/wheel-b
 // Amazon.nl-productlinks 2-12: ps5-post krijgt eigen bodywijziging.
 export const AMAZON_PADEN_TEST = new Set(['/blog/ps5-direct-drive-wheels-2026/']);
 export const g3Datum = (pad, vorige) => G3_PADEN_TEST.has(pad) || AMAZON_PADEN_TEST.has(pad) ? '2026-12-02' : vorige;
+// Amazon.com-links (Global Earning) 4-12: ps5-post krijgt opnieuw een bodywijziging.
+const _g3 = g3Datum;
+export const amazonComDatum = (pad, vorige) => AMAZON_PADEN_TEST.has(pad) ? '2026-12-04' : _g3(pad, vorige);
