@@ -334,7 +334,7 @@ footer.site a:hover{color:var(--brand)}
 @media (pointer:coarse){
 footer.site li a,.crumbs a{min-width:44px;text-align:center}
 }
-/* Amazon.nl block (2 Dec 2026): product links + required Amazon sentence */
+/* Amazon block (2 Dec 2026, amazon.com since 4 Dec): product links + required Amazon sentence */
 .amz{margin:16px 0;padding:12px 14px;border:1px solid var(--line);border-radius:10px}.amz p{margin:0}.amz a{overflow-wrap:anywhere}
 
 /* Partners first (2-12-2026): tag Partner with a green check next to partner stores */
