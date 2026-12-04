@@ -378,124 +378,101 @@ html[data-theme] .hero h1 em{font-style:normal;color:inherit}
 /* 3-12-2026: no small source/explanation lines visible (sources blocks, photo credits, captions, sum notes). */
 .bronregel,.src-h,.src-h + ul,.credits,figcaption{display:none!important}
 
-/* ===== Clean light design (12-2026): white space, quiet type, one accent, hairline rules ===== */
-html[data-theme]{--bg:#ffffff;--bg2:#f5f6f8;--card:#ffffff;--ink:#111318;--muted:#4b515c;--line:#e3e6eb;--brand:#FF6200;--brand-d:#E85800;--brand-txt:#C2410C;--amber:#C2410C;--ok:#1a9d5c;--focus:#111318;--r:6px;--r-sm:4px;--max:1180px}
-html[data-theme] body{background:var(--bg);color:var(--ink);font-size:17px;line-height:1.65}
-html[data-theme] a{color:var(--brand-txt)}
-html[data-theme] a:hover{color:var(--ink)}
-html[data-theme] h1,html[data-theme] h2,html[data-theme] h3{color:var(--ink);text-transform:none;font-style:normal;font-weight:700;letter-spacing:-.02em}
-html[data-theme] h2{font-size:clamp(1.5rem,3.2vw,2.1rem);margin:0 0 .5em}
-html[data-theme] h3{font-weight:600}
-html[data-theme] .lead,html[data-theme] .prose p,html[data-theme] .prose li,html[data-theme] .article-body p{color:var(--muted)}
+/* ===== Cinematic design (12-2026): black stage, spotlight, photo cards, refined serif headings, one clear CTA ===== */
+html[data-theme]{--bg:#050506;--bg2:#0c0c0e;--card:#0f0f12;--ink:#f4f1ea;--muted:#a6a39c;--line:#26262b;--brand:#FF6200;--brand-d:#E85800;--brand-txt:#FF7A26;--amber:#FF9A55;--serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Times New Roman",serif;--r:4px;--max:1160px}
+html[data-theme] body{background:radial-gradient(120% 60% at 50% 0%,#17171b 0%,#050506 60%) no-repeat,#050506}
 html[data-theme] .kerb{display:none}
-/* Header */
-html[data-theme] header.site{background:rgba(255,255,255,.94);backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line)}
-html[data-theme] header.site .wrap{min-height:72px}
-html[data-theme] .logo{color:var(--ink)}
-html[data-theme] nav.main{gap:8px}
-html[data-theme] nav.main a,html[data-theme] details.menu nav a{color:var(--ink);font-weight:500;border-radius:0;padding:0 14px}
-html[data-theme] nav.main a:hover,html[data-theme] details.menu nav a:hover{background:none;color:var(--brand-txt)}
-html[data-theme] nav.main a[aria-current]{background:none;color:var(--ink);box-shadow:inset 0 -2px 0 var(--ink)}
-html[data-theme] details.menu nav a[aria-current]{background:var(--bg2);color:var(--ink)}
-html[data-theme] nav.main a.nav-cta{background:var(--ink);color:#fff!important;border-radius:4px;font-weight:600;margin-left:8px;box-shadow:none}
-html[data-theme] nav.main a.nav-cta:hover{background:var(--brand);color:#111318!important}
-html[data-theme] details.menu summary{background:#fff;border:1px solid var(--line);border-radius:4px;color:var(--ink)}
-html[data-theme] details.menu nav{background:#fff;box-shadow:0 16px 40px rgba(17,19,24,.12);border-radius:6px}
-/* Buttons */
-html[data-theme] .btn{border-radius:4px;font-weight:600;letter-spacing:0;box-shadow:none}
-html[data-theme] .btn:not(.ghost){background:var(--brand);color:#111318!important}
-html[data-theme] .btn:not(.ghost):hover{background:var(--ink);color:#fff!important;transform:none}
-html[data-theme] .btn.ghost{background:transparent;border:1px solid var(--ink);color:var(--ink)!important}
-html[data-theme] .btn.ghost:hover{background:var(--ink);color:#fff!important}
-/* Hero */
-html[data-theme] .hero{padding:56px 0 48px;gap:40px}
-@media(min-width:900px){html[data-theme] .hero{padding:96px 0 88px;gap:80px;grid-template-columns:1.15fr .85fr}}
-html[data-theme] .hero-brand{color:var(--ink);font-weight:700;letter-spacing:-.045em}
-html[data-theme] .hero-brand .wm-match,html[data-theme] .logo .wm-match{color:var(--brand)}
-html[data-theme] .hero h1{color:var(--ink);font-weight:500;font-size:clamp(1.25rem,2.4vw,1.6rem)}
-html[data-theme] .hero .lead{color:var(--muted);max-width:34em}
-html[data-theme] .hero-art{background:var(--bg2)!important;border:0;border-radius:0;box-shadow:none;padding:18px}
-html[data-theme] .hero-art .brands-h{color:var(--muted);font-weight:600;letter-spacing:.16em;font-size:.8rem}
-html[data-theme] .brand-grid{gap:1px;background:var(--line);border:1px solid var(--line)}
-html[data-theme] .brand-grid a{background:#fff;border:0;border-radius:0}
-html[data-theme] .brand-grid a:hover{background:#fff;border:0}
-html[data-theme] .brand-grid img,html[data-theme] .wb-table .wb-logo,html[data-theme] .mcard .wb-logo{filter:brightness(0);opacity:.72}
-html[data-theme] .brand-grid a:hover img{opacity:1}
-/* Sections and surfaces */
-html[data-theme] .qwrap{margin:0 0 72px}
-html[data-theme] .hero-q,html[data-theme] .band,html[data-theme] .method-band{background:var(--bg2);border:0;border-radius:0;box-shadow:none}
-html[data-theme] .hero-q{padding:32px 28px}
-@media(min-width:800px){html[data-theme] .hero-q{padding:44px 48px}}
-html[data-theme] .band,html[data-theme] .method-band{padding:40px 28px;margin:72px 0}
-@media(min-width:800px){html[data-theme] .band,html[data-theme] .method-band{padding:56px 48px}}
-html[data-theme] .hero-q-step{color:var(--brand-txt);font-weight:600;letter-spacing:.14em;font-size:.78rem}
-html[data-theme] .hero-q-title{color:var(--ink);font-weight:700;font-size:1.5rem}
-html[data-theme] .choice{background:#fff;border:1px solid var(--line);border-radius:4px;color:var(--ink)!important;font-weight:600}
-html[data-theme] .choice:hover{border-color:var(--ink);transform:none}
-html[data-theme] .trustbar{margin:0 0 72px;gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:none;border-radius:0}
-html[data-theme] .trustbar li{background:none;border:0;border-radius:0;padding:20px 8px;color:var(--ink);font-weight:500}
-html[data-theme] .trustbar svg{color:var(--brand)}
-@media(min-width:600px){html[data-theme] .trustbar li+li{border-left:1px solid var(--line);padding-left:20px}}
-@media(max-width:599px){html[data-theme] .trustbar li+li{border-top:1px solid var(--line)}}
-html[data-theme] .picks-sec,html[data-theme] .ov-sec{margin:0 0 72px}
-html[data-theme] .picks{gap:24px}
-html[data-theme] .pick,html[data-theme] .steps li,html[data-theme] .qcard,html[data-theme] .mcard,html[data-theme] details,html[data-theme] .blog-list a.card,html[data-theme] .post-cta,html[data-theme] .amz{background:#fff;border:1px solid var(--line);border-radius:6px;box-shadow:none}
-html[data-theme] .pick{padding:24px}
-html[data-theme] .pick-q{border:1px solid var(--ink)}
-html[data-theme] .pick-badge{background:none;color:var(--muted);padding:0;border-radius:0;font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:.72rem}
-html[data-theme] .pick-name{font-size:1.2rem}
-html[data-theme] .pick-price b{color:var(--ink);font-size:1.35rem;font-weight:700}
-html[data-theme] .pick-pts li::before{background-color:rgba(26,157,92,.12)}
-html[data-theme] .pick-rule{border-top:1px solid var(--line)}
-html[data-theme] .ptag{background:#fff;border:1px solid var(--line);color:var(--ink);font-weight:600}
-html[data-theme] .steps li::before{background:none;color:var(--brand-txt)!important;border:1px solid var(--brand);font-weight:600}
-html[data-theme] .steps strong,html[data-theme] .qcard strong,html[data-theme] .mcard strong,html[data-theme] .blog-list h2,html[data-theme] .article-body strong{color:var(--ink)}
-html[data-theme] .qcard span{color:var(--muted)}
-html[data-theme] .mopt{color:var(--ink)}
-html[data-theme] details{border-width:0 0 1px;border-radius:0;padding:4px 0;margin:0}
-html[data-theme] details summary{color:var(--ink);font-weight:600}
-html[data-theme] details summary:hover{color:var(--brand-txt)}
-html[data-theme] .match details,html[data-theme] details.menu{border:0}
-/* Tables */
-html[data-theme] .table-wrap{border:0;border-top:1px solid var(--ink);border-radius:0}
-html[data-theme] .table-wrap th{background:none;color:var(--muted);font-weight:600;font-size:.85rem;letter-spacing:.04em}
-html[data-theme] .table-wrap td,html[data-theme] .table-wrap th,html[data-theme] .ov-t td,html[data-theme] .ov-t th{border-bottom:1px solid var(--line)}
-html[data-theme] .table-wrap tbody tr:hover{background:var(--bg2)}
-@media(max-width:699px){html[data-theme] .ov-sec .table-wrap{border-top:0}html[data-theme] .ov-t tr{background:#fff;border-radius:6px}}
-/* CTA band */
-html[data-theme] .cta-band{background:var(--ink);border:0;border-radius:0;padding:40px 28px;margin:72px 0}
-@media(min-width:800px){html[data-theme] .cta-band{padding:56px 48px}}
-html[data-theme] .cta-band h2{color:#fff}
-html[data-theme] .cta-band p{color:#c9cdd6}
-html[data-theme] .cta-band .btn:not(.ghost):hover{background:#fff;color:var(--ink)!important}
-/* Blog / articles */
+html[data-theme] h1,html[data-theme] h2,html[data-theme] h3{font-style:normal;text-transform:none;color:var(--ink)}
+html[data-theme] h2{font:400 clamp(1.6rem,3.4vw,2.3rem)/1.15 var(--serif);letter-spacing:.005em}
+html[data-theme] .article-head h1{font:400 clamp(1.9rem,5.4vw,3rem)/1.1 var(--serif);letter-spacing:0}
+html[data-theme] .lead,html[data-theme] .prose p,html[data-theme] .prose li,html[data-theme] .article-body p{color:var(--muted)}
+html[data-theme] a{color:var(--brand-txt)}
+/* Header: quiet, transparent */
+html[data-theme] header.site{background:rgba(5,5,6,.82);backdrop-filter:blur(10px);border-bottom:1px solid #1a1a1e}
+html[data-theme] nav.main a,html[data-theme] details.menu nav a{font-weight:500;color:#d9d6cf;border-radius:0}
+html[data-theme] nav.main a:hover{background:none;color:#fff}
+html[data-theme] nav.main a[aria-current]{background:none;color:#fff;box-shadow:inset 0 -1px 0 #fff}
+html[data-theme] nav.main a.nav-cta{background:none;border:1px solid var(--brand);color:#fff!important;border-radius:2px;font-weight:600}
+html[data-theme] nav.main a.nav-cta:hover{background:var(--brand);color:#0b0c0f!important}
+html[data-theme] details.menu summary{background:transparent;border:1px solid #333;border-radius:2px}
+html[data-theme] details.menu nav{background:#0c0c0e;border-radius:4px}
+/* Buttons: glowing primary, hairline ghost */
+html[data-theme] .btn{border-radius:2px;font-weight:600;letter-spacing:.01em}
+html[data-theme] .btn:not(.ghost){background:linear-gradient(180deg,#ff7a26,#ff6200);color:#0b0c0f!important;box-shadow:0 0 0 1px rgba(255,98,0,.6),0 10px 40px -8px rgba(255,98,0,.55)}
+html[data-theme] .btn:not(.ghost):hover{background:#ff8a3d;color:#0b0c0f!important}
+html[data-theme] .btn.ghost{border:1px solid #3a3a40;border-radius:2px;color:var(--ink)!important}
+html[data-theme] .btn.ghost:hover{border-color:#fff;background:transparent}
+/* Hero: centred on a spotlight */
+html[data-theme] .hero{position:relative;grid-template-columns:1fr!important;justify-items:center;text-align:center;padding:72px 0 40px;gap:44px}
+html[data-theme] .hero::before{content:"";position:absolute;z-index:-1;left:50%;top:-40px;width:min(980px,120vw);height:520px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(255,255,255,.13),rgba(255,255,255,.04) 55%,transparent);pointer-events:none}
+@media(min-width:900px){html[data-theme] .hero{padding:120px 0 56px}}
+html[data-theme] .hero .lead{margin-inline:auto;max-width:36em}
+html[data-theme] .hero .actions{justify-content:center}
+html[data-theme] .hero-brand{color:#fff;font-weight:800;letter-spacing:-.045em;text-shadow:0 0 60px rgba(255,255,255,.18)}
+html[data-theme] .hero h1{font:italic 400 clamp(1.3rem,2.8vw,1.9rem)/1.3 var(--serif);color:#e9e4da;letter-spacing:.01em}
+html[data-theme] .hero-art{width:100%;max-width:980px;background:none!important;border:0;box-shadow:none;padding:0}
+html[data-theme] .hero-art .brands-h{text-align:center;color:#77746e;font-weight:500;letter-spacing:.3em;font-size:.75rem}
+html[data-theme] .brand-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid #1d1d21;border-bottom:1px solid #1d1d21}
+@media(min-width:900px){html[data-theme] .brand-grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+html[data-theme] .brand-grid a{background:none;border:0;border-radius:0;min-height:76px}
+html[data-theme] .brand-grid a:hover{background:radial-gradient(closest-side,rgba(255,255,255,.08),transparent)}
+html[data-theme] .brand-grid img{opacity:.55}
+/* Question 1: a stage panel */
+html[data-theme] .hero-q{background:linear-gradient(180deg,#101013,#09090b);border:1px solid #222227;border-radius:4px;box-shadow:0 40px 80px -40px #000;text-align:center}
+html[data-theme] .hero-q-step{color:var(--brand-txt);font-weight:500;letter-spacing:.3em;font-size:.72rem}
+html[data-theme] .hero-q-title{font:400 1.7rem/1.2 var(--serif);color:var(--ink);margin-bottom:20px}
+html[data-theme] .choice{background:#0a0a0c;border:1px solid #2a2a30;border-radius:2px;font-weight:600}
+html[data-theme] .choice:hover{border-color:var(--brand);box-shadow:0 0 24px -6px rgba(255,98,0,.5)}
+html[data-theme] .trustbar li{background:none;border:0;border-top:1px solid #1d1d21;border-radius:0;color:#c9c5bd;font-weight:500}
+html[data-theme] .trustbar{gap:0 24px}
+/* Picks: framed photo cards */
+html[data-theme] .picks-sec{text-align:center;margin-top:24px}
+html[data-theme] .picks-sec>.muted{color:var(--muted)}
+html[data-theme] .picks{gap:18px;text-align:left}
+html[data-theme] .pick{background:linear-gradient(180deg,#141417,#0b0b0d);border:1px solid #26262b;border-radius:3px;padding:16px 16px 18px;box-shadow:0 30px 60px -30px #000,inset 0 1px 0 rgba(255,255,255,.05)}
+html[data-theme] .pick::before{content:"";order:2;display:block;height:170px;margin:0 0 14px;border:1px solid rgba(255,255,255,.22);background:#111 center/cover no-repeat;box-shadow:0 12px 30px -12px #000}
+html[data-theme] .pick>.pick-badge{order:0}
+html[data-theme] .pick>.pick-name{order:1}
+html[data-theme] .pick>:not(.pick-badge):not(.pick-name){order:3}
+html[data-theme] .pick:nth-child(1)::before{background-image:linear-gradient(160deg,rgba(220,40,20,.55),rgba(120,0,0,.25)),url(/img/blog/ps5-sim-racing-shifter-knob-600.webp);background-blend-mode:color,normal}
+html[data-theme] .pick:nth-child(2)::before{background-image:linear-gradient(160deg,rgba(40,110,255,.22),transparent),url(/img/blog/sim-lab-p1x-pro-cockpit-600.webp)}
+html[data-theme] .pick:nth-child(3)::before{background-image:linear-gradient(160deg,rgba(255,175,40,.95),rgba(200,110,0,.9)),url(/img/blog/expo-hero-sim-racing-pedals-blue-light-600.webp);background-blend-mode:color,normal}
+html[data-theme] .pick:nth-child(4)::before{background-image:linear-gradient(160deg,rgba(0,210,200,.85),rgba(0,120,140,.8)),url(/img/blog/expo-sim-racing-cockpits-row-600.webp);background-blend-mode:color,normal}
+html[data-theme] .pick-badge{background:none;color:#8d8a83;padding:0;font-weight:500;letter-spacing:.22em;text-transform:uppercase;font-size:.68rem;margin:0 0 6px;align-self:center}
+html[data-theme] .pick-name{font:400 1.35rem/1.2 var(--serif);text-align:center;margin:0 0 12px;color:#fff}
+html[data-theme] .pick:nth-child(1) .pick-name{color:#ff6a55}
+html[data-theme] .pick:nth-child(2) .pick-name{color:#8fc0ff}
+html[data-theme] .pick:nth-child(3) .pick-name{color:#ffc35a}
+html[data-theme] .pick:nth-child(4) .pick-name{color:#7fe3da}
+html[data-theme] .pick-name .ptag{display:flex;width:max-content;margin:8px auto 0;font-family:var(--sans)}
+html[data-theme] .pick-price b{color:#fff}
+html[data-theme] .pick-rule{border-top:1px solid #222}
+html[data-theme] .pick-q{border-color:#26262b}
+html[data-theme] .ptag{background:#0b0b0d;border-color:#333;color:#e9e4da}
+/* Surfaces */
+html[data-theme] .band,html[data-theme] .method-band{background:linear-gradient(180deg,#0e0e11,#08080a);border:1px solid #1f1f24;border-radius:4px}
+html[data-theme] .steps li,html[data-theme] .qcard,html[data-theme] .mcard,html[data-theme] .blog-list a.card,html[data-theme] .post-cta,html[data-theme] .amz{background:#0c0c0f;border:1px solid #232328;border-radius:3px}
+html[data-theme] .steps li::before{background:none;border:1px solid var(--brand);color:var(--brand-txt)!important;font-weight:500}
+html[data-theme] .steps strong{font-family:var(--serif);font-weight:400;font-size:1.15rem}
+html[data-theme] details{background:none;border:0;border-bottom:1px solid #1f1f24;border-radius:0;padding:2px 0;margin:0}
+html[data-theme] details.menu{border:0}
+html[data-theme] .table-wrap{border:0;border-top:1px solid #3a3a40;border-radius:0}
+html[data-theme] .table-wrap th{background:none;color:#8d8a83;font-weight:500}
+html[data-theme] .table-wrap tbody tr:hover{background:#0f0f12}
+html[data-theme] .ov-t td,html[data-theme] .ov-t th,html[data-theme] .table-wrap td{border-bottom:1px solid #1c1c20}
 html[data-theme] .blog-list a.card::before{display:none}
-html[data-theme] .blog-list a.card:hover{border-color:var(--ink);transform:none}
-html[data-theme] .article-head{border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:24px}
-html[data-theme] .article-head h1{font-weight:700;letter-spacing:-.025em}
-html[data-theme] .article-body h2{padding-left:0;margin-top:2em}
+html[data-theme] .blog-list h2{font:400 1.45rem/1.2 var(--serif)}
+html[data-theme] .article-body h2{padding-left:0}
 html[data-theme] .article-body h2::before{display:none}
-html[data-theme] .article-body li::marker{color:var(--brand)}
-html[data-theme] .post-cta{background:var(--bg2);border:0;border-radius:0;padding:24px}
-html[data-theme] .post-cta a:not(.btn){color:var(--ink)}
-html[data-theme] .post-fig img{background:var(--bg2);border-radius:0}
-html[data-theme] code{background:var(--bg2);color:var(--brand-txt)}
-html[data-theme] .crumbs,html[data-theme] .crumbs a{color:var(--muted)}
-html[data-theme] .partner{border-color:var(--line);color:var(--muted)}
-html[data-theme] .soon-mini{background:var(--ink)}
+/* Final CTA: the single spotlight moment */
+html[data-theme] .cta-band{position:relative;overflow:hidden;flex-direction:column;justify-content:center;text-align:center;background:radial-gradient(60% 120% at 50% 110%,rgba(255,255,255,.16),rgba(255,98,0,.06) 45%,transparent 70%),#070708;border:1px solid #1f1f24;border-radius:4px;padding:56px 24px}
+html[data-theme] .cta-band h2{font-size:clamp(1.8rem,4vw,2.6rem)}
+html[data-theme] .cta-band .btn{min-width:240px}
 /* Footer */
-html[data-theme] footer.site{background:var(--ink);border-top:0;margin-top:96px;padding:56px 0 36px;color:#c9cdd6}
-html[data-theme] footer.site .logo,html[data-theme] footer.site .fh,html[data-theme] footer.site .net a{color:#fff}
-html[data-theme] footer.site a{color:#c9cdd6}
-html[data-theme] footer.site a:hover{color:var(--brand)}
-html[data-theme] footer.site .fine,html[data-theme] footer.site p{color:#9aa0ab}
-html[data-theme] .net{border-top:1px solid #2a2e38}
-html[data-theme] .net .wm-match,html[data-theme] .net b{color:var(--brand)}
-/* Cookie banner */
-html[data-theme] .consent-in{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:6px;box-shadow:0 10px 40px rgba(17,19,24,.16)}
-html[data-theme] .consent a{color:var(--brand-txt)}
-html[data-theme] .consent .consent-btn{border-radius:4px;color:#111318!important}
-@media(prefers-reduced-motion:no-preference){html[data-theme] .qcard:hover,html[data-theme] .steps li:hover{transform:none;border-color:var(--ink)}}
-html[data-theme] main h2{margin-top:1.8em}
-html[data-theme] .picks-sec h2,html[data-theme] .ov-sec h2,html[data-theme] .band h2,html[data-theme] .method-band h2,html[data-theme] .cta-band h2,html[data-theme] .hero-q h2{margin-top:0}
-@media(max-width:599px){html[data-theme] .hero{padding:40px 0 32px}html[data-theme] .hero-art{padding:14px}html[data-theme] .brand-grid{grid-template-columns:repeat(3,minmax(0,1fr))}html[data-theme] .brand-grid a{min-height:60px;padding:10px}html[data-theme] .qwrap,html[data-theme] .trustbar,html[data-theme] .picks-sec,html[data-theme] .ov-sec{margin-bottom:48px}html[data-theme] .band,html[data-theme] .method-band,html[data-theme] .cta-band{margin:48px 0}}
+html[data-theme] footer.site{background:#030304;border-top:1px solid #16161a}
+html[data-theme] .consent-in{background:#0f0f12;border-color:#2a2a30;border-radius:4px}
+html[data-theme] .consent .consent-btn{border-radius:2px}
+@media(max-width:699px){html[data-theme] .pick::before{height:150px}html[data-theme] .ov-t tr{background:#0c0c0f;border-color:#232328}}
+html[data-theme] .logo{color:#fff}
+html[data-theme] .logo .wm-match{color:var(--brand)}
+@media(max-width:599px){html[data-theme] .brand-grid a{min-height:56px;padding:8px}html[data-theme] .hero{padding:48px 0 28px;gap:32px}}
