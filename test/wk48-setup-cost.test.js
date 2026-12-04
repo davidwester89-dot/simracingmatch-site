@@ -13,9 +13,9 @@ test('wk48 setup cost: title, meta, byline, datums (gepubliceerd 26-11, bijgewer
   assert.ok(meta.length >= 120 && meta.length <= 155, 'meta ' + meta.length);
   assert.match(h, /SimracingMatch Editorial/);
   assert.match(h, /"author":\{"@type":"Organization","name":"SimracingMatch Editorial"/);
-  assert.match(h, /"datePublished":"2026-11-26","dateModified":"2026-12-03"/);
+  assert.match(h, /"datePublished":"2026-11-26","dateModified":"2026-12-04"/ /* inlink PXN V10 Pro review 4-12 */);
   const sm = readFileSync('dist/sitemap.xml', 'utf8');
-  assert.ok(sm.includes('<loc>https://simracingmatch.com/blog/sim-racing-setup-cost/</loc><lastmod>2026-12-03</lastmod>'));
+  assert.ok(sm.includes('<loc>https://simracingmatch.com/blog/sim-racing-setup-cost/</loc><lastmod>2026-12-04</lastmod>'));
 });
 test('wk48 setup cost: geen sponsored link, geen CTA-blok, geen niet-partnermerken bij naam, geen reddit', () => {
   // Sim-Lab (GoAffPro) en PXN (Impact-deeplink ?u= naar de productpagina). Sinds 3-12 ook in de tekst op de productnaam

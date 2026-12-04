@@ -16,8 +16,8 @@ test('techronde 19-11: load-cell-pedals draagt 2026-12-02 (wk49-lift 2-12; partn
   assert.match(h, /"datePublished":"2026-11-05","dateModified":"2026-12-03"/);
   assert.match(h, /Updated <time datetime="2026-12-03">3 December 2026<\/time>/);
   assert.ok(sm.includes('<loc>https://simracingmatch.com/blog/load-cell-pedals/</loc><lastmod>2026-12-03</lastmod>'));
-  assert.ok(sm.includes('<loc>https://simracingmatch.com/blog/</loc><lastmod>2026-12-03</lastmod>'));
-  assert.match(readFileSync('dist/blog/index.html', 'utf8'), /Updated <time datetime="2026-12-03">/);
+  assert.ok(sm.includes('<loc>https://simracingmatch.com/blog/</loc><lastmod>2026-12-04</lastmod>'));
+  assert.match(readFileSync('dist/blog/index.html', 'utf8'), /Updated <time datetime="2026-12-04">/ /* nieuwste post 4-12 */);
 });
 // Wk49 (SEO-doel 1, push 2-12): direct antwoord bovenaan + tabel met fabrikantcijfers (th scope, scrollbare wrapper) + link naar de basevergelijking.
 test('wk49: load-cell-pedals heeft een direct antwoord, een spec-tabel en een link naar /wheel-bases/compare/', () => {

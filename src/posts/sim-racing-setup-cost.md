@@ -3,7 +3,7 @@ slug: sim-racing-setup-cost
 title: "Sim racing setup cost: budget, mid-range and high-end"
 description: "What does a sim racing setup cost? Wheel base, wheel, pedals, cockpit and screen per budget tier from brand pages, plus where to spend first."
 datePublished: 2026-11-26
-dateModified: 2026-12-03
+dateModified: 2026-12-04
 updatedLine: true
 keyword: sim racing setup cost
 ---
@@ -26,7 +26,7 @@ The base is the biggest single cost. Our [wheel base comparison](/wheel-bases/co
 
 Three examples from brand stores:
 
-- **[PXN V10 Pro Bundle](https://pxnsimracing.sjv.io/7X6qgd?u=https%3A%2F%2Feu.e-pxn.com%2Fproducts%2Fpxn-v10-pro-bundle):** €259.00. PXN lists a "3.2 Nm dual-motor direct-drive" base with a 270 mm wheel and magnetic pedals in the box, for PC, PS4, Xbox One and Xbox Series X|S.
+- **[PXN V10 Pro Bundle](https://pxnsimracing.sjv.io/7X6qgd?u=https%3A%2F%2Feu.e-pxn.com%2Fproducts%2Fpxn-v10-pro-bundle):** €259.00. PXN lists a "3.2 Nm dual-motor direct-drive" base with a 270 mm wheel and magnetic pedals in the box, for PC, PS4, Xbox One and Xbox Series X|S. Is 3.2 Nm enough? Read our [PXN V10 Pro review](/blog/pxn-v10-pro-review/).
 - **[PXN VD6 Bundle](https://pxnsimracing.sjv.io/7X6qgd?u=https%3A%2F%2Feu.e-pxn.com%2Fproducts%2Fpxn-vd6-w-as-bundle-for-pc-new):** €419.00. A 6 Nm direct drive base (7 Nm peak), a 280 mm wheel and a 2-pedal set with Hall sensors, for PC.
 - **Asetek Initium:** €354.87 for the base (5.5 Nm, PC) and €151.50 for the Initium Steering Wheel (PC). Asetek shows prices excl. VAT; we add 21% Dutch VAT (our sum).
 
