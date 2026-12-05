@@ -35,7 +35,7 @@ const neutral = (tag, context = '') => {
 test('five EU exits are neutral source pages; Moza is absent from all partner configuration', () => {
   assert.deepEqual(Object.entries(MOZA_EU_PRODUCT_EXITS), EXITS);
   assert.equal(PARTNERLINKS.moza, undefined);
-  assert.deepEqual(Object.keys(PARTNERLINKS), ['simlab', 'pxn', 'razer', 'teufel', 'apex']);
+  assert.deepEqual(Object.keys(PARTNERLINKS), ['simlab', 'pxn', 'razer', 'teufel', 'apex', 'simsonn']);
   for (const [model, href] of EXITS) {
     const base = BASES.find((b) => b.model === model);
     assert.equal(base.brand, 'Moza');
