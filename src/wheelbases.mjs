@@ -23,7 +23,7 @@ export const MOZA_REF_DATE = '2026-11-06';
 /** L7 push date of neutral Moza links on /wheel-bases/compare/. */
 export const MOZA_EU_EXIT_DATE = '2026-11-11';
 /** L7 push date of / for neutral quiz exits and removal of the quiz partner note. */
-export const HOME_DATE = '2026-12-03'; // only Official Partners in best picks 3-12 (was 2026-12-02)
+export const HOME_DATE = '2026-12-06'; // link to the rig configurator 6-12 (was 2026-12-03)
 // Partners first (Dave 2-12-2026): partner stores first in store lists, with the tag Partner. The match and the table order
 // (price per Nm) stay as they are. Body change on /, /wheel-bases/compare/ and /disclaimer/.
 export const DR_DATE = '2026-12-02';
