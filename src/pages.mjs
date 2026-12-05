@@ -3,6 +3,7 @@ import { PRIVACY_UPDATED, PRIVACY_UPDATED_ISO, cookieTable, partnerNetwork, lega
 import { CONSENT_KEY } from './lib/consent.js';
 import { PARTNERLINKS, B_PARTNERLINKS, PRODUCTLINKS, mozaEuProductExit, knop } from './lib/partnerlinks.js';
 import { loadPosts, blogIndexPage, blogPostPages } from './blog.mjs';
+import { rigConfigurator } from './rigconfig.mjs';
 import { wheelBasePages, MVF_DATE, BASES, WB_LOGOS, WB_CHECKED, MATCH_DATE, HOME_DATE, DR_DATE, PTAG, sortedBases, perNm } from './wheelbases.mjs';
 export { MATCH_DATE };
 /** Quiz data. `url` stays the editorial manufacturer page. `exit` is a neutral manufacturer href only; match-logic.js never reads it. */
@@ -129,6 +130,7 @@ ${q(5, 'style', 'Driving style', [['casual', 'Casual (GT, F1, Forza)'], ['compet
 </form>
 <noscript><p>The match needs JavaScript. You can use the <a href="/wheel-bases/compare/">comparison table</a> instead.</p></noscript>
 <div id="match-results" class="match-results" tabindex="-1" aria-live="polite"></div>
+<p class="rig-next">Want the whole rig, not just the base? <a href="/rig-configurator/" data-cta="home_rig">Build it in the rig configurator</a> and see the total price.</p>
 <p class="muted">How it works: platform and budget filter the bases; your mount adds the makers’ mount warnings from our <a href="/wheel-bases/how-much-torque/">torque guide</a> but filters nothing; experience and driving style set the range to aim for (5–8 Nm to start, 8–15 Nm for most drivers, as the makers advise). Then price per Nm, low to high. Match logic never reads partner links. Commission cannot change the order.</p>
 <script type="application/json" id="match-data">${matchJson()}</script>
 </section>
@@ -153,6 +155,7 @@ ${q(5, 'style', 'Driving style', [['casual', 'Casual (GT, F1, Forza)'], ['compet
 <li><a href="/wheel-bases/compare/" data-cta="home_wb">Compare direct drive wheel bases</a><span class="muted"> Torque, platforms, EU price and price per Nm for six brands.</span></li>
 <li><a href="/wheel-bases/direct-drive-vs-belt/" data-cta="home_wb">Direct drive vs belt driven wheels</a><span class="muted"> How gear, belt and direct drive differ.</span></li>
 <li><a href="/wheel-bases/how-much-torque/" data-cta="home_wb">How much torque do you need?</a><span class="muted"> What makers advise, and what your mount must hold.</span></li>
+<li><a href="/rig-configurator/" data-cta="home_wb">Sim racing rig configurator</a><span class="muted"> Pick base, wheel, pedals and rig, and see the total.</span></li>
 <li><a href="/wheel-bases/moza-vs-fanatec/" data-cta="home_wb">Moza vs Fanatec</a><span class="muted"> Both brands’ direct drive bases: torque, price and platforms.</span></li>
 </ul>
 <p class="muted">Updated <time datetime="${HOME_DATE}">${fmtDate(HOME_DATE)}</time></p>
@@ -221,5 +224,5 @@ export const notfound = {
 /** All pages for the build: home, legal, blog index, posts (if any), 404. */
 export function allPages() {
   const posts = loadPosts();
-  return [home, privacy, disclaimer, contact, ...wheelBasePages(), blogIndexPage(posts), ...blogPostPages(posts), notfound];
+  return [home, privacy, disclaimer, contact, rigConfigurator, ...wheelBasePages(), blogIndexPage(posts), ...blogPostPages(posts), notfound];
 }

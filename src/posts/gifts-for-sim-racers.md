@@ -3,7 +3,7 @@ slug: gifts-for-sim-racers
 title: "Gifts for sim racers 2026: the best picks by budget"
 description: "Christmas gifts for sim racers in four budgets: headsets, shifters and button boxes under €150, a wheel set under €300, direct drive and rigs above."
 datePublished: 2026-12-05
-dateModified: 2026-12-05
+dateModified: 2026-12-06
 keyword: gifts for sim racers
 updatedLine: true
 ---
@@ -107,7 +107,7 @@ The **P1X Pro** has heavier profiles than the GT1 range and three wheel mount op
 - **Razer, PXN, Sim-Lab, Asetek, Simsonn and Teufel** sell from EU stores in euros incl. VAT.
 - **Rigs are big parcels.** A rig needs assembly, so it is the one gift you may want to give unboxed.
 
-Not sure what fits their setup? The match on the [home page](/#setup-match) asks five questions and points to a base, pedals and a rig. The [setup cost guide](/blog/sim-racing-setup-cost/) shows what a full rig costs. For Dutch readers, Goodfellas Sim Racing has a [Christmas gift guide in Dutch](https://www.goodfellassimracing.nl/kerstcadeau-simracer.html).
+Not sure what fits their setup? The match on the [home page](/#setup-match) asks five questions and points to a base, pedals and a rig. The [setup cost guide](/blog/sim-racing-setup-cost/) shows what a full rig costs, and our [rig configurator](/rig-configurator/) adds up a complete build part by part. For Dutch readers, Goodfellas Sim Racing has a [Christmas gift guide in Dutch](https://www.goodfellassimracing.nl/kerstcadeau-simracer.html).
 
 ## FAQ
 
