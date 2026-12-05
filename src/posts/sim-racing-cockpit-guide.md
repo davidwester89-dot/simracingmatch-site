@@ -3,7 +3,7 @@ slug: sim-racing-cockpit-guide
 title: "Sim racing cockpit: how to choose the right rig"
 description: "Choosing a sim racing cockpit: aluminium profile or tube frame, seat and monitor mount, what flex does to direct drive, and which rig fits your wheel base."
 datePublished: 2026-11-19
-dateModified: 2026-12-03
+dateModified: 2026-12-05
 updatedLine: true
 keyword: sim racing cockpit
 ---
@@ -40,7 +40,7 @@ A rig is more than the frame. Check three parts before you order.
 - **Monitor mount.** Sim-Lab sells an integrated single or triple monitor mount per cockpit. A mount on the rig moves with the rig, so your screen distance stays the same every session. That matters for your field of view.
 - **Pedal plate.** Load cell pedals measure force, so you push hard on the brake. The pedal deck must not flex under that force. The GT1 Evo has a pedal tray with adjustable height and angle. For the brake itself, see our guide to [load cell pedals](/blog/load-cell-pedals/).
 
-Also look at the side mounts. The GT1 Evo, GT1 Pro and P1X cockpits all come with a side mount for a shifter or handbrake.
+Also look at the side mounts. The GT1 Evo, GT1 Pro and P1X cockpits all come with a side mount for a [shifter or handbrake](/blog/simsonn-hs-pro-vs-sq-pro/).
 
 ## Space and foldable options
 

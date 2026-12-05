@@ -28,7 +28,7 @@ export const MERKEN = {
   razer: ['Razer'], apex: ['Apex Sim Racing', 'Apex'], google: ['Google'], calcom: ['Cal.com'],
   simplybook: ['SimplyBook.me', 'SimplyBook'], metricool: ['Metricool'], make: ['Make'], gemini: ['Gemini'],
   leadinfo: ['Leadinfo'], nordvpn: ['NordVPN'], discord: ['Discord'], tradingpaints: ['Trading Paints'],
-  driffle: ['Driffle'], amazon: ['Amazon'], teufel: ['Teufel'], snelstart: ['SnelStart'],
+  driffle: ['Driffle'], amazon: ['Amazon'], teufel: ['Teufel'], simsonn: ['Simsonn', 'SIMSONN'], snelstart: ['SnelStart'],
 };
 // Losse woorden die ook gewone (Engelse) woorden zijn: alleen als merk na deze werkwoorden/voorzetsels.
 const ALLEEN_NA = { make: /(?:Bekijk|Naar|van|bij|met|Probeer|Visit|View|on) $/ };

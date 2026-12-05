@@ -13,6 +13,8 @@ export const PARTNERLINKS = {
   teufel: 'https://fr135.net/c/?si=15574&li=1673006&wi=445229&ws=srm&dl=consono-25-concept-21-set-106297000',
   // Apex Sim Racing (US store, USD), own programme via GoAffPro (ref=20169), approved 3-12-2026. Product deep link = product URL + ?ref=20169 (tested 3-12).
   apex: 'https://www.apexsimracing.com/?ref=20169',
+  // Simsonn (EU store, EUR), own programme via GoAffPro (ref=SIMRACINGMATCH), approved 5-12-2026. Product deep link = product URL + ?ref=SIMRACINGMATCH (tested 5-12).
+  simsonn: 'https://www.simsonn.com/?ref=SIMRACINGMATCH',
 };
 
 // B: in-text partner links on an existing brand word (GB2 18-11-2026, MM-OK via Partnermanager; rules as SEO decision E-CTA-1 B).
