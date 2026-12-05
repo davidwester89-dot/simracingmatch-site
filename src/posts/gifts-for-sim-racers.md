@@ -1,14 +1,14 @@
 ---
 slug: gifts-for-sim-racers
 title: "Gifts for sim racers 2026: the best picks by budget"
-description: "Christmas gifts for sim racers in four budgets: headsets and button boxes under €150, a wheel set under €300, direct drive and rigs above."
+description: "Christmas gifts for sim racers in four budgets: headsets, shifters and button boxes under €150, a wheel set under €300, direct drive and rigs above."
 datePublished: 2026-12-05
 dateModified: 2026-12-05
 keyword: gifts for sim racers
 updatedLine: true
 ---
 
-The best gift for a sim racer depends on what is already on the desk. Under €150, a wireless headset or a button box is always welcome. Around €260 you can give a complete direct drive starter set. From €350 you are buying a direct drive base, load cell pedals or a rig, the upgrades that make the biggest difference to lap times.
+The best gift for a sim racer depends on what is already on the desk. Under €150, a wireless headset, a shifter or a button box is always welcome. Around €260 you can give a complete direct drive starter set. From €350 you are buying a direct drive base, load cell pedals or a rig, the upgrades that make the biggest difference to lap times.
 
 Below are our picks in four budgets, with prices from the makers' own stores, checked on 3 and 4 December 2026. Order early, so the gift arrives before Christmas.
 
@@ -18,6 +18,7 @@ Below are our picks in four budgets, with prices from the makers' own stores, ch
 |---|---|---|
 | Razer BlackShark V3 X HyperSpeed{{ptag}} {{knop:View at Razer;https://lt45.net/c/?si=13299&li=1584209&wi=445229&ws=srm-gifts&dl=eu-en%2Fgaming-headsets%2Frazer-blackshark-v3-x-hyperspeed}} | €119.99 | Every sim racer who races online |
 | Apex Race Deck XL{{ptag}} {{knop:View at Apex;https://www.apexsimracing.com/products/race-deck-xl-button-box?ref=20169&utm_source=affiliate}} | US$169.99 | PC racers who drive GT3 and endurance |
+| Simsonn HS Pro shifter{{ptag}} {{knop:View at Simsonn;https://www.simsonn.com/products/simsonn-hs-pro-dual-mode-shifter?ref=SIMRACINGMATCH}} | €130.95 | Anyone with a wheel but no shifter |
 | PXN V10 Pro bundle{{ptag}} {{knop:View at PXN;https://pxnsimracing.sjv.io/7X6qgd?u=https%3A%2F%2Feu.e-pxn.com%2Fproducts%2Fpxn-v10-pro-bundle}} | €259.00 | Someone who still races on a controller |
 | PXN VD10{{ptag}} {{knop:View at PXN;https://pxnsimracing.sjv.io/7X6qgd?u=https%3A%2F%2Feu.e-pxn.com%2Fproducts%2Fpxn-vd10-wheel-base}} | €399.00 | A PC racer ready for direct drive |
 | Sim-Lab GT1 Evo{{ptag}} {{knop:View at Sim-Lab;https://sim-lab.eu/en-nl/products/gt1-evo-sim-racing-cockpit?ref=SINRACINGMATCH}} | €379.00 | Anyone whose wheel is clamped to a desk |
@@ -44,8 +45,13 @@ Small budget, big effect. These work with almost any setup.
 | Apex Slim Racer button box{{ptag}} {{knop:View at Apex;https://www.apexsimracing.com/products/slim-racer-button-boxes?ref=20169&utm_source=affiliate}} | US$92.65 | PC |
 | PXN PD HM pedals{{ptag}} {{knop:View at PXN;https://pxnsimracing.sjv.io/7X6qgd?u=https%3A%2F%2Feu.e-pxn.com%2Fproducts%2Fpxn-pd-hm-brake-throttle-pedals}} | €79.99 | PC |
 | PXN A10 wheel stand{{ptag}} {{knop:View at PXN;https://pxnsimracing.sjv.io/7X6qgd?u=https%3A%2F%2Feu.e-pxn.com%2Fproducts%2Fpxn-a10-sim-racing-steering-wheel-stand}} | €99.99 | Any wheel that bolts on |
+| Simsonn HS Pro shifter{{ptag}} {{knop:View at Simsonn;https://www.simsonn.com/products/simsonn-hs-pro-dual-mode-shifter?ref=SIMRACINGMATCH}} | €130.95 | PC, H-pattern and sequential in one |
+| Simsonn HB Pro handbrake{{ptag}} {{knop:View at Simsonn;https://www.simsonn.com/products/newest-simsonn-hb-pro-racing-simulator-handbrake?ref=SIMRACINGMATCH}} | €140.95 | PC, for rally and drift |
+| Simsonn 7+R H shifter{{ptag}} {{knop:View at Simsonn;https://www.simsonn.com/products/simsonn-racing-simulator-hexagonal-shifter?ref=SIMRACINGMATCH}} | €74.95 | PC, H-pattern only |
 
 The **BlackShark V3 X HyperSpeed** is the safe choice: 2.4 GHz wireless, 270 g and up to 70 hours of battery. The **Kraken V4 X Sensa HD Haptics** turns engine and kerb sound into vibration in the earcups, a fun extra for someone who has everything. Our [Razer headset comparison](/blog/razer-headset-sim-racing/) covers all three Razer models.
+
+A shifter is the gift most wheel sets leave out. The **Simsonn HS Pro** switches between H-pattern and sequential and has a real notch going into each gear; the **HB Pro** handbrake is the rally and drift add-on. Our [Simsonn HS Pro vs SQ Pro](/blog/simsonn-hs-pro-vs-sq-pro/) comparison has the details.
 
 The **Slim Racer** gives 12 real buttons for ignition, pit limiter, lights and wipers. The **A10 wheel stand** is steel, foldable and turns a sofa into a cockpit.
 
@@ -98,7 +104,7 @@ The **P1X Pro** has heavier profiles than the GT1 range and three wheel mount op
 ## Shipping before Christmas
 
 - **Apex Sim Racing** is a US store that charges in US dollars and ships abroad. Outside the US, import VAT and duties can apply on delivery, so order first.
-- **Razer, PXN, Sim-Lab, Asetek and Teufel** sell from EU stores in euros incl. VAT.
+- **Razer, PXN, Sim-Lab, Asetek, Simsonn and Teufel** sell from EU stores in euros incl. VAT.
 - **Rigs are big parcels.** A rig needs assembly, so it is the one gift you may want to give unboxed.
 
 Not sure what fits their setup? The match on the [home page](/#setup-match) asks five questions and points to a base, pedals and a rig. The [setup cost guide](/blog/sim-racing-setup-cost/) shows what a full rig costs. For Dutch readers, Goodfellas Sim Racing has a [Christmas gift guide in Dutch](https://www.goodfellassimracing.nl/kerstcadeau-simracer.html).
