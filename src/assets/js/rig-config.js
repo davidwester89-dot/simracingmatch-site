@@ -53,6 +53,7 @@ if (form) {
         else amz = true;
         const li = document.createElement('li');
         const s = document.createElement('span'); s.className = 'l-step'; s.textContent = name; li.append(s);
+        const im = $('.cfg-img', o); if (im) { const c = im.cloneNode(); c.className = 'l-img'; c.alt = ''; c.loading = 'eager'; li.classList.add('has-img'); s.after(c); }
         const n = document.createElement('span'); n.textContent = $('.cfg-name', o).firstChild.textContent; li.append(n);
         const p = document.createElement('b'); p.textContent = $('.cfg-price', o).textContent; li.append(p);
         const a = $('.cfg-act a', o).cloneNode(true); a.dataset.pos = 'rig_summary';
