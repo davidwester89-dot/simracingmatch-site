@@ -2,7 +2,8 @@
 // Merklogo's bij CTA-knoppen (regel Dave 4-12-2026): noemt een knop een merk of fabrikant, dan staat het logo van dat merk in de knop.
 // Draait na de build over alle HTML (node scripts/merklogos.mjs <map>), voegt het logo in en kopieert de gebruikte logo's naar <map>/img/merken/.
 // Idempotent: knoppen met al een logo blijven ongemoeid. Nieuwe pagina's en blogs krijgen het logo dus vanzelf.
-// Nieuw merk: logo (merkicoon van de eigen site, 64x64 webp of svg) in scripts/merken/ zetten en een regel aan MERKEN toevoegen.
+// Nieuw merk: logo (merkicoon van de eigen site) als transparante 64x64 PNG (of svg) in scripts/merken/ zetten en een regel aan MERKEN toevoegen.
+// Regel Dave 6-12-2026: geen witte vlakken achter logo's; de achtergrond van de knop loopt door. Witte achtergrond eerst weghalen (transparant).
 import { readFileSync, writeFileSync, readdirSync, statSync, mkdirSync, copyFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -33,7 +34,10 @@ export const MERKEN = {
 // Losse woorden die ook gewone (Engelse) woorden zijn: alleen als merk na deze werkwoorden/voorzetsels.
 const ALLEEN_NA = { make: /(?:Bekijk|Naar|van|bij|met|Probeer|Visit|View|on) $/ };
 
-const CSS = '<style id="mlogo-css">a .mlogo{display:inline-block;width:20px;height:20px;object-fit:contain;background:#fff;border-radius:5px;padding:2px;box-sizing:border-box;margin:0 .5em 0 0;vertical-align:middle;flex:none;box-shadow:0 0 0 1px rgba(0,0,0,.1)}</style>';
+// Eenkleurige (zwarte) logo's: getekend in de tekstkleur van de knop, zodat ze op donkere en lichte knoppen leesbaar blijven.
+export const MONO = new Set(['groenpand', 'fanatec', 'moza', 'simucube', 'tellow', 'thrustmaster', 'untill', 'wix', 'panasonic', 'ccv', 'nefitbosch', 'mypos']);
+
+const CSS = '<style id="mlogo-css">a .mlogo{display:inline-block;width:20px;height:20px;object-fit:contain;background:none;border-radius:0;padding:0;box-shadow:none;margin:0 .5em 0 0;vertical-align:middle;flex:none}a .mlogo-mono{background:currentColor;-webkit-mask:var(--logo) center/contain no-repeat;mask:var(--logo) center/contain no-repeat}</style>';
 const norm = (s) => String(s).toLowerCase().replace(/[^a-z0-9]/g, '');
 const tekst = (h) => h.replace(/<[^>]*>/g, ' ').replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -42,7 +46,7 @@ const PATRONEN = Object.entries(MERKEN).flatMap(([id, namen]) =>
   namen.map((n) => ({ id, re: new RegExp(`(?<!${LETTER}|-)${esc(n)}(?!${LETTER})`, 'gu') })));
 
 export function logoBestand(id) {
-  for (const ext of ['svg', 'webp']) if (existsSync(join(LOGODIR, `${id}.${ext}`))) return `${id}.${ext}`;
+  for (const ext of ['svg', 'png']) if (existsSync(join(LOGODIR, `${id}.${ext}`))) return `${id}.${ext}`;
   return null;
 }
 
@@ -70,20 +74,26 @@ export function merkVanKnop(openTag, inhoud) {
 /** Voegt logo's in alle CTA-knoppen (class btn of nav-cta) van een HTML-pagina in. Geeft [html, gebruikte ids]. */
 export function merkLogos(html) {
   const gebruikt = new Set();
+  // oude versie (wit vakje) weghalen, zodat opnieuw draaien alles bijwerkt
+  html = html.replace(/<style id="mlogo-css">[\s\S]*?<\/style>/g, '')
+    .replace(/<img class="mlogo"[^>]*>/g, '').replace(/<span class="mlogo[^"]*"[^>]*><\/span>/g, '');
   // scripts, styles en templates overslaan
   const delen = html.split(/(<script\b[\s\S]*?<\/script>|<style\b[\s\S]*?<\/style>|<template\b[\s\S]*?<\/template>)/i);
   for (let i = 0; i < delen.length; i += 2) {
     delen[i] = delen[i].replace(/(<a\b[^>]*>)([\s\S]*?)(<\/a>)/g, (heel, open, inhoud, sluit) => {
       const cls = (open.match(/\bclass="([^"]*)"/) || [])[1] || '';
       if (!/(^|\s)(btn|nav-cta)(\s|$)/.test(cls)) return heel;
-      if (/<img\b|class="mlogo"/.test(inhoud) || inhoud.includes('${')) return heel;
+      if (/<img\b|\bmlogo\b/.test(inhoud) || inhoud.includes('${')) return heel;
       const merk = merkVanKnop(open, inhoud);
       if (!merk) return heel;
       const bestand = logoBestand(merk.id);
       if (!bestand) return heel;
       gebruikt.add(bestand);
       const alt = merk.inTekst ? '' : MERKEN[merk.id][0];
-      return `${open}<img class="mlogo" src="/img/merken/${bestand}" alt="${alt}" width="20" height="20" decoding="async">${inhoud}${sluit}`;
+      const logo = MONO.has(merk.id)
+        ? `<span class="mlogo mlogo-mono" style="--logo:url(/img/merken/${bestand})" ${alt ? `role="img" aria-label="${alt}"` : 'aria-hidden="true"'}></span>`
+        : `<img class="mlogo" src="/img/merken/${bestand}" alt="${alt}" width="20" height="20" decoding="async">`;
+      return `${open}${logo}${inhoud}${sluit}`;
     });
   }
   let uit = delen.join('');
