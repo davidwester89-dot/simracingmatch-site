@@ -1,6 +1,7 @@
 // Rig configurator (/rig-configurator/), Dave's choice on the €300k card, 5-12-2026.
 // Only Official Partners in the option lists. Prices copied from each store on the check date (incl. VAT; Apex in US$).
 // Amazon shows no price (Associates rule: no Amazon prices without the API), so an Amazon item is left out of the total.
+import { existsSync } from 'node:fs';
 import { SITE, esc, fmtDate } from './layout.mjs';
 import { knop, impactDeep, PARTNERLINKS, amazonUrl } from './lib/partnerlinks.js';
 import { PTAG, BASES } from './wheelbases.mjs';
@@ -102,13 +103,16 @@ const usd = (n) => 'US$' + n.toLocaleString('en-US', { minimumFractionDigits: 2,
 export const priceText = (i) => (i.amazon ? 'Price on Amazon' : i.usd ? usd(i.usd) : eur(i.eur));
 const PLAT = { pc: 'PC', ps: 'PS5', xbox: 'Xbox' };
 
+// Product photos: the brand's own shop image (featured product photo), 320x320 webp, fetched 6-12-2026. Amazon: no image (Associates rule).
+const imgHtml = (i) => (!i.amazon && existsSync(new URL(`./assets/img/rig/${i.id}.webp`, import.meta.url))
+  ? `<img class="cfg-img" src="/img/rig/${i.id}.webp" width="320" height="320" alt="${esc(i.name)}" loading="lazy" decoding="async">` : '');
 const optHtml = (s, i) => {
   const [vendor, label] = SHOP[i.shop];
   const data = [`data-plat="${i.plat.join(' ')}"`, i.qr ? `data-qr="${i.qr}"` : '', i.fits ? `data-fits="${i.fits}"` : '', i.incl ? `data-incl="${i.incl.join(' ')}"` : '', i.simlab ? 'data-simlab="1"' : '', i.extra ? 'data-extra="1"' : '', i.eur != null ? `data-eur="${i.eur}"` : '', i.usd != null ? `data-usd="${i.usd}"` : ''].filter(Boolean).join(' ');
   const input = i.extra
     ? `<input type="checkbox" name="${s.id}-extra" value="${i.id}">`
     : `<input type="radio" name="${s.id}" value="${i.id}">`;
-  return `<div class="cfg-opt" data-id="${i.id}" ${data}><label class="cfg-pick">${input}<span class="cfg-txt"><span class="cfg-name">${esc(i.name)}${i.amazon ? '' : PTAG}</span><span class="cfg-spec">${esc(i.spec)}</span><span class="cfg-meta"><b class="cfg-price">${priceText(i)}</b><span class="cfg-plat">${i.plat.map((p) => PLAT[p]).join(' · ')}</span></span></span></label><div class="cfg-act">${knop(i.url, 'rig_config', { partner: true, label, vendor, cls: 'btn ghost sm' })}</div></div>`;
+  return `<div class="cfg-opt" data-id="${i.id}" ${data}><label class="cfg-pick">${input}${imgHtml(i)}<span class="cfg-txt"><span class="cfg-name">${esc(i.name)}${i.amazon ? '' : PTAG}</span><span class="cfg-spec">${esc(i.spec)}</span><span class="cfg-meta"><b class="cfg-price">${priceText(i)}</b><span class="cfg-plat">${i.plat.map((p) => PLAT[p]).join(' · ')}</span></span></span></label><div class="cfg-act">${knop(i.url, 'rig_config', { partner: true, label, vendor, cls: 'btn ghost sm' })}</div></div>`;
 };
 
 const stepHtml = (s, k) => `<fieldset class="cfg-step" id="step-${s.id}" data-step="${s.id}"${s.needs ? ` data-needs="${s.needs}" hidden` : ''}><legend><span class="cfg-n">${k + 1}</span> ${esc(s.n)}${s.req ? '' : ' <span class="cfg-opt-l">optional</span>'}</legend><p class="cfg-hint">${esc(s.hint)}</p><p class="cfg-incl" hidden>Included with your bundle.</p><div class="cfg-opts">${s.none ? `<div class="cfg-opt cfg-none" data-id="" data-plat="pc ps xbox"><label class="cfg-pick"><input type="radio" name="${s.id}" value="" checked><span class="cfg-txt"><span class="cfg-name">${esc(s.none)}</span></span></label></div>` : ''}${s.items.map((i) => optHtml(s, i)).join('')}</div></fieldset>`;
@@ -143,6 +147,10 @@ const CFG_CSS = `<style>
 .cfg-opt:has(input:checked){border-color:var(--brand)}
 .cfg-opt[hidden]{display:none}
 .cfg-pick{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.cfg-img{width:84px;height:84px;flex:none;border-radius:10px;background:#fff;object-fit:contain}
+@media(min-width:1100px){.cfg-img{width:96px;height:96px}}
+.cfg-lines .l-img{width:44px;height:44px;border-radius:6px;background:#fff;object-fit:contain}
+.cfg-lines li.has-img{grid-template-columns:44px 1fr auto;align-items:center}
 .cfg-pick input{margin-top:5px;accent-color:var(--brand);width:18px;height:18px;flex:none}
 .cfg-txt{display:grid;gap:4px}
 .cfg-name{font-weight:700;line-height:1.3}

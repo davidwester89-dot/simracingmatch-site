@@ -179,7 +179,7 @@ const zonderCrop = (s) => s.replace(/<\/a>, cropped<\/li>/g, '</a></li>');
 const zonderCredit = (s) => s.replace(/ <span class="credit">[\s\S]*?<\/span><\/figcaption>/g, '</figcaption>');
 // Dave 1-12-2026: CC-foto's vervangen door fabrikantfoto's en 'Photo credits' weg; foto's zelf vallen buiten deze B-vergelijking.
 const zonderFoto = (s) => s.replace(/<figure class="post-fig[\s\S]*?<\/figure>/g, '‹fig›').replace(/<h2 class="src-h">Photo credits<\/h2><ul class="credits">[\s\S]*?<\/ul>/g, '');
-const FOTO = /[\\/]img[\\/]blog[\\/]/;
+const FOTO = /[\\/]img[\\/](blog|rig)[\\/]/; // rig: productfoto's rig-configurator 6-12
 // Partners eerst (Dave 2-12): drie pagina's met bodywijziging overslaan; overal de nieuwe CSS (.ptag/.stores) en de footerzin
 // terugzetten, en in de sitemap de lastmod van die drie pagina's gelijk aan de basis.
 const DR_0212 = new Set(['dist/index.html', 'dist/js/q1.js', 'dist/wheel-bases/compare/index.html', 'dist/disclaimer/index.html']);
