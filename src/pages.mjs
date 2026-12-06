@@ -48,7 +48,7 @@ const PICKS_HTML = `<section class="picks-sec" aria-labelledby="h-picks">
 </section>`;
 const OV_HTML = `<section class="ov-sec">
 <h2>Wheel bases at a glance</h2>
-<p class="muted">The eight lowest prices per Nm from our comparison. Regular EU prices, checked ${fmtDate(WB_CHECKED)}.</p>
+<p class="muted">The eight lowest prices per Nm from our comparison of six brands: Moza, Fanatec, Logitech G, Asetek, Simucube and Thrustmaster. Regular EU prices, checked ${fmtDate(WB_CHECKED)}.</p>
 <div class="table-wrap ov-wrap"><table class="ov-t"><thead><tr><th scope="col">Wheel base</th><th scope="col">Torque</th><th scope="col">Platforms</th><th scope="col">Price</th><th scope="col">Per Nm</th></tr></thead><tbody>${bestePer.slice(0, 8).map((b) => `<tr><th scope="row"><strong>${esc(b.brand)}</strong> ${esc(b.model)}</th><td data-l="Torque">${b.nm} Nm</td><td data-l="Platforms">${b.platforms.join(', ')}</td><td data-l="Price">${eurH(b.price)}</td><td data-l="Per Nm">${eurH(Math.round(perNm(b) * 100) / 100)}</td></tr>`).join('')}</tbody></table></div>
 <p><a class="btn ghost" href="/wheel-bases/compare/" data-cta="home_table">All ${BASES.length} wheel bases, with platform filter</a></p>
 </section>`;
@@ -78,7 +78,7 @@ ${MATCH_LIVE ? `<a class="btn lg" href="/#setup-match" data-cta="home_hero" data
 </div>
 <div class="hero-art">
 <div class="hero-a brands" data-block="hero-brands">
-<h2 class="brands-h">Brands we compare</h2>
+<h2 class="brands-h">Brands in our guides</h2>
 <ul class="brand-grid">
 <li><a href="/blog/ps5-direct-drive-wheels-2026/" data-cta="hero_brand" data-brand="moza"><img src="/brands/moza.svg" width="132" height="30" alt="Moza Racing" decoding="async" fetchpriority="low"></a></li>
 <li><a href="/blog/ps5-direct-drive-wheels-2026/" data-cta="hero_brand" data-brand="fanatec"><img src="/brands/fanatec.svg" width="200" height="18" alt="Fanatec" decoding="async" fetchpriority="low"></a></li>
@@ -159,6 +159,8 @@ ${q(5, 'style', 'Driving style', [['casual', 'Casual (GT, F1, Forza)'], ['compet
 <li><a href="/blog/best-direct-drive-wheel-base-under-500/" data-cta="home_wb">Best direct drive base under €500</a><span class="muted"> PXN and Asetek bases that fit a first budget.</span></li>
 <li><a href="/blog/gifts-for-sim-racers/" data-cta="home_wb">Gift ideas for sim racers</a><span class="muted"> Ideas per budget, from rims to cockpits.</span></li>
 <li><a href="/wheel-bases/moza-vs-fanatec/" data-cta="home_wb">Moza vs Fanatec</a><span class="muted"> Both brands’ direct drive bases: torque, price and platforms.</span></li>
+<li><a href="/blog/sim-lab-p1x-pro-vs-ultimate/" data-cta="home_wb">Sim-Lab P1X Pro vs P1X Ultimate</a><span class="muted"> Which aluminium cockpit to buy, and what the €110 difference gets you.</span></li>
+<li><a href="/blog/sim-lab-gt1-evo-vs-gt1-pro/" data-cta="home_wb">Sim-Lab GT1 Evo vs GT1 Pro</a><span class="muted"> Two entry cockpits side by side: frame, mounts and price.</span></li>
 </ul>
 <p class="muted">Updated <time datetime="${HOME_DATE}">${fmtDate(HOME_DATE)}</time></p>
 

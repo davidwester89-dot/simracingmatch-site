@@ -90,7 +90,7 @@ test('build (production theme A): pages, sitemap, CNAME, English, tracking hooks
     assert.equal(block, net, f);
   }
   // Hero brand block (replaces the trackmap)
-  assert.match(home, /Brands we compare/);
+  assert.match(home, /Brands in our guides/);
   assert.doesNotMatch(home, /NIGHT RACE/);
   const blk = home.match(/<div class="hero-a brands"[\s\S]*?<\/div>/);
   assert.ok(blk, 'hero brand block');
