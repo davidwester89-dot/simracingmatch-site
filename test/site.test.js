@@ -71,7 +71,7 @@ test('build (production theme A): pages, sitemap, CNAME, English, tracking hooks
   assert.ok(home.includes("<meta name='impact-site-verification' value='35fa02aa-9ecb-4229-ae1e-7f5c562867eb'>"), 'Impact-meta op /');
   for (const f of html) if (!f.endsWith(join('dist', 'index.html'))) assert.ok(!readFileSync(f, 'utf8').includes('impact-site-verification'), `${f}: Impact-meta alleen op /`);
   const sisters = networkFor('simracingmatch.com');
-  assert.equal(sisters.map((s) => s.naam).join(','), 'BoekhoudMatch,VerduurzaamMatch,ShopMatch,WarmtepompenMatch,ThuisaccuMatch,KassaMatch,ToolMatch');
+  assert.equal(sisters.map((s) => s.naam).join(','), 'Matchcheck'); // audit 6-12: geen verwante zustersites, alleen 'Part of Matchcheck'
   for (const s of sisters) assert.equal(s.wat.split(/\s+/).length >= 2 && s.wat.split(/\s+/).length <= 3, true, s.wat);
   const netOf = (html) => {
     const i = html.indexOf('<div class="net">');
