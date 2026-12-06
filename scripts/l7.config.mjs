@@ -7,7 +7,9 @@ export const CFG = {
   build: (dir, env) => { execSync('node build.mjs', { cwd: dir, env, stdio: 'ignore' }); return join(dir, 'dist'); },
   hubs: [{ hub: '/gidsen/', children: /^\/[^/]+\/$/ }],
   // Alleen ONTBREKENDE velden die de template van deze pagina niet heeft. Een aanwezig veld moet altijd kloppen.
-  exempt: {},
+  exempt: {
+    '/contact/': ['zichtbaar'], // contactpagina zonder zichtbare datum: lastmod volstaat (auteurszin weg 6-12)
+  },
   // B-tekstlink (Asetek, 18-11; src/lib/partnerlinks.js bTekstlink): een partnerlink op een bestaand woord telt niet als bodywijziging.
   // Alleen <a> met rel="sponsored nofollow noopener" + data-pos="mid" + zichtbaar label ' (partner link)', zonder geneste tags, wordt
   // terug het woord. Zonder label geen unwrap; alle tekst buiten de link telt mee. Geen datumlift. Vraagt SC-OK.

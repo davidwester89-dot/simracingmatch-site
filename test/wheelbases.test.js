@@ -11,7 +11,7 @@ const PAGES = ['/wheel-bases/compare/', '/wheel-bases/direct-drive-vs-belt/', '/
 // [datePublished, dateModified] per page.
 // Compare: neutral Moza EU product exits on MOZA_EU_EXIT_DATE (L7). Torque: live match link since MATCH_DATE.
 // Belt stays WB_DATE (template-only). Moza vs Fanatec links to the load-cell post since LCP_DATE.
-const DATES = { '/wheel-bases/compare/': [WB_DATE, '2026-12-06'], '/wheel-bases/direct-drive-vs-belt/': [WB_DATE, WB_DATE], '/wheel-bases/how-much-torque/': [WB_DATE, '2026-12-06'], '/wheel-bases/moza-vs-fanatec/': [MVF_DATE, '2026-12-06'] }; // Golf 3 (2-12-2026), next-step-box 6-12: compare, torque en Moza vs Fanatec gelift
+const DATES = { '/wheel-bases/compare/': [WB_DATE, '2026-12-06'], '/wheel-bases/direct-drive-vs-belt/': [WB_DATE, '2026-12-06' /* auteursnaam 6-12 */], '/wheel-bases/how-much-torque/': [WB_DATE, '2026-12-06'], '/wheel-bases/moza-vs-fanatec/': [MVF_DATE, '2026-12-06'] }; // Golf 3 (2-12-2026), next-step-box 6-12: compare, torque en Moza vs Fanatec gelift
 
 test('compare order: price per Nm low to high, unknown prices last; no commission input', () => {
   const s = sortedBases();
@@ -41,7 +41,7 @@ test('cluster pages: title <60, meta 120-155, one og:image, Article dates = push
     const art = ld.find((x) => x['@type'] === 'Article');
     const [pub, mod] = DATES[p];
     assert.equal(art.datePublished, pub); assert.equal(art.dateModified, mod);
-    assert.equal(art.author.name, 'SimracingMatch Editorial');
+    assert.match(art.author.name, /^(Daan Willems|Rick Postma|Jesse van Dam)$/);
     assert.ok(s.includes(`<time datetime="${mod}">`), `${p}: visible date`);
     assert.doesNotMatch(s, /aggregateRating|ratingValue|"Review"/);
     assert.ok(sm.includes(`<loc>https://simracingmatch.com${p}</loc><lastmod>${mod}</lastmod>`), `${p}: sitemap`);

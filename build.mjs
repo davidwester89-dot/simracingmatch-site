@@ -1,4 +1,5 @@
 import { nuchterDatum } from './src/nuchter-datums.mjs';
+import { vulAuteur, tilAuteur } from './src/auteurs.mjs';
 import { mkdirSync, writeFileSync, cpSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { layout, SITE, BASE, PREVIEW } from './src/layout.mjs';
@@ -10,9 +11,9 @@ const THEME = (process.env.THEME || 'A').toUpperCase(); // A = Night Race, B = P
 if (THEME !== 'A' && THEME !== 'B') throw new Error(`THEME must be A or B, got ${THEME}`);
 
 rmSync(OUT, { recursive: true, force: true });
-const write = (p, s) => { mkdirSync(dirname(p), { recursive: true }); writeFileSync(p, s); };
+const write = (p, s) => { mkdirSync(dirname(p), { recursive: true }); writeFileSync(p, vulAuteur(p, s)); };
 
-const pages = allPages().map(nuchterDatum);
+const pages = allPages().map(nuchterDatum).map(tilAuteur);
 for (const p of pages) {
   let html = partnerNoten(layout(p));
   if (PEERST_PADEN.has(p.path)) html = html.replaceAll(NOOT_HTML, NOOT_KORT);

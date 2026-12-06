@@ -3,7 +3,7 @@ slug: best-direct-drive-wheel-base-under-500
 title: "Best direct drive wheel base under €500 (2026)"
 description: "The best direct drive wheel bases under €500 for PC, PS5 and Xbox: PXN VD10, Moza R9, Fanatec CSL DD, Logitech RS50 and more, by torque and price."
 datePublished: 2026-12-03
-dateModified: 2026-12-03
+dateModified: 2026-12-06
 keyword: best direct drive wheel base under 500
 ---
 

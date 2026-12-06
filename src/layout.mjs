@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto';
+import { AUTEUR } from './auteurs.mjs';
 import { readFileSync } from 'node:fs';
 import { GA_ID as GA_CONFIG } from './analytics.config.mjs';
 import { GA_ID_RE, CONSENT_KEY, CONSENT_VERSION, MAX_AGE_DAYS } from './lib/consent.js';
@@ -160,7 +161,8 @@ ${['/js/menu.js', ...(GA_ID ? ['/js/consent.js'] : []), ...(p.scripts || [])].ma
 }
 
 export const ORG = { '@type': 'Organization', '@id': SITE.domain + '/#org', name: SITE.name, url: SITE.domain + '/', email: SITE.email, logo: { '@type': 'ImageObject', url: SITE.domain + '/apple-touch-icon.png' } };
-export const AUTHOR = { '@type': 'Organization', name: SITE.owner, url: SITE.domain + '/', parentOrganization: { '@id': SITE.domain + '/#org' } };
+/** Article author: fixed Dutch pen name per page (src/auteurs.mjs), filled in at write time. */
+export const AUTHOR = { '@type': 'Person', name: AUTEUR };
 export function siteGraph() {
   return { '@context': 'https://schema.org', '@graph': [ORG, { '@type': 'WebSite', '@id': SITE.domain + '/#website', name: SITE.name, url: SITE.domain + '/', inLanguage: 'en', publisher: { '@id': SITE.domain + '/#org' } }] };
 }

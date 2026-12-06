@@ -11,8 +11,8 @@ test('wk48 setup cost: title, meta, byline, datums (gepubliceerd 26-11, bijgewer
   assert.match(h, /<title>Sim racing setup cost 2026: from €359 to €2,973/);
   const meta = h.match(/<meta name="description" content="([^"]*)"/)[1];
   assert.ok(meta.length >= 120 && meta.length <= 155, 'meta ' + meta.length);
-  assert.match(h, /SimracingMatch Editorial/);
-  assert.match(h, /"author":\{"@type":"Organization","name":"SimracingMatch Editorial"/);
+  assert.match(h, /By (Daan Willems|Rick Postma|Jesse van Dam)</);
+  assert.match(h, /"author":\{"@type":"Person","name":"(Daan Willems|Rick Postma|Jesse van Dam)"/);
   assert.match(h, /"datePublished":"2026-11-26","dateModified":"2026-12-06"/ /* inlink rig-configurator 6-12 (was 4-12 PXN V10 Pro review) */);
   const sm = readFileSync('dist/sitemap.xml', 'utf8');
   assert.ok(sm.includes('<loc>https://simracingmatch.com/blog/sim-racing-setup-cost/</loc><lastmod>2026-12-06</lastmod>'));

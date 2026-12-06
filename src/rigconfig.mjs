@@ -2,6 +2,7 @@
 // Only Official Partners in the option lists. Prices copied from each store on the check date (incl. VAT; Apex in US$).
 // Amazon shows no price (Associates rule: no Amazon prices without the API), so an Amazon item is left out of the total.
 import { existsSync } from 'node:fs';
+import { AUTEUR } from './auteurs.mjs';
 import { SITE, esc, fmtDate } from './layout.mjs';
 import { knop, impactDeep, PARTNERLINKS, amazonUrl } from './lib/partnerlinks.js';
 import { PTAG, BASES } from './wheelbases.mjs';
@@ -280,5 +281,5 @@ ${STEPS.map((st, k) => [st, k]).filter(([st]) => EXTRAS.includes(st.id)).map(([s
 
 <h2>FAQ</h2>${FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${a}</p></details>`).join('')}
 <section class="cta-band"><div><h2>Not sure where to start?</h2><p>Answer five questions and see which wheel bases fit your platform, budget and space.</p></div><a class="btn lg" href="/#setup-match" data-cta="rig_band" data-quiz="start">Find your setup</a></section>
-<p class="muted">Updated <time datetime="${RIG_DATE}">${fmtDate(RIG_DATE)}</time> · By ${SITE.owner}</p>`,
+<p class="muted">Updated <time datetime="${RIG_DATE}">${fmtDate(RIG_DATE)}</time> · By ${AUTEUR}</p>`,
 };

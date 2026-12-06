@@ -3,7 +3,7 @@ slug: teufel-speakers-sim-racing
 title: "Speakers for sim racing: Teufel Consono 25 Concept 2.1"
 description: "Speakers for a sim racing rig: the Teufel Consono 25 Concept 2.1 set with a 200 mm subwoofer down to 33 Hz and USB-C to your PC, against Teufel's 5.1 sets."
 datePublished: 2026-12-03
-dateModified: 2026-12-03
+dateModified: 2026-12-06
 keyword: speakers for sim racing
 updatedLine: true
 ---

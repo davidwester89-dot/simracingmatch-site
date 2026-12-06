@@ -196,7 +196,7 @@ test('blog posts: title <=60, meta <=155, one H1, BlogPosting, sitemap, index, l
     const bp = lds.find((x) => x['@type'] === 'BlogPosting');
     assert.ok(bp, `${slug}: BlogPosting`);
     assert.equal(bp.datePublished, published);
-    assert.equal(bp.author.name, 'SimracingMatch Editorial');
+    assert.match(bp.author.name, /^(Daan Willems|Rick Postma|Jesse van Dam)$/); assert.equal(bp.author['@type'], 'Person');
     assert.equal(bp.mainEntityOfPage, `https://simracingmatch.com/blog/${slug}/`);
     assert.equal(bp.headline, title);
     assert.ok(sm.includes(`<loc>https://simracingmatch.com/blog/${slug}/</loc>`), `${slug}: sitemap`);
