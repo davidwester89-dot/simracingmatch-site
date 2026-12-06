@@ -3,6 +3,7 @@
 // No estimates: a value we cannot read on the page stays 'unknown'. 'Price per Nm' is a plain sum (price / Nm), never a verdict.
 // Order: price per Nm, low to high. Never commission or partner status. Partner links only via src/lib/partnerlinks.js.
 import { SITE, esc, ORG, AUTHOR, fmtDate, MATCH_CTA, MATCH_LIVE } from './layout.mjs';
+import { AUTEUR } from './auteurs.mjs';
 import { PARTNERLINKS, knop, mozaEuProductExit, productExitAnchor, bTekstlink } from './lib/partnerlinks.js';
 
 /** Expected push/go-live date: every date field (visible, JSON-LD, sitemap). */
@@ -104,7 +105,7 @@ const page = ({ path, title, h1, crumb, description, keyword, body, scripts, faq
   hreflangNl: '', scripts,
   schema: [{ '@context': 'https://schema.org', '@type': 'Article', headline: h1, description, datePublished: published, dateModified: updated, author: AUTHOR, publisher: ORG, mainEntityOfPage: SITE.domain + path, inLanguage: 'en', keywords: keyword }, ...(faq ? [g3FaqSchema(faq)] : [])],
   body: `<article class="article-body prose"><header class="article-head"><p class="meta"><span class="kicker">Wheel bases</span><time datetime="${updated}">${fmtDate(updated)}</time></p><h1>${esc(h1)}</h1>
-<p class="src author">By ${SITE.owner} · Published ${fmtDate(published)}${updatedLine ? ` · Updated ${fmtDate(updated)}` : ''} · Prices and specs checked on the manufacturers’ pages on ${fmtDate(checked)}</p></header>
+<p class="src author">By ${AUTEUR} · Published ${fmtDate(published)}${updatedLine ? ` · Updated ${fmtDate(updated)}` : ''} · Prices and specs checked on the manufacturers’ pages on ${fmtDate(checked)}</p></header>
 ${next ? body.replace('</p>', '</p>\n' + nextStep(next)) : body}${faq ? '\n' + g3FaqHtml(faq) : ''}
 <p class="post-cta"><a href="/blog/" class="btn">More articles on the blog</a><a href="/#setup-match" data-cta="wb_match" data-quiz="start">${MATCH_LIVE ? MATCH_CTA : 'Preview the 5 questions'}</a></p></article>`,
 });
@@ -213,6 +214,7 @@ ${sources(sortedBases().map((b) => [`${b.brand}: ${b.model}`, b.url]).concat([
 
 export const wbDdVsBelt = page({
   path: '/wheel-bases/direct-drive-vs-belt/',
+  updated: '2026-12-06', // byline with author name (6-12)
   title: 'Direct Drive vs Belt Driven Wheel | SimracingMatch',
   h1: 'Direct drive vs belt driven wheel: what is the difference?',
   crumb: 'Direct drive vs belt',

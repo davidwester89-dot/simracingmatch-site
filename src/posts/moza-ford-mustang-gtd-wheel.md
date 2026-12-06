@@ -3,7 +3,7 @@ slug: moza-ford-mustang-gtd-wheel
 title: "Moza Ford Mustang GTD wheel: price, specs and who it is for"
 description: "Moza Ford Mustang GTD wheel: licensed 330 mm D-shape rim, 2.99-inch screen, 4 encoders and hall-effect paddles. Price and which Moza bases it fits."
 datePublished: 2026-12-03
-dateModified: 2026-12-03
+dateModified: 2026-12-06
 keyword: moza ford mustang gtd wheel
 updatedLine: true
 ---

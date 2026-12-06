@@ -193,16 +193,21 @@ const zonderDesign = (f, s, basis) => {
   }
   return r;
 };
+// Auteursnamen 6-12: byline en schema-auteur terug naar de oude redactievorm, zodat alleen de B-links tellen.
+const ORG_AUTEUR = '{"@type":"Organization","name":"SimracingMatch Editorial","url":"https://simracingmatch.com/","parentOrganization":{"@id":"https://simracingmatch.com/#org"}}';
+const oudeAuteur = (s, f = '') => (f.includes('simracing-expo-2026-announcements') ? s.replace(/2026-12-06/g, '2026-11-18').replace(/6 December 2026/g, '18 November 2026') : s).replace(/\{"@type":"Person","name":"(?:Daan Willems|Rick Postma|Jesse van Dam)"\}/g, ORG_AUTEUR).replace(/By (?:Daan Willems|Rick Postma|Jesse van Dam)/g, 'By SimracingMatch Editorial');
+const AUTEUR_DIST = new Set(['/blog/best-direct-drive-wheel-base-under-500/', '/blog/moza-ford-mustang-gtd-wheel/', '/blog/pxn-v10-pro-review/', '/blog/razer-headset-sim-racing/', '/blog/sim-lab-gt1-evo-vs-gt1-pro/', '/blog/sim-racing-button-box/', '/blog/simsonn-hs-pro-vs-sq-pro/', '/blog/teufel-speakers-sim-racing/', '/wheel-bases/direct-drive-vs-belt/'].map((p) => join('dist', p, 'index.html')));
 test('Asetek B: alleen bestaande woorden; build byte-gelijk aan de stand vóór B na het terugzetten van de B-links (ranking, datums, tabellen, bronnen)', (t) => {
   build();
   const b = basis(); if (!b) { t.skip(`${PRE_B} niet in deze clone`); return; }
   let metB = 0;
   for (const f of walk('dist')) {
+    if (f === join('dist', 'contact', 'index.html') || AUTEUR_DIST.has(f)) continue; // auteursnamen 6-12: eigen bodywijziging (datumlift)
     if (DR_0212.has(f) || f === WK48 || SIMLAB_0212.has(f) || G3_0212.has(f) || AMAZON_0212.has(f) || RAZER_0312.has(f) || WALL_JS.test(f) || FOTO.test(f)) continue;
     const o = join(b, 'dist', relative('dist', f));
     assert.ok(existsSync(o), `nieuw bestand ${f}`);
     const yRaw = readFileSync(o, 'utf8');
-    const x = Buffer.from(zonderDesign(f, zonderFoto(zonderCrop(readFileSync(f, 'utf8'))), yRaw)), y = Buffer.from(zonderFoto(zonderCrop(zonderCredit(yRaw)))); // bronregel onder foto's weg (Dave 1-12-2026)
+    const x = Buffer.from(zonderDesign(f, zonderFoto(zonderCrop(oudeAuteur(readFileSync(f, 'utf8'), f))), yRaw)), y = Buffer.from(zonderFoto(zonderCrop(zonderCredit(yRaw)))); // bronregel onder foto's weg (Dave 1-12-2026)
     if (x.equals(y)) continue;
     const xs = stripNet(zonderWall(naB(f, x.toString('utf8')), y.toString('utf8')));
     if (xs === y.toString('utf8')) continue;

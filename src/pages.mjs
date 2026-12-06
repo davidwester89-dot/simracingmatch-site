@@ -1,4 +1,5 @@
 import { SITE, esc, ORG, GA_ID, ICONS, SVG, fmtDate, MATCH_LIVE, MATCH_CTA } from './layout.mjs';
+import { AUTEUR } from './auteurs.mjs';
 import { PRIVACY_UPDATED, PRIVACY_UPDATED_ISO, cookieTable, partnerNetwork, legalBasis, transfers, retention, rights } from './privacy-gdpr.mjs';
 import { CONSENT_KEY } from './lib/consent.js';
 import { PARTNERLINKS, B_PARTNERLINKS, PRODUCTLINKS, mozaEuProductExit, knop } from './lib/partnerlinks.js';
@@ -166,7 +167,7 @@ ${q(5, 'style', 'Driving style', [['casual', 'Casual (GT, F1, Forza)'], ['compet
 
 ${faqHtml(homeFaq)}
 <section class="cta-band"><div><h2>Ready to choose?</h2><p>Answer five questions and see which wheel bases fit your platform, budget and space.</p></div><a class="btn lg" href="/#setup-match" data-cta="home_band" data-quiz="start">Find your setup</a></section>
-<p class="author">By ${SITE.owner} · Questions? <a href="mailto:${SITE.email}">${SITE.email}</a></p>`,
+<p class="author">By ${AUTEUR} · Questions? <a href="mailto:${SITE.email}">${SITE.email}</a></p>`,
 };
 
 export const privacy = {
@@ -210,13 +211,12 @@ export const disclaimer = {
 
 export const contact = {
   path: '/contact/', title: 'Contact | SimracingMatch', h1: 'Contact', crumb: 'Contact', og: 'home',
-  description: 'Question or error on SimracingMatch? Email the editorial team. We update specs and prices using manufacturer sources.',
+  description: 'Question or error on SimracingMatch? Email us. We update specs and prices using manufacturer sources.',
   hreflangNl: '',
   schema: [{ '@context': 'https://schema.org', '@type': 'ContactPage', name: 'Contact SimracingMatch', about: ORG }],
   body: `<article class="prose"><h1>Contact</h1>
 <p class="lead">A question, an error, or a price that changed? Email <a href="mailto:${SITE.email}" data-cta="contact_mail">${SITE.email}</a>.</p>
-<ul><li><strong>Wrong or outdated price:</strong> send the source URL and we will update quickly.</li><li><strong>Manufacturer or shop?</strong> You may point us to new products. You cannot buy a place in the match or the order.</li><li><strong>Personal buying advice</strong> is not something we provide.</li></ul>
-<p>The byline on this site is always ${SITE.owner}. We do not put personal names or staff photos on the pages.</p></article>`,
+<ul><li><strong>Wrong or outdated price:</strong> send the source URL and we will update quickly.</li><li><strong>Manufacturer or shop?</strong> You may point us to new products. You cannot buy a place in the match or the order.</li><li><strong>Personal buying advice</strong> is not something we provide.</li></ul></article>`,
 };
 
 export const notfound = {

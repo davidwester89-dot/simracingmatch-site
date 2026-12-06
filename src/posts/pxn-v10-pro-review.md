@@ -3,7 +3,7 @@ slug: pxn-v10-pro-review
 title: "PXN V10 Pro: a €259 direct drive bundle, worth it?"
 description: "Is the PXN V10 Pro worth it? What you get in the €259 direct drive bundle, 3.2 Nm explained, compatibility, and who should buy something stronger."
 datePublished: 2026-12-04
-dateModified: 2026-12-04
+dateModified: 2026-12-06
 keyword: pxn v10 pro
 updatedLine: true
 ---

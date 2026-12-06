@@ -1,4 +1,5 @@
 import { readdirSync, readFileSync, existsSync } from 'node:fs';
+import { AUTEUR } from './auteurs.mjs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SITE, esc, ORG, AUTHOR, fmtDate, MATCH_CTA } from './layout.mjs';
@@ -62,7 +63,7 @@ export function blogIndexPage(posts) {
     lastmod: newest,
     // L7 (SEO 23-11): every lastmod lift also as JSON-LD dateModified; hub dateModified = lastmod = visible Updated line.
     schema: newest ? [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Blog', url: `${SITE.domain}/blog/`, dateModified: newest, publisher: ORG, inLanguage: 'en' }] : [],
-    description: 'Guides and explainers from SimracingMatch Editorial: sim racing setups, wheel bases and pedals — manufacturer data only, no invented scores.',
+    description: 'Guides and explainers from SimracingMatch: sim racing setups, wheel bases and pedals — manufacturer data only, no invented scores.',
     hreflangNl: '',
     // Keep index out of sitemap until there is at least one post (thin otherwise).
     noindex: posts.length === 0,
@@ -107,7 +108,7 @@ export function blogPostPages(posts) {
         image: imgs?.hero ? SITE.domain + `/img/blog/${imgs.hero.file}.webp` : undefined,
       }],
       body: `<article class="article-body prose"><header class="article-head"><p class="meta"><span class="kicker">Blog</span><time datetime="${p.datePublished}">${fmtDate(p.datePublished)}</time>${p.dateModified !== p.datePublished || p.updatedLine === 'true' ? ` · Updated <time datetime="${p.dateModified}">${fmtDate(p.dateModified)}</time>` : ''} · ${readMin(p.body)} min read</p><h1>${esc(p.title.replace(/\s*\|\s*SimracingMatch\s*$/i, ''))}</h1>
-<p class="src author">By ${SITE.owner}</p></header>
+<p class="src author">By ${AUTEUR}</p></header>
 ${hero}${htmlA}
 </article>`,
     };

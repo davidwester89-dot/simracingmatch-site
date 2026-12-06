@@ -3,7 +3,7 @@ slug: razer-headset-sim-racing
 title: "Headset for sim racing: 3 Razer headsets compared"
 description: "Which headset for sim racing? Razer BlackShark V3 X HyperSpeed, BlackShark V3 and Kraken V4 X Sensa HD Haptics: wireless or wired, battery, haptics, price."
 datePublished: 2026-12-03
-dateModified: 2026-12-03
+dateModified: 2026-12-06
 keyword: headset for sim racing
 ---
 

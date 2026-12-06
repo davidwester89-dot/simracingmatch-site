@@ -4,7 +4,8 @@ export const STIJL_PADEN = new Set([
   "/blog/simracing-expo-2026-announcements/",
   "/wheel-bases/how-much-torque/"
 ]);
-export const revisieDatum = (pad, vorige) => STIJL_PADEN.has(pad) ? '2026-11-18' : vorige;
+// Auteursnamen 6-12 (Dave): Nederlandse naam i.p.v. 'Redactie', bodywijziging op deze pagina's.
+export const revisieDatum = (pad, vorige) => AUTEUR_TEST.has(pad) ? '2026-12-06' : STIJL_PADEN.has(pad) ? '2026-11-18' : vorige;
 // Golf 3 (AEO/CRO, push 2-12-2026): directe antwoorden + FAQ, lift naar 2026-12-02.
 export const G3_PADEN_TEST = new Set(['/wheel-bases/how-much-torque/', '/wheel-bases/moza-vs-fanatec/']);
 // Amazon.nl-productlinks 2-12: ps5-post krijgt eigen bodywijziging.
@@ -19,4 +20,6 @@ export const nachtrun0612Datum = (pad, vorige) => pad === '/blog/ps5-direct-driv
 // Next-step-box 6-12 (interne links naar rig-configurator, kerstgids en koopvergelijkingen): bodywijziging op deze pagina's.
 export const NEXT_PADEN = new Set(['/blog/sim-lab-p1x-pro-vs-ultimate/', '/wheel-bases/compare/', '/wheel-bases/how-much-torque/', '/wheel-bases/moza-vs-fanatec/']);
 const _n6 = nachtrun0612Datum;
-export const next0612Datum = (pad, vorige) => NEXT_PADEN.has(pad) ? '2026-12-06' : _n6(pad, vorige);
+// Auteursnamen 6-12 (Dave): Nederlandse naam i.p.v. 'SimracingMatch Editorial', bodywijziging op deze pagina's.
+export const AUTEUR_TEST = new Set(['/blog/best-direct-drive-wheel-base-under-500/', '/blog/moza-ford-mustang-gtd-wheel/', '/blog/pxn-v10-pro-review/', '/blog/razer-headset-sim-racing/', '/blog/sim-lab-gt1-evo-vs-gt1-pro/', '/blog/sim-racing-button-box/', '/blog/simracing-expo-2026-announcements/', '/blog/simsonn-hs-pro-vs-sq-pro/', '/blog/teufel-speakers-sim-racing/', '/wheel-bases/direct-drive-vs-belt/', '/contact/']);
+export const next0612Datum = (pad, vorige) => NEXT_PADEN.has(pad) || AUTEUR_TEST.has(pad) ? '2026-12-06' : _n6(pad, vorige);

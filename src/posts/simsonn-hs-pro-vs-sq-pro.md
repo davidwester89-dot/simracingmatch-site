@@ -3,7 +3,7 @@ slug: simsonn-hs-pro-vs-sq-pro
 title: "Simsonn HS Pro vs SQ Pro: which sim racing shifter?"
 description: "Simsonn HS Pro or SQ Pro? One shifter does H-pattern and sequential, the other is sequential only. Prices, specs, the HB Pro handbrake and a cheaper pick."
 datePublished: 2026-12-05
-dateModified: 2026-12-05
+dateModified: 2026-12-06
 keyword: sim racing shifter
 updatedLine: true
 ---
