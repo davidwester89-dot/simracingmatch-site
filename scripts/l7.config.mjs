@@ -24,4 +24,5 @@ export const BEKEND_L7 = [
   { pad: '/blog/simracing-expo-2026-announcements/', tot: '2026-11-19', reden: 'gedeelde CTA-tekst keuzehulp, geen inhoudswijziging' },
   { pad: '/wheel-bases/compare/', tot: '2026-11-19', reden: 'gedeelde CTA-tekst keuzehulp, geen inhoudswijziging' },
   { pad: '/wheel-bases/direct-drive-vs-belt/', tot: '2026-11-19', reden: 'gedeelde CTA-tekst keuzehulp, geen inhoudswijziging' },
+  { pad: '/blog/', tot: '2026-12-13', reden: 'nachtrun 6-12: alleen kaarttitels/-meta van kinderen gewijzigd; hubdatum volgt bewust datePublished (techronde 19-11)' },
 ];

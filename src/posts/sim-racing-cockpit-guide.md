@@ -1,9 +1,9 @@
 ---
 slug: sim-racing-cockpit-guide
-title: "Sim racing cockpit: how to choose the right rig"
-description: "Choosing a sim racing cockpit: aluminium profile or tube frame, seat and monitor mount, what flex does to direct drive, and which rig fits your wheel base."
+title: "Sim racing cockpit guide: choose a rig, from €379"
+description: "How to choose a sim racing cockpit: profile or tube frame, flex under direct drive, seat and monitor mount. Bare profile rigs from €379 to €899."
 datePublished: 2026-11-19
-dateModified: 2026-12-05
+dateModified: 2026-12-06
 updatedLine: true
 keyword: sim racing cockpit
 ---
@@ -62,7 +62,7 @@ On 16 November, Sim-Lab's EU store listed these regular prices for the Netherlan
 - **[P1X Pro](https://sim-lab.eu/en-nl/products/p1x-pro-sim-racing-cockpit?ref=SINRACINGMATCH):** €789.00 bare, €979.00 with the Integrated Vario™ Single, €1,089.00 with the Integrated Vario™ Triple.
 - **[P1X Ultimate](https://sim-lab.eu/en-nl/products/p1x-ultimate-simracing-cockpit?ref=SINRACINGMATCH):** €899.00 bare, €1,088.00 with the Integrated Vario™ Single, €1,198.00 with the Integrated Vario™ Triple.
 
-So within one brand, a bare profile cockpit runs from €379 to €899. Seat bundles showed a lower price without an end date, so we leave those out. We only list prices from makers' own pages; other brands are not in this guide. For the P1X pair in detail, read [Sim-Lab P1X Pro vs Ultimate](/blog/sim-lab-p1x-pro-vs-ultimate/).
+So within one brand, a bare profile cockpit runs from €379 to €899. Seat bundles showed a lower price without an end date, so we leave those out. We only list prices from makers' own pages; other brands are not in this guide. For the P1X pair in detail, read [Sim-Lab P1X Pro vs Ultimate](/blog/sim-lab-p1x-pro-vs-ultimate/). For the full rig with wheel base and pedals, see [what a sim racing setup costs](/blog/sim-racing-setup-cost/).
 
 ## Which rig fits you
 

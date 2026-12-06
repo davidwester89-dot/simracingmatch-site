@@ -1,7 +1,7 @@
 ---
 slug: sim-racing-setup-cost
-title: "Sim racing setup cost: budget, mid-range and high-end"
-description: "What does a sim racing setup cost? Wheel base, wheel, pedals, cockpit and screen per budget tier from brand pages, plus where to spend first."
+title: "Sim racing setup cost 2026: from €359 to €2,973"
+description: "What does a sim racing setup cost? About €359 budget, €800 mid-range or €2,973 high-end: wheel base, pedals and cockpit per tier, and what to buy first."
 datePublished: 2026-11-26
 dateModified: 2026-12-06
 updatedLine: true
@@ -10,7 +10,7 @@ keyword: sim racing setup cost
 
 Want to add up your own build? Our [rig configurator](/rig-configurator/) shows the total as you pick each part.
 
-A sim racing setup is more than a wheel. You need a wheel base, a steering wheel, pedals, something to mount it all on, and a screen. Below: what each part costs, three example setups with a total, and where to spend first. Every price comes from the makers' own EU stores, in euros incl. VAT. Where a store showed a sale without an end date, we list the regular price.
+A sim racing setup is more than a wheel. You need a wheel base, a steering wheel, pedals, something to mount it all on, and a screen. Below: what each part costs, three example setups with a total, and what to buy first. Every price comes from the makers' own EU stores, in euros incl. VAT. Where a store showed a sale without an end date, we list the regular price.
 
 ## What a full setup includes
 

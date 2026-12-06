@@ -13,3 +13,6 @@ export const g3Datum = (pad, vorige) => G3_PADEN_TEST.has(pad) || AMAZON_PADEN_T
 // Amazon.com-links (Global Earning) 4-12: ps5-post krijgt opnieuw een bodywijziging.
 const _g3 = g3Datum;
 export const amazonComDatum = (pad, vorige) => AMAZON_PADEN_TEST.has(pad) ? '2026-12-04' : _g3(pad, vorige);
+// Nachtrun 6-12 (title/meta striking distance + inlink cockpitgids): ps5-post krijgt een nieuwe bodywijziging (H1 = title).
+const _ac = amazonComDatum;
+export const nachtrun0612Datum = (pad, vorige) => pad === '/blog/ps5-direct-drive-wheels-2026/' ? '2026-12-06' : _ac(pad, vorige);

@@ -8,7 +8,7 @@ execSync('node build.mjs', { stdio: 'ignore', env: { ...process.env, BASE: '', P
 const h = readFileSync('dist/blog/sim-racing-setup-cost/index.html', 'utf8');
 const main = (h.match(/<main[\s\S]*<\/main>/) || [''])[0];
 test('wk48 setup cost: title, meta, byline, datums (gepubliceerd 26-11, bijgewerkt 3-12)', () => {
-  assert.match(h, /<title>Sim racing setup cost: budget, mid-range and high-end/);
+  assert.match(h, /<title>Sim racing setup cost 2026: from €359 to €2,973/);
   const meta = h.match(/<meta name="description" content="([^"]*)"/)[1];
   assert.ok(meta.length >= 120 && meta.length <= 155, 'meta ' + meta.length);
   assert.match(h, /SimracingMatch Editorial/);

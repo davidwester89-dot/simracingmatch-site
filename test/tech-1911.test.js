@@ -7,15 +7,15 @@ execSync('node build.mjs', { stdio: 'ignore', env: { ...process.env, BASE: '', P
 const h = readFileSync('dist/blog/load-cell-pedals/index.html', 'utf8');
 const sm = readFileSync('dist/sitemap.xml', 'utf8');
 test('techronde 19-11: één inlink naar de P1X-vergelijking in een bestaande zin', () => {
-  assert.match(h, /Plan <a href="\/blog\/sim-lab-p1x-pro-vs-ultimate\/">a cockpit<\/a>, a wheel stand or at least a wall brace\./);
+  assert.match(h, /Plan <a href="\/blog\/sim-racing-cockpit-guide\/">a sim racing cockpit<\/a> \(such as the <a href="\/blog\/sim-lab-p1x-pro-vs-ultimate\/">Sim-Lab P1X Pro or Ultimate<\/a>\), a wheel stand or at least a wall brace\./ /* nachtrun 6-12: + cockpitgids */);
   assert.equal((h.match(/href="\/blog\/sim-lab-p1x-pro-vs-ultimate\/"/g) || []).length, 1);
 });
 // /blog/ volgt alleen de nieuwste publicatiedatum: vanaf wk48 (setup-cost, 26-11) 2026-11-26, nooit door deze update.
 // Wk48 (26-11): eigen bodywijziging (Forte-prijs + inlink setup-cost) tilt load-cell-pedals terecht naar 2026-11-26.
 test('techronde 19-11: load-cell-pedals draagt 2026-12-02 (wk49-lift 2-12; partnerlink XP1 3-12; amazon.com 4-12); /blog/ tilt niet mee (volgt nieuwste post)', () => {
-  assert.match(h, /"datePublished":"2026-11-05","dateModified":"2026-12-04"/);
-  assert.match(h, /Updated <time datetime="2026-12-04">4 December 2026<\/time>/);
-  assert.ok(sm.includes('<loc>https://simracingmatch.com/blog/load-cell-pedals/</loc><lastmod>2026-12-04</lastmod>'));
+  assert.match(h, /"datePublished":"2026-11-05","dateModified":"2026-12-06"/);
+  assert.match(h, /Updated <time datetime="2026-12-06">6 December 2026<\/time>/);
+  assert.ok(sm.includes('<loc>https://simracingmatch.com/blog/load-cell-pedals/</loc><lastmod>2026-12-06</lastmod>'));
   assert.ok(sm.includes('<loc>https://simracingmatch.com/blog/</loc><lastmod>2026-12-05</lastmod>'));
   assert.match(readFileSync('dist/blog/index.html', 'utf8'), /Updated <time datetime="2026-12-05">/ /* nieuwste post 5-12 */);
 });
