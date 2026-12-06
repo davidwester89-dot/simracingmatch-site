@@ -1,4 +1,4 @@
-import { revisieDatum } from './nuchter-datums-helper.mjs';
+import { revisieDatum, next0612Datum } from './nuchter-datums-helper.mjs';
 // Moza neutralisation, push 11 Nov 2026. Manufacturer URLs and ranking stay the same;
 // no referrals, sponsored rel, partner-click hooks or unearned partner notes.
 import { test } from 'node:test';
@@ -140,8 +140,10 @@ test('neutralisation dates: visible, dateModified and sitemap lastmod all equal 
   // '/' en /wheel-bases/compare/ staan sinds 2-12 op de datum van partners eerst (test/wheelbases.test.js, test/match.test.js).
   for (const path of ['/blog/simracing-expo-2026-announcements/']) {
     const s = readFileSync(`dist${path}index.html`, 'utf8');
-    assert.match(s, new RegExp(`(?:Updated\\s+|<time datetime="${revisieDatum(path, '2026-11-11')}">)${revisieDatum(path, '2026-11-11').endsWith('18') ? '18' : '11'} November 2026`));
-    assert.match(s, new RegExp(`"dateModified":"${revisieDatum(path, '2026-11-11')}"`));
-    assert.ok(sitemap.includes(`<loc>https://simracingmatch.com${path}</loc><lastmod>${revisieDatum(path, '2026-11-11')}</lastmod>`), path);
+    const d = next0612Datum(path, revisieDatum(path, '2026-11-11')); // next-step-box 6-12
+    const tekst = new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+    assert.match(s, new RegExp(`(?:Updated\\s+|<time datetime="${d}">)${tekst}`));
+    assert.match(s, new RegExp(`"dateModified":"${d}"`));
+    assert.ok(sitemap.includes(`<loc>https://simracingmatch.com${path}</loc><lastmod>${d}</lastmod>`), path);
   }
 });

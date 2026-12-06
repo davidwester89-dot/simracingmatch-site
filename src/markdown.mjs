@@ -3,6 +3,7 @@ import { partnerVendor, bTekstlink, knop } from './lib/partnerlinks.js';
 import { PTAG } from './wheelbases.mjs';
 
 const MATCH_HASH = '/#setup-match';
+const RIG_PATH = '/rig-configurator/';
 
 /** Link HTML. External https → rel=noopener. Root-relative (/..., /#...) stay root-relative here;
  *  layout() runs withBase() over the whole page, so the BASE prefix (preview) is added exactly once.
@@ -71,6 +72,11 @@ export function renderMarkdown(md, { afterH2, matchLive = MATCH_LIVE } = {}) {
       // Match nog niet live: blog-link als hoofdknop, match-link als 'Preview the 5 questions' (audit 20-10, F2).
       const items = matchLive || only.length < 2 ? only : [...only.slice(1), only[0]];
       out.push(`<p class="post-cta">${items.map(([, t, h], n) => link(esc(h === MATCH_HASH && !matchLive ? 'Preview the 5 questions' : t), h, n === 0 ? 'btn' : '')).join('')}</p>`);
+      continue;
+    }
+    // Next-step box (6-12): a paragraph made only of internal links that starts with the rig configurator.
+    if (only.length && only[0][2] === RIG_PATH && only.every(([, , h]) => h.startsWith('/')) && text.replace(LINK_RE, '').replace(/[\s·|]/g, '') === '') {
+      out.push(`<p class="post-cta">${only.map(([, t, h], n) => `<a href="${h}"${n === 0 ? ' class="btn"' : ''} data-cta="next_step">${esc(t)}</a>`).join('')}</p>`);
       continue;
     }
     out.push(`<p>${inline(text)}</p>`);

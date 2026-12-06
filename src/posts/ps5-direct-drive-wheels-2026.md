@@ -22,6 +22,8 @@ Two examples from the manufacturers themselves:
 
 Fanatec also notes that a PlayStation-ready steering wheel does not make a non-licensed base work on PS5. **The wheelbase itself must be licensed.** That is the first thing to check before you buy anything for a PS5 setup.
 
+[Build your rig in the configurator](/rig-configurator/) · [Best direct drive base under €500](/blog/best-direct-drive-wheel-base-under-500/) · [Gift ideas for sim racers](/blog/gifts-for-sim-racers/)
+
 ## Moza R5S Pro and R16S Ultra: Moza's first PS5 bases
 
 On 17 September 2026, at Tokyo Game Show, Moza announced its first officially licensed hardware for PS5. There are three products:

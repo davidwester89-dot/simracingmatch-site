@@ -170,6 +170,8 @@ if (consent.enabled) {
       }
     } else if (t.dataset.cta && (t.getAttribute('href') || '').includes(MATCH_HASH)) {
       track('match_cta', { page: location.pathname, cta_type: t.dataset.cta });
+    } else if (t.dataset.cta === 'next_step') {
+      track('internal_cta', { page: location.pathname, target: t.getAttribute('href') || '', cta_type: 'next_step' });
     }
   });
   // Stub: match results will dispatch sm:quiz with detail; sends quiz_complete after consent.

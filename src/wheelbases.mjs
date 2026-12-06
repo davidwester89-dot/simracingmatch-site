@@ -29,6 +29,7 @@ export const HOME_DATE = '2026-12-06'; // link to the rig configurator 6-12 (was
 export const DR_DATE = '2026-12-02';
 /** Spelling check 3-12-2026: brand no longer doubled in the compare table (Simucube). L7. */
 export const SPELL_DATE = '2026-12-03';
+export const NEXT_DATE = '2026-12-06'; // next-step box (rig configurator, gift guide, comparisons) on compare, torque, Moza vs Fanatec
 export const PTAG = '<span class="ptag">Partner<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 10.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
 /** Day we read every price and spec on the manufacturer pages. */
 export const WB_CHECKED = '2026-10-28';
@@ -94,7 +95,9 @@ const STORES = [
 const STORES_PEERST = [...STORES.filter(([, , h]) => Object.values(PARTNERLINKS).includes(h)), ...STORES.filter(([, , h]) => !Object.values(PARTNERLINKS).includes(h))];
 const g3FaqHtml = (faq) => `<h2>FAQ</h2>${faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${a}</p></details>`).join('')}`;
 const g3FaqSchema = (faq) => ({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a.replace(/<[^>]+>/g, '') } })) });
-const page = ({ path, title, h1, crumb, description, keyword, body, scripts, faq, published = WB_DATE, updated = WB_DATE, checked = WB_CHECKED, updatedLine = updated !== published }) => ({
+// Next-step box (6-12): internal links to the rig configurator, gift guide and buying comparisons.
+const nextStep = (links) => `<p class="post-cta">${links.map(([h, t], n) => `<a href="${h}"${n === 0 ? ' class="btn"' : ''} data-cta="next_step">${esc(t)}</a>`).join('')}</p>`;
+const page = ({ path, title, h1, crumb, description, keyword, body, scripts, faq, next, published = WB_DATE, updated = WB_DATE, checked = WB_CHECKED, updatedLine = updated !== published }) => ({
   path, title, h1, crumb, description, og: 'home', ogType: 'article', lastmod: updated,
   article: { date: published, updated },
   parents: [['/wheel-bases/compare/', 'Wheel bases']].filter(([h]) => h !== path),
@@ -102,7 +105,7 @@ const page = ({ path, title, h1, crumb, description, keyword, body, scripts, faq
   schema: [{ '@context': 'https://schema.org', '@type': 'Article', headline: h1, description, datePublished: published, dateModified: updated, author: AUTHOR, publisher: ORG, mainEntityOfPage: SITE.domain + path, inLanguage: 'en', keywords: keyword }, ...(faq ? [g3FaqSchema(faq)] : [])],
   body: `<article class="article-body prose"><header class="article-head"><p class="meta"><span class="kicker">Wheel bases</span><time datetime="${updated}">${fmtDate(updated)}</time></p><h1>${esc(h1)}</h1>
 <p class="src author">By ${SITE.owner} · Published ${fmtDate(published)}${updatedLine ? ` · Updated ${fmtDate(updated)}` : ''} · Prices and specs checked on the manufacturers’ pages on ${fmtDate(checked)}</p></header>
-${body}${faq ? '\n' + g3FaqHtml(faq) : ''}
+${next ? body.replace('</p>', '</p>\n' + nextStep(next)) : body}${faq ? '\n' + g3FaqHtml(faq) : ''}
 <p class="post-cta"><a href="/blog/" class="btn">More articles on the blog</a><a href="/#setup-match" data-cta="wb_match" data-quiz="start">${MATCH_LIVE ? MATCH_CTA : 'Preview the 5 questions'}</a></p></article>`,
 });
 
@@ -159,7 +162,8 @@ export const wbCompare = page({
   keyword: 'direct drive wheel base comparison',
   description: 'Compare direct drive wheel bases from Moza, Fanatec, Simucube, Asetek, Logitech G and Thrustmaster: torque, platforms, EU price and price per Nm.',
   scripts: ['/js/wb-filter.js'],
-  updated: SPELL_DATE,
+  updated: NEXT_DATE,
+  next: [['/rig-configurator/', 'Build your rig in the configurator'], ['/blog/best-direct-drive-wheel-base-under-500/', 'Best direct drive base under €500'], ['/blog/gifts-for-sim-racers/', 'Gift ideas for sim racers']],
   body: `<p class="lead">This table puts the direct drive wheel bases that six brands sell on their own EU stores side by side: torque, platforms, regular price and price per Nm. We read every figure on the maker’s product page on ${fmtDate(WB_CHECKED)}. The order is price per Nm, lowest first, and it never depends on commission.</p>
 <p>New to direct drive? Read <a href="/wheel-bases/direct-drive-vs-belt/">how direct drive differs from belt and gear drive</a> first. Not sure how strong a base you need? See <a href="/wheel-bases/how-much-torque/">how much torque you need for sim racing</a>. Choosing between two brands? Read <a href="/wheel-bases/moza-vs-fanatec/">Moza vs Fanatec</a>.</p>
 <h2>The comparison table</h2>
@@ -271,7 +275,7 @@ ${sources([
 
 export const wbTorque = page({
   path: '/wheel-bases/how-much-torque/',
-  updated: G3_DATE,
+  updated: NEXT_DATE,
   faq: [
     ['Is 8 Nm enough for sim racing?', 'For many sim racers, yes. Fanatec writes that 8 Nm “can also be more than sufficient” and that for many it is all they need. In our comparison table, bases from 5 to 8 Nm cost €299.99 to €499.95 (base only).'],
     ['Do GT and formula cars need more torque than rally cars?', 'No. Fanatec notes that modern race cars such as GT3 and formula cars often have power steering, so high torque is not needed for realism. Extra headroom helps most with rally, drift and older cars without power steering.'],
@@ -282,6 +286,7 @@ export const wbTorque = page({
   crumb: 'How much torque',
   keyword: 'how much torque do you need for sim racing',
   description: 'How many Nm you need for sim racing, what makers advise for GT, formula and rally, and what a desk clamp, wheel stand or cockpit must hold at each level.',
+  next: [['/rig-configurator/', 'Build your rig in the configurator'], ['/blog/best-direct-drive-wheel-base-under-500/', 'Best direct drive base under €500'], ['/blog/sim-lab-p1x-pro-vs-ultimate/', 'Sim-Lab P1X Pro vs Ultimate']],
   body: `<p class="lead">For most sim racers, 8 to 15 Nm is enough. Fanatec calls 10–15 Nm “the sweet spot” for most players and says 8 Nm “can also be more than sufficient”. Modern GT and formula cars need less than rally, drift or classic cars. Above 15 Nm, check that your desk, stand or cockpit can hold the force.</p>
 <p><strong>Pick a base by torque:</strong> filter the <a href="/wheel-bases/compare/">wheel base comparison</a> by platform, or let the <a href="/#setup-match" data-cta="wb_match" data-quiz="start">setup match</a> suggest a full setup.</p>
 <p>Wheel bases are sold by their torque in newton metres (Nm). The bases in our <a href="/wheel-bases/compare/">wheel base comparison</a> range from 5 to 35 Nm. So how much do you actually need? The manufacturers give surprisingly modest answers, and they all point to one thing that is easy to forget: your mount.</p>
@@ -358,12 +363,13 @@ export const wbMozaFanatec = page({
   keyword: 'moza vs fanatec',
   description: 'Moza or Fanatec? Their direct drive wheel bases side by side: torque, price, PS5, Xbox and PC support, and the wheels and pedals that work with each.',
   scripts: ['/js/wb-filter.js'],
-  published: MVF_DATE, updated: G3_DATE, checked: MVF_CHECKED, updatedLine: true,
+  published: MVF_DATE, updated: NEXT_DATE, checked: MVF_CHECKED, updatedLine: true,
   faq: [
     ['Which Moza or Fanatec wheel bases work on PS5?', `In this table, only Fanatec’s ClubSport DD+ (18 Nm, ${mfEur(byModel('ClubSport DD+ (18 Nm)'))}) and Gran Turismo DD Pro (8 Nm, ${mfEur(byModel('Gran Turismo DD Pro Wheel Base (8 Nm)'))}) list PlayStation. The Moza bases here are for PC; the R16 Ultra also works on Xbox with the Moza ESX wheel.`],
     ['Is Moza cheaper than Fanatec?', `Per Nm, Moza’s three Ultra bases are the lowest in this table: ${mfPerNm(byModel('R16 Ultra'))} to ${mfPerNm(byModel('R25 Ultra'))}. Fanatec’s bases run from ${mfPerNm(byModel('ClubSport DD (15 Nm)'))} to ${mfPerNm(byModel('CSL DD (5 Nm)'))} per Nm. The makers state torque differently, so compare the wording too.`],
     ['What is the strongest Moza and Fanatec base?', `Both top out at 25 Nm: the Moza R25 Ultra (sustained, ${mfEur(byModel('R25 Ultra'))}) and the Fanatec Podium DD (holding torque, 33 Nm peak overshoot, ${mfEur(byModel('Podium DD (25 Nm)'))}).`],
   ],
+  next: [['/rig-configurator/', 'Build your rig in the configurator'], ['/blog/best-direct-drive-wheel-base-under-500/', 'Best direct drive base under €500'], ['/blog/gifts-for-sim-racers/', 'Gift ideas for sim racers']],
   body: `<p class="lead">Moza’s direct drive bases run from 9 Nm (R9 V3, ${mfEur(byModel('R9 V3'))}) to 25 Nm (R25 Ultra, ${mfEur(byModel('R25 Ultra'))}); Fanatec’s from 5 Nm (CSL DD, ${mfEur(byModel('CSL DD (5 Nm)'))}) to 25 Nm (Podium DD, ${mfEur(byModel('Podium DD (25 Nm)'))}). On PS5 only Fanatec has licensed bases in this table. Per Nm, Moza’s Ultra bases cost least. Which fits depends on your platform and budget.</p>
 <p><strong>Compare all six brands:</strong> the full <a href="/wheel-bases/compare/">wheel base comparison</a> adds Simucube, Asetek Racing, Logitech G and Thrustmaster, or let the <a href="/#setup-match" data-cta="wb_match" data-quiz="start">setup match</a> pick a setup for you.</p>
 <p>Moza and Fanatec both sell direct drive wheel bases on their own EU stores. This page puts the ${mf('Moza').length} Moza and ${mf('Fanatec').length} Fanatec bases from our <a href="/wheel-bases/compare/">wheel base comparison</a> side by side: torque in the maker’s own wording, platforms, regular price and price per Nm. Every figure comes from the brand’s product page. We do not pick a winner; which base fits depends on your platform, budget and the gear you already own.</p>

@@ -3,7 +3,7 @@ slug: sim-lab-p1x-pro-vs-ultimate
 title: "Sim-Lab P1X Pro vs Ultimate: which cockpit fits?"
 description: "Sim-Lab P1X Pro or P1X Ultimate? Frame, mounting options, price and which wheel bases and pedals fit, using only Sim-Lab's own product pages."
 datePublished: 2026-11-11
-dateModified: 2026-12-03
+dateModified: 2026-12-06
 updatedLine: true
 keyword: sim lab p1x pro vs ultimate
 ---
@@ -23,6 +23,8 @@ Sim-Lab sells two aluminium profile cockpits under the P1X name: the P1X Pro and
 - **Colour:** both black
 
 Prices change. See today's price for the [P1X Pro](https://sim-lab.eu/en-nl/products/p1x-pro-sim-racing-cockpit?ref=SINRACINGMATCH) and the [P1X Ultimate](https://sim-lab.eu/en-nl/products/p1x-ultimate-simracing-cockpit?ref=SINRACINGMATCH) on Sim-Lab's EU store.
+
+[Build your rig in the configurator](/rig-configurator/) · [Sim-Lab GT1 Evo vs GT1 Pro](/blog/sim-lab-gt1-evo-vs-gt1-pro/) · [Gift ideas for sim racers](/blog/gifts-for-sim-racers/)
 
 ## Frame and build
 
