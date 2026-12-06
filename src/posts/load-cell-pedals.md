@@ -18,6 +18,8 @@ A load cell is a force sensor. Fanatec puts it simply: "A load cell brake system
 
 Most entry pedals measure position instead. Older sets use a potentiometer; newer ones a Hall sensor. Fanatec describes Hall sensors as "measuring pedal position with magnets", so the system is "contactless, meaning no wear on the sensor". Many load cell sets combine both: Hall sensors on throttle and clutch, a load cell in the brake.
 
+[Build your rig in the configurator](/rig-configurator/) · [Best direct drive base under €500](/blog/best-direct-drive-wheel-base-under-500/) · [Gift ideas for sim racers](/blog/gifts-for-sim-racers/)
+
 ## Are load cell pedals worth it?
 
 What the manufacturers promise is consistency. Sim-Lab explains: "you learn to brake by pressure, which makes it easier to repeat the same braking input lap after lap." Fanatec says the pedal feel "is much more like braking in a real car", and Logitech G sums it up as "Better muscle memory."

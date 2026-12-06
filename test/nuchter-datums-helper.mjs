@@ -16,3 +16,7 @@ export const amazonComDatum = (pad, vorige) => AMAZON_PADEN_TEST.has(pad) ? '202
 // Nachtrun 6-12 (title/meta striking distance + inlink cockpitgids): ps5-post krijgt een nieuwe bodywijziging (H1 = title).
 const _ac = amazonComDatum;
 export const nachtrun0612Datum = (pad, vorige) => pad === '/blog/ps5-direct-drive-wheels-2026/' ? '2026-12-06' : _ac(pad, vorige);
+// Next-step-box 6-12 (interne links naar rig-configurator, kerstgids en koopvergelijkingen): bodywijziging op deze pagina's.
+export const NEXT_PADEN = new Set(['/blog/sim-lab-p1x-pro-vs-ultimate/', '/wheel-bases/compare/', '/wheel-bases/how-much-torque/', '/wheel-bases/moza-vs-fanatec/']);
+const _n6 = nachtrun0612Datum;
+export const next0612Datum = (pad, vorige) => NEXT_PADEN.has(pad) ? '2026-12-06' : _n6(pad, vorige);

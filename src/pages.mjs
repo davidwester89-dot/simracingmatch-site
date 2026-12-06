@@ -156,6 +156,8 @@ ${q(5, 'style', 'Driving style', [['casual', 'Casual (GT, F1, Forza)'], ['compet
 <li><a href="/wheel-bases/direct-drive-vs-belt/" data-cta="home_wb">Direct drive vs belt driven wheels</a><span class="muted"> How gear, belt and direct drive differ.</span></li>
 <li><a href="/wheel-bases/how-much-torque/" data-cta="home_wb">How much torque do you need?</a><span class="muted"> What makers advise, and what your mount must hold.</span></li>
 <li><a href="/rig-configurator/" data-cta="home_wb">Sim racing rig configurator</a><span class="muted"> Pick base, wheel, pedals and rig, and see the total.</span></li>
+<li><a href="/blog/best-direct-drive-wheel-base-under-500/" data-cta="home_wb">Best direct drive base under €500</a><span class="muted"> PXN and Asetek bases that fit a first budget.</span></li>
+<li><a href="/blog/gifts-for-sim-racers/" data-cta="home_wb">Gift ideas for sim racers</a><span class="muted"> Ideas per budget, from rims to cockpits.</span></li>
 <li><a href="/wheel-bases/moza-vs-fanatec/" data-cta="home_wb">Moza vs Fanatec</a><span class="muted"> Both brands’ direct drive bases: torque, price and platforms.</span></li>
 </ul>
 <p class="muted">Updated <time datetime="${HOME_DATE}">${fmtDate(HOME_DATE)}</time></p>

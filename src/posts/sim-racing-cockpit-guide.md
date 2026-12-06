@@ -20,6 +20,8 @@ There are three common ways to hold a wheel and pedals off the floor.
 
 Which one suits you comes down to how much force your base and pedals put out, and how much room you have. That is what the next sections are about.
 
+[Build your rig in the configurator](/rig-configurator/) · [Gift ideas for sim racers](/blog/gifts-for-sim-racers/) · [Best direct drive base under €500](/blog/best-direct-drive-wheel-base-under-500/)
+
 ## Rigidity and direct drive torque
 
 The stronger the base, the more force goes into whatever it is bolted to. If the frame flexes, you lose detail in the force feedback and the wheel can move under load. Wheel base makers warn about this themselves; our [torque guide](/wheel-bases/how-much-torque/) quotes them per torque level.

@@ -4,6 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { execSync } from 'node:child_process';
+import { next0612Datum } from './nuchter-datums-helper.mjs';
 execSync('node build.mjs', { stdio: 'ignore', env: { ...process.env, BASE: '', PREVIEW: '' } });
 const tekst = (h) => h.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&#39;|&rsquo;/g, '’').replace(/\s+/g, ' ').trim();
 const PAGINAS = ['/wheel-bases/how-much-torque/', '/wheel-bases/moza-vs-fanatec/'];
@@ -25,8 +26,9 @@ test('Golf 3: direct antwoord, FAQPage = zichtbare tekst, CTA, datum 2-12', () =
       assert.ok(zichtbaar.includes(tekst(q.acceptedAnswer.text)), `${p}: antwoord ${q.name}`);
     }
     assert.match(s, /data-cta="wb_match"/, `${p}: CTA`);
-    assert.ok(s.includes('<time datetime="2026-12-02">'), `${p}: zichtbare datum`);
-    assert.ok(sm.includes(`<loc>https://simracingmatch.com${p}</loc><lastmod>2026-12-02</lastmod>`), `${p}: sitemap`);
+    const d = next0612Datum(p, '2026-12-02'); // next-step-box 6-12
+    assert.ok(s.includes(`<time datetime="${d}">`), `${p}: zichtbare datum`);
+    assert.ok(sm.includes(`<loc>https://simracingmatch.com${p}</loc><lastmod>${d}</lastmod>`), `${p}: sitemap`);
     assert.doesNotMatch(s, /aggregateRating|ratingValue/);
   }
   assert.ok(sm.includes('<loc>https://simracingmatch.com/blog/</loc><lastmod>2026-12-05</lastmod>'), 'blog-hub volgt nieuwste post (kerstcadeaugids 5-12)');
