@@ -37,31 +37,61 @@ if (form) {
     summary(base, incl);
   }
 
+  const CFG = JSON.parse(($('#cfg-cart') || { textContent: '{}' }).textContent || '{}');
+  const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+
+  // Your rig = checkout per store: Shopify stores get one cart button for all their parts, the rest a button per part.
   function summary(base, incl) {
-    const lines = $('#cfg-lines');
-    lines.textContent = '';
+    const groupsEl = $('#cfg-groups');
+    groupsEl.textContent = '';
     let tot = 0, totUsd = 0, amz = false;
-    const ids = [];
+    const ids = [], groups = new Map();
     for (const st of steps) {
       if (st.hidden) continue;
-      const name = $('legend', st).childNodes[1].textContent.trim();
-      const picked = $$('input:checked', st).map(optOf).filter((o) => o && o.dataset.id);
-      for (const o of picked) {
+      for (const o of $$('input:checked', st).map(optOf).filter((x) => x && x.dataset.id)) {
         ids.push(o.dataset.id);
-        if (o.dataset.eur) tot += Number(o.dataset.eur);
-        else if (o.dataset.usd) totUsd += Number(o.dataset.usd);
-        else amz = true;
-        const li = document.createElement('li');
-        const s = document.createElement('span'); s.className = 'l-step'; s.textContent = name; li.append(s);
-        const im = $('.cfg-img', o); if (im) { const c = im.cloneNode(); c.className = 'l-img'; c.alt = ''; c.loading = 'eager'; li.classList.add('has-img'); s.after(c); }
-        const n = document.createElement('span'); n.textContent = $('.cfg-name', o).firstChild.textContent; li.append(n);
-        const p = document.createElement('b'); p.textContent = $('.cfg-price', o).textContent; li.append(p);
-        const a = $('.cfg-act a', o).cloneNode(true); a.dataset.pos = 'rig_summary';
-        const b = document.createElement('span'); b.className = 'l-btn'; b.append(a); li.append(b);
-        lines.append(li);
+        if (o.dataset.eur) tot += Number(o.dataset.eur); else if (o.dataset.usd) totUsd += Number(o.dataset.usd); else amz = true;
+        const shop = o.dataset.shop;
+        if (!groups.has(shop)) groups.set(shop, []);
+        groups.get(shop).push(o);
       }
     }
-    if (!ids.length) { const li = document.createElement('li'); li.textContent = 'Pick a wheel base to start.'; lines.append(li); }
+    for (const [shop, opts] of groups) {
+      const g = el('section', 'cfg-group');
+      const sum = opts.reduce((t, o) => t + Number(o.dataset.eur || o.dataset.usd || 0), 0);
+      const isUsd = opts.some((o) => o.dataset.usd);
+      const h = el('h3', null, (CFG.names || {})[shop] || shop);
+      h.append(el('span', null, `${opts.length} part${opts.length > 1 ? 's' : ''}${sum ? ' · ' + (isUsd ? usd(sum) : eur(Math.round(sum * 100) / 100)) : ''}`));
+      g.append(h);
+      const ul = el('ul', 'cfg-lines');
+      const cart = (CFG.cart || {})[shop];
+      const canCart = cart && opts.every((o) => o.dataset.v);
+      for (const o of opts) {
+        const li = el('li');
+        const im = $('.cfg-img', o);
+        if (im) { const c = im.cloneNode(); c.className = 'l-img'; c.alt = ''; c.loading = 'eager'; li.append(c); } else li.append(el('span', 'l-noimg'));
+        li.append(el('span', null, $('.cfg-name', o).firstChild.textContent));
+        li.append(el('b', null, $('.cfg-price', o).textContent));
+        if (!canCart) { const a = $('.cfg-act a', o).cloneNode(true); a.dataset.pos = 'rig_summary'; const b = el('span', 'l-btn'); b.append(a); li.append(b); }
+        ul.append(li);
+      }
+      g.append(ul);
+      if (canCart) {
+        const pairs = opts.map((o) => `${o.dataset.v}:1`).join(',');
+        const a = $('.cfg-act a', opts[0]).cloneNode(true);
+        a.href = cart.tpl.replace('{ids}', cart.enc ? encodeURIComponent(pairs) : pairs);
+        a.className = 'btn cfg-buy';
+        a.dataset.pos = 'rig_checkout';
+        const logo = $('img', a);
+        a.textContent = '';
+        if (logo) a.append(logo);
+        a.append(document.createTextNode(opts.length === 2 ? `Add both to ${cart.name} cart` : opts.length > 2 ? `Add all ${opts.length} to ${cart.name} cart` : `Add to ${cart.name} cart`));
+        g.append(a);
+      }
+      groupsEl.append(g);
+    }
+    const n = groups.size;
+    $('#cfg-shops').textContent = !ids.length ? 'Pick a wheel base to start.' : n === 1 ? 'Your rig comes from 1 store: one checkout.' : `Your rig comes from ${n} stores: one checkout per store.`;
     tot = Math.round(tot * 100) / 100;
     $('#cfg-total').textContent = eur(tot);
     $('#cfg-bar-total').textContent = eur(tot);
@@ -89,11 +119,6 @@ if (form) {
   form.addEventListener('change', apply);
   for (const r of $$('input[name="platform"]')) r.addEventListener('change', apply);
   for (const btn of $$('[data-preset]')) btn.addEventListener('click', () => { load(btn.dataset.preset.split(','), 'pc'); $('#cfg-sum').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); });
-  const share = $('#cfg-share');
-  share.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(location.href); share.textContent = 'Link copied'; } catch { share.textContent = 'Copy the address bar to share'; }
-    setTimeout(() => { share.textContent = 'Copy link to this build'; }, 2500);
-  });
   const m = location.hash.match(/^#b=([a-z0-9,-]+)(?:&p=(pc|ps|xbox))?$/);
   if (m) load(m[1].split(','), m[2]); else apply();
 }
