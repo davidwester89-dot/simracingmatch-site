@@ -10,7 +10,7 @@ keyword: sim racing setup cost
 
 Want to add up your own build? Our [rig configurator](/rig-configurator/) shows the total as you pick each part.
 
-A sim racing setup is more than a wheel. You need a wheel base, a steering wheel, pedals, something to mount it all on, and a screen. Below: what each part costs, three example setups with a total, and what to buy first. Every price comes from the makers' own EU stores, in euros incl. VAT. Where a store showed a sale without an end date, we list the regular price.
+A sim racing setup is more than a wheel. You need a wheel base, a steering wheel, pedals, something to mount it all on, and a screen. Below: what each part costs, three example setups with a total, and where to spend first. Every price comes from the makers' own EU stores, in euros incl. VAT. Where a store showed a sale without an end date, we list the regular price.
 
 ## What a full setup includes
 
