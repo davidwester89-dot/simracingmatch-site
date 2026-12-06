@@ -34,6 +34,8 @@ if (form) {
       if (id === 'rig') { const r = chosen('rig'); rigSimlab = !!(r && r.dataset.simlab); }
     }
     if (!rigSimlab) for (const i of $$('#step-seat input', form)) { i.checked = i.value === '' && i.type === 'radio'; }
+    const ex = $('#cfg-extras');
+    if (ex && $$('input:checked', ex).some((i) => i.value)) ex.open = true;
     summary(base, incl);
   }
 
@@ -91,7 +93,7 @@ if (form) {
       groupsEl.append(g);
     }
     const n = groups.size;
-    $('#cfg-shops').textContent = !ids.length ? 'Pick a wheel base to start.' : n === 1 ? 'Your rig comes from 1 store: one checkout.' : `Your rig comes from ${n} stores: one checkout per store.`;
+    $('#cfg-shops').textContent = !ids.length ? 'Pick a budget above to start.' : n === 1 ? 'Your rig comes from 1 store: one checkout.' : `Your rig comes from ${n} stores: one checkout per store.`;
     tot = Math.round(tot * 100) / 100;
     $('#cfg-total').textContent = eur(tot);
     $('#cfg-bar-total').textContent = eur(tot);
@@ -116,9 +118,12 @@ if (form) {
     }
   }
 
+  // Budget cards: only the builds for the chosen platform.
+  const cards = () => { const plat = platform(); for (const b of $$('[data-preset]')) b.hidden = !(b.dataset.plat || 'pc').split(' ').includes(plat); };
   form.addEventListener('change', apply);
-  for (const r of $$('input[name="platform"]')) r.addEventListener('change', apply);
-  for (const btn of $$('[data-preset]')) btn.addEventListener('click', () => { load(btn.dataset.preset.split(','), 'pc'); $('#cfg-sum').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); });
+  for (const r of $$('input[name="platform"]')) r.addEventListener('change', () => { cards(); apply(); });
+  for (const btn of $$('[data-preset]')) btn.addEventListener('click', () => { load(btn.dataset.preset.split(','), platform()); $('#cfg-sum').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); });
   const m = location.hash.match(/^#b=([a-z0-9,-]+)(?:&p=(pc|ps|xbox))?$/);
   if (m) load(m[1].split(','), m[2]); else apply();
+  cards();
 }

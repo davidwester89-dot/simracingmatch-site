@@ -101,11 +101,14 @@ export const ALL_ITEMS = STEPS.flatMap((s) => s.items.map((i) => ({ ...i, step: 
 const byId = Object.fromEntries(ALL_ITEMS.map((i) => [i.id, i]));
 
 export const PRESETS = [
-  { id: 'starter', n: 'All in one box', items: ['pxn-v10'] },
-  { id: 'dd', n: 'First direct drive rig', items: ['pxn-vd6', 'pxn-was', 'pxn-pdhm', 'simlab-gt1evo'] },
-  { id: 'lc', n: 'Load cell upgrade', items: ['pxn-vd10', 'pxn-wds', 'simlab-xp1', 'simlab-gt1evo'] },
-  { id: 'pro', n: 'Asetek GT rig', items: ['asetek-dd10', 'asetek-forte-formula', 'asetek-forte-pedals', 'simlab-gt1pro'] },
-  { id: 'pxnall', n: 'All PXN, one checkout', items: ['pxn-vd10', 'pxn-gtone', 'pxn-vectorx'] },
+  { id: 'starter', n: 'Starter', d: 'Wheel and pedals in one box, on your desk', plat: ['pc'], items: ['pxn-v10'] },
+  { id: 'dd', n: 'First direct drive rig', d: 'Direct drive base, wheel, pedals and a rig', plat: ['pc'], items: ['pxn-vd6', 'pxn-was', 'pxn-pdhm', 'simlab-gt1evo'] },
+  { id: 'lc', n: 'Load cell rig', d: 'Stronger base and load cell pedals', plat: ['pc'], items: ['pxn-vd10', 'pxn-wds', 'simlab-xp1', 'simlab-gt1evo'] },
+  { id: 'pro', n: 'Pro rig', d: 'Asetek base, wheel and pedals on a stiffer rig', plat: ['pc'], items: ['asetek-dd10', 'asetek-forte-formula', 'asetek-forte-pedals', 'simlab-gt1pro'] },
+  { id: 'ps-desk', n: 'Starter', d: 'Fanatec GT DD Pro bundle on your desk', plat: ['ps'], items: ['amz-gtddpro'] },
+  { id: 'ps-rig', n: 'Full rig', d: 'Fanatec GT DD Pro bundle on a Sim-Lab rig', plat: ['ps'], items: ['amz-gtddpro', 'simlab-gt1evo'] },
+  { id: 'xb-desk', n: 'Starter', d: 'Wheel and pedals in one box, on your desk', plat: ['xbox'], items: ['pxn-v10'] },
+  { id: 'xb-rig', n: 'Full rig', d: 'The same bundle on a Sim-Lab rig', plat: ['xbox'], items: ['pxn-v10', 'simlab-gt1evo'] },
 ];
 export const presetTotal = (p) => Math.round(p.items.reduce((t, id) => t + (byId[id].eur || 0), 0) * 100) / 100;
 
@@ -138,14 +141,27 @@ const FAQ = [
 ];
 const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a.replace(/<[^>]+>/g, '') } })) };
 
+const EXTRAS = ['shifter', 'handbrake', 'audio', 'box'];
+
 const CFG_CSS = `<style>
 .cfg-top{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 6px}
-.cfg-presets{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 18px}
-.cfg-presets button{font:inherit;font-weight:700;font-size:.92rem;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:99px;padding:8px 14px;min-height:44px;cursor:pointer}
-.cfg-presets button:hover,.cfg-presets button[aria-pressed="true"]{border-color:var(--brand);color:var(--brand)}
+.cfg-q{border:1.5px solid var(--brand);border-radius:16px;background:var(--bg2);padding:16px;margin:0 0 20px}
+.cfg-ql{font-weight:800;margin:4px 0 10px}
+.cfg-presets{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0 0 10px}
+.cfg-presets button{font:inherit;text-align:left;display:grid;align-content:start;gap:3px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;min-height:44px;cursor:pointer}
+.cfg-presets button[hidden]{display:none}
+.cfg-presets button b{font-size:1.2rem}
+.cfg-pn{font-weight:700}
+.cfg-pd{font-size:.86rem;color:var(--muted);line-height:1.35}
+.cfg-presets button:hover,.cfg-presets button[aria-pressed="true"]{border-color:var(--brand)}
+.cfg-presets button[aria-pressed="true"] b{color:var(--brand)}
+.cfg-extras{border:1px dashed var(--line);border-radius:16px;padding:0 16px;margin:0 0 16px}
+.cfg-extras>summary{cursor:pointer;font-weight:800;padding:14px 0;min-height:44px}
+.cfg-extras>summary span{font-weight:600;color:var(--muted);font-size:.9rem;margin-left:6px}
+.cfg-extras[open]{padding-bottom:4px}
 .cfg-plat{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
 .cfg-layout{display:grid;gap:22px}
-@media(min-width:960px){.cfg-layout{grid-template-columns:minmax(0,1fr) 340px;align-items:start}.cfg-sum{position:sticky;top:84px}}
+@media(min-width:960px){.cfg-layout{grid-template-columns:minmax(0,1fr) 340px;align-items:start}.cfg-sum{position:sticky;top:84px;grid-column:2;grid-row:1}.cfg-form{grid-column:1;grid-row:1}}
 .cfg-step{border:1px solid var(--line);border-radius:16px;background:var(--bg2);padding:16px 16px 10px;margin:0 0 16px}
 .cfg-step legend{font-weight:800;font-size:1.1rem;padding:0 6px}
 .cfg-n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--brand);color:#0b0c0f;font-size:.9rem;margin-right:4px}
@@ -196,7 +212,7 @@ const CFG_CSS = `<style>
 .cfg-ex td,.cfg-ex th{white-space:normal}
 </style>`;
 
-const exampleRows = PRESETS.map((p) => `<tr><th scope="row">${esc(p.n)}</th><td>${p.items.map((id) => esc(byId[id].name)).join(', ')}</td><td>${eur(presetTotal(p))}</td></tr>`).join('');
+const exampleRows = PRESETS.filter((p) => p.plat.includes('pc')).map((p) => `<tr><th scope="row">${esc(p.n)}</th><td>${p.items.map((id) => esc(byId[id].name)).join(', ')}</td><td>${eur(presetTotal(p))}</td></tr>`).join('');
 
 export const rigConfigurator = {
   path: RIG_PATH,
@@ -216,21 +232,21 @@ export const rigConfigurator = {
   body: `${CFG_CSS}
 <section class="cfg-hero">
 <h1>Sim racing rig configurator</h1>
-<p class="lead">Pick a wheel base, wheel, pedals and a rig. You see the total straight away, and every part has a button to its page in the brand’s own store. Only parts that fit each other are shown. Prices as listed in those stores on <time datetime="${RIG_DATE}">${fmtDate(RIG_DATE)}</time>.</p>
-<div class="cfg-top"><a class="btn lg" href="#cfg" data-cta="rig_top">Start building</a><a class="btn ghost" href="/#setup-match" data-cta="rig_match" data-quiz="start">Not sure? Take the 5-question match</a></div>
+<p class="lead">Choose your platform and a budget: you get a complete rig with the total and one checkout button per store. Swap any part if you like. Only parts that fit each other are shown. Prices as listed in those stores on <time datetime="${RIG_DATE}">${fmtDate(RIG_DATE)}</time>.</p>
+<div class="cfg-top"><a class="btn lg" href="#cfg" data-cta="rig_top">Pick your budget</a><a class="btn ghost" href="/#setup-match" data-cta="rig_match" data-quiz="start">Not sure? Take the 5-question match</a></div>
 </section>
 
 <section id="cfg" class="cfg" aria-label="Rig configurator">
-<h2>Start from an example build</h2>
-<div class="cfg-presets" role="group" aria-label="Example builds">${PRESETS.map((p) => `<button type="button" data-preset="${p.items.join(',')}" aria-pressed="false">${esc(p.n)} · ${eur(presetTotal(p))}</button>`).join('')}</div>
-<fieldset class="cfg-step" id="step-platform"><legend>Platform</legend><div class="cfg-plat" role="radiogroup">${[['pc', 'PC'], ['ps', 'PlayStation 5'], ['xbox', 'Xbox']].map(([v, t], k) => `<label class="mopt"><input type="radio" name="platform" value="${v}"${k === 0 ? ' checked' : ''}> <span>${t}</span></label>`).join('')}</div></fieldset>
+<h2>Build your rig in two taps</h2>
+<div class="cfg-q"><p class="cfg-ql"><span class="cfg-n">1</span> What do you play on?</p>
+<div class="cfg-plat" role="radiogroup" aria-label="Platform">${[['pc', 'PC'], ['ps', 'PlayStation 5'], ['xbox', 'Xbox']].map(([v, t], k) => `<label class="mopt"><input type="radio" name="platform" value="${v}"${k === 0 ? ' checked' : ''}> <span>${t}</span></label>`).join('')}</div>
+<p class="cfg-ql"><span class="cfg-n">2</span> Pick a budget</p>
+<div class="cfg-presets" role="group" aria-label="Budget">${PRESETS.map((p) => `<button type="button" data-preset="${p.items.join(',')}" data-plat="${p.plat.join(' ')}" aria-pressed="false"${p.plat.includes('pc') ? '' : ' hidden'}><b>${p.items.some((id) => byId[id].amazon) ? (presetTotal(p) ? eur(presetTotal(p)) + ' + Amazon' : 'Amazon price') : eur(presetTotal(p))}</b><span class="cfg-pn">${esc(p.n)}</span><span class="cfg-pd">${esc(p.d)}</span></button>`).join('')}</div>
+<p class="cfg-hint">Your rig and the checkout buttons appear right away. Swap any part below.</p></div>
 <div class="out cfg-layout">
-<div class="cfg-form" id="cfg-form">
-${STEPS.map(stepHtml).join('\n')}
-</div>
 <aside class="cfg-sum" id="cfg-sum" aria-live="polite">
 <h2>Your rig</h2>
-<p class="cfg-shops" id="cfg-shops">Pick a wheel base to start.</p>
+<p class="cfg-shops" id="cfg-shops">Pick a budget above to start.</p>
 <div class="cfg-groups" id="cfg-groups"></div>
 <p class="cfg-total"><span>Total</span><span id="cfg-total">€0.00</span></p>
 <p class="cfg-usd" id="cfg-usd" hidden></p>
@@ -238,13 +254,19 @@ ${STEPS.map(stepHtml).join('\n')}
 <p class="cfg-warn" id="cfg-warn" hidden></p>
 <script type="application/json" id="cfg-cart">${JSON.stringify({ cart: CART, names: SHOPNAME }).replace(/</g, '\\u003c')}</script>
 </aside>
+<div class="cfg-form" id="cfg-form">
+${STEPS.map((st, k) => [st, k]).filter(([st]) => !EXTRAS.includes(st.id)).map(([st, k]) => stepHtml(st, k)).join('\n')}
+<details class="cfg-extras" id="cfg-extras"><summary>Add extras <span>shifter, handbrake, audio, button box</span></summary>
+${STEPS.map((st, k) => [st, k]).filter(([st]) => EXTRAS.includes(st.id)).map(([st, k]) => stepHtml(st, k)).join('\n')}
+</details>
+</div>
 </div>
 <div class="cfg-bar" id="cfg-bar" hidden><span>Total <b id="cfg-bar-total">€0.00</b></span><a class="btn sm" href="#cfg-sum">Checkout</a></div>
 <noscript><p>The total needs JavaScript. Every part above still links to its store page.</p></noscript>
 </section>
 
 <h2>Example builds and what they cost</h2>
-<p>Five builds from the configurator, all for PC. Screen, PC and seat not included unless listed.</p>
+<p>Four builds from the configurator, all for PC. Screen, PC and seat not included unless listed.</p>
 <div class="table-wrap cfg-ex" tabindex="0" role="region" aria-label="Table: example builds"><table><thead><tr><th scope="col">Build</th><th scope="col">Parts</th><th scope="col">Total</th></tr></thead><tbody>${exampleRows}</tbody></table></div>
 
 <h2>How to build a sim racing rig, step by step</h2>
