@@ -1,3 +1,4 @@
+import { tilTopknop, topknopHtml } from './src/topknop.mjs';
 import { nuchterDatum } from './src/nuchter-datums.mjs';
 import { vulAuteur, tilAuteur } from './src/auteurs.mjs';
 import { mkdirSync, writeFileSync, cpSync, rmSync } from 'node:fs';
@@ -13,9 +14,9 @@ if (THEME !== 'A' && THEME !== 'B') throw new Error(`THEME must be A or B, got $
 rmSync(OUT, { recursive: true, force: true });
 const write = (p, s) => { mkdirSync(dirname(p), { recursive: true }); writeFileSync(p, vulAuteur(p, s)); };
 
-const pages = allPages().map(nuchterDatum).map(tilAuteur);
+const pages = allPages().map(nuchterDatum).map(tilAuteur).map(tilTopknop);
 for (const p of pages) {
-  let html = partnerNoten(layout(p));
+  let html = partnerNoten(topknopHtml(p.path, layout(p)));
   if (PEERST_PADEN.has(p.path)) html = html.replaceAll(NOOT_HTML, NOOT_KORT);
   // Theme class on <html> for CSS variants
   html = html.replace('<html lang="en">', `<html lang="en" data-theme="${THEME}">`);

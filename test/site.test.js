@@ -150,7 +150,7 @@ test('build (production theme A): pages, sitemap, CNAME, English, tracking hooks
     assert.match(ps5, /href="https:\/\/eu\.mozaracing\.com\/blogs\/news\/moza-tgs-2026" rel="noopener">Moza Racing: PS5 racing wheels at TGS 2026<\/a>/);
     assert.doesNotMatch(ps5, /moza-tgs-2026"[^>]*(data-vendor|data-cta)/);
     assert.doesNotMatch(ps5, /<span class="partner">\s*Partner link/i);
-    assert.doesNotMatch(ps5.replace(/<div class="amz">[\s\S]*?<\/div>/, ''), /<p class="pnoot">/, 'PS5 page: partner note only in the Amazon block');
+    assert.doesNotMatch(ps5.replace(/<div class="amz">[\s\S]*?<\/div>/, '').replace(/<p class="out top-cta">[\s\S]*?<\/p><p class="pnoot">[\s\S]*?<\/p>/, '' /* partnerknop bovenaan 8-12 */), /<p class="pnoot">/, 'PS5 page: partner note only in the Amazon block');
   }
 });
 
