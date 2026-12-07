@@ -16,10 +16,10 @@ test('inlink naar setup-cost: precies één', () => {
   assert.equal((h.match(/href="\/blog\/sim-racing-setup-cost\/"/g) || []).length, 1);
 });
 test('L7 op load-cell-pedals: 2026-11-26, sinds 3-12 (partnerlink XP1) 2026-12-03, sinds 4-12 (amazon.com) 2026-12-06', () => {
-  assert.match(h, /"dateModified":"2026-12-06"/);
-  assert.match(h, /<meta property="article:modified_time" content="2026-12-06">/);
-  assert.match(h, /Updated <time datetime="2026-12-06">6 December 2026<\/time>/);
-  assert.ok(readFileSync('dist/sitemap.xml', 'utf8').includes('<loc>https://simracingmatch.com/blog/load-cell-pedals/</loc><lastmod>2026-12-06</lastmod>'));
+  assert.match(h, /"dateModified":"2026-12-08"/);
+  assert.match(h, /<meta property="article:modified_time" content="2026-12-08">/);
+  assert.match(h, /Updated <time datetime="2026-12-08">8 December 2026<\/time>/);
+  assert.ok(readFileSync('dist/sitemap.xml', 'utf8').includes('<loc>https://simracingmatch.com/blog/load-cell-pedals/</loc><lastmod>2026-12-08</lastmod>'));
 });
 test('/blog/: JSON-LD dateModified = lastmod = zichtbare Updated-regel (SEO 23-11)', () => {
   const b = readFileSync('dist/blog/index.html', 'utf8');
