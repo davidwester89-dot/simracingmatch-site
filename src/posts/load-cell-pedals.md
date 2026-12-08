@@ -3,7 +3,7 @@ slug: load-cell-pedals
 title: "Load cell pedals 2026: worth it? Sets and prices compared"
 description: "Which load cell pedals fit your wheel base, console and budget? Sets from Fanatec, Logitech G, Moza and more: brake force, PS5/Xbox/PC and price."
 datePublished: 2026-11-05
-dateModified: 2026-12-06
+dateModified: 2026-12-08
 updatedLine: true
 keyword: load cell pedals
 ---
@@ -66,7 +66,7 @@ Fanatec warns that the ClubSport Pedals V3 will "not work on consoles using the 
 
 ## Hydraulic and active pedals: the step after load cell
 
-Above load cell sit hydraulic and active pedals. Asetek's Invicta pedals use the "T.H.O.R.P. II hydraulic brake system". Active pedals add a motor: Moza's mBooster Active Pedal (€899.00) has "realistic dynamic force feedback", and the Simucube ActivePedal Pro (€1,682.40, one pedal) delivers "1100 N (110 kg) of force feedback".
+Above load cell sit hydraulic and active pedals. Asetek's Invicta pedals use the "T.H.O.R.P. II hydraulic brake system". How Invicta compares to Forte and La Prima is in [Asetek La Prima vs Forte vs Invicta](/blog/asetek-la-prima-vs-forte-vs-invicta/). Active pedals add a motor: Moza's mBooster Active Pedal (€899.00) has "realistic dynamic force feedback", and the Simucube ActivePedal Pro (€1,682.40, one pedal) delivers "1100 N (110 kg) of force feedback".
 
 ## Which set fits you?
 

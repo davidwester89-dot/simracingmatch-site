@@ -35,7 +35,7 @@ export function renderMarkdown(md, { afterH2, matchLive = MATCH_LIVE } = {}) {
     .replace(/\{\{knop:([^;}]+);([^}]+)\}\}/g, (m, label, href) => { // partner button in a table row (Dave 3-12): only approved partner links
       const h = href.replace(/&amp;/g, '&');
       // Asetek (GoAffPro, B programme): a product deep link with ?aff=SIMRACINGMATCH also gets a table button (Dave 3-12).
-      const vendor = partnerVendor(h) || (/^https:\/\/www\.asetek\.com\/simsports\/product\/[a-z0-9-]+\/\?aff=SIMRACINGMATCH$/.test(h) ? 'asetek' : '');
+      const vendor = partnerVendor(h) || (/^https:\/\/www\.asetek\.com\/simsports\/(?:product|product-category)\/[a-z0-9-]+\/\?aff=SIMRACINGMATCH$/.test(h) ? 'asetek' : '');
       if (!vendor) throw new Error(`{{knop}} needs an approved partner link: ${h}`);
       return knop(href, 'blog_table', { partner: true, label, vendor, cls: 'btn' });
     });
