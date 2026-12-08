@@ -260,7 +260,7 @@ test('Asetek B: reflink valt onder een bekend affiliate-netwerk (GoAffPro, PM 18
 test('Asetek B: exact 7 links op 3 bestaande pagina\'s, nergens anders (ook niet op de cockpit-blog uit c88ca08)', () => {
   build();
   // Home: Asetek-kaart met knop in 'Best pick per situation' (Dave 3-12-2026: alleen Official Partners), geen B-tekstlink.
-  const VERWACHT = { 'index.html': 0, 'blog/simracing-expo-2026-announcements/index.html': 3, 'wheel-bases/compare/index.html': 2, 'wheel-bases/how-much-torque/index.html': 2, 'blog/best-direct-drive-wheel-base-under-500/index.html': 0 /* 3-12: alleen tabelknop (deeplink Initium), geen B-tekstlink */, 'blog/gifts-for-sim-racers/index.html': 0 /* 5-12 kerstcadeaugids: alleen tabelknoppen (Initium, DD10) */, 'rig-configurator/index.html': 0 /* 6-12 rig-configurator: alleen knoppen per onderdeel */ };
+  const VERWACHT = { 'index.html': 0, 'blog/asetek-la-prima-vs-forte-vs-invicta/index.html': 0 /* 8-12 partnerblog: alleen knoppen (productpagina's + pedalencategorie) */, 'blog/simracing-expo-2026-announcements/index.html': 3, 'wheel-bases/compare/index.html': 2, 'wheel-bases/how-much-torque/index.html': 2, 'blog/best-direct-drive-wheel-base-under-500/index.html': 0 /* 3-12: alleen tabelknop (deeplink Initium), geen B-tekstlink */, 'blog/gifts-for-sim-racers/index.html': 0 /* 5-12 kerstcadeaugids: alleen tabelknoppen (Initium, DD10) */, 'rig-configurator/index.html': 0 /* 6-12 rig-configurator: alleen knoppen per onderdeel */ };
   const echt = {};
   for (const f of walk('dist')) {
     const n = (readFileSync(f, 'utf8').match(/asetek\.com\/simsports\/(product\/[a-z0-9-]+\/)?\?aff=|data-vendor="asetek"[^>]*data-pos="mid"/g) || []).length;
