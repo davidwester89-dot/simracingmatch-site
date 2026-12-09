@@ -66,7 +66,8 @@ export const home = {
   schema: [{ '@context': 'https://schema.org', '@type': 'WebPage', url: SITE.domain + '/', dateModified: HOME_DATE }, faqSchema(homeFaq)],
   // hreflangNl left empty until /nl/ exists
   hreflangNl: '',
-  body: `<section class="hero">
+  body: `<a class="xmas-strip" href="/blog/gifts-for-sim-racers/" data-tot="2026-12-25" data-cta="xmas_home" style="display:block;background:var(--brand);color:#fff;text-align:center;font-weight:700;padding:12px 16px;margin:12px 0 0;border-radius:12px;text-decoration:none;line-height:1.35">🎄 Gifts for sim racers: the best picks by budget <span aria-hidden="true">→</span></a>
+<section class="hero">
 <div>
 <p class="hero-brand">Simracing<span class="wm-match">match</span>.com</p>
 <h1>Find the sim racing setup that <em>fits you</em></h1>

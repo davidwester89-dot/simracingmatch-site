@@ -281,3 +281,11 @@ if (consent.enabled) {
     }
   } catch (err) {}
 })();
+
+// Seasonal blocks (e.g. the Christmas gift-guide strip on the home page): an element with data-tot="YYYY-MM-DD" removes itself from that date.
+(function () {
+  try {
+    var nu = new Date(), els = document.querySelectorAll("[data-tot]");
+    for (var i = 0; i < els.length; i++) { var t = new Date(els[i].getAttribute("data-tot") + "T00:00:00"); if (!isNaN(t) && nu >= t) els[i].parentNode.removeChild(els[i]); }
+  } catch (e) {}
+})();
