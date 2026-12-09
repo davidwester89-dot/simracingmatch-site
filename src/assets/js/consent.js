@@ -181,3 +181,103 @@ if (consent.enabled) {
   }));
   document.addEventListener('sm:quiz-start', (e) => track('quiz_start', { page: location.pathname, cta_type: (e.detail && e.detail.cta_type) || 'match_form' }));
 }
+
+// Exit-intent (Matchcheck, 9-12-2026): wie de pagina wil verlaten, ziet nog één keer de belangrijkste partnerknop of offertestap van deze pagina.
+// Cookieloos: alleen sessionStorage "kt_exit" (max. 1x per tabblad-sessie). Desktop: muis naar de bovenrand. Mobiel: snel terugscrollen.
+// De knop is een kopie van de eerste partner-/offerteknop op de pagina met data-pos="exit"; de bestaande klikteller (ktKlik) telt hem zo mee.
+(function () {
+  try {
+    var K = "kt_exit", d = document, w = window;
+    var ss = null; try { ss = w.sessionStorage; } catch (e) {}
+    if (!ss || ss.getItem(K) || !d.querySelector) return;
+    if (/\/(offerte|contact|privacy|disclaimer|bedankt|over|over-ons|over-matchcheck|404)(\/|\.html|$)/.test(location.pathname)) return;
+    var en = /^en/i.test(d.documentElement.lang || "");
+    var start = Date.now(), toon;
+
+    function kandidaat() {
+      var root = d.querySelector("main") || d.body, lijst = root.querySelectorAll('a[data-vendor], a[data-lead], a[rel~="sponsored"]');
+      var reserve = null;
+      for (var i = 0; i < lijst.length; i++) {
+        var a = lijst[i];
+        if (a.closest("nav, header, footer, #consent, .kt-exit, .src-h, .sources, details:not([open])")) continue;
+        if ((a.textContent || "").replace(/\s+/g, " ").trim().length < 4) continue;
+        if (!a.offsetParent && a.getClientRects().length === 0) continue;
+        var bgc = w.getComputedStyle(a).backgroundColor;
+        if (bgc && bgc !== "transparent" && !/rgba\(.*,\s*0\)$/.test(bgc)) return a; // knop met eigen kleur gaat voor
+        if (!reserve) reserve = a;
+      }
+      return reserve;
+    }
+    function bannerOpen() {
+      var c = d.getElementById("consent");
+      var g = d.getElementById("cookie-banner");
+      return (c && !c.hidden) || (g && !g.hidden && g.getClientRects().length > 0) || d.documentElement.classList.contains("gf-consent-needed");
+    }
+    function sluit(el) {
+      el.classList.remove("kt-exit--in");
+      setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 250);
+    }
+    toon = function () {
+      if (ss.getItem(K) || bannerOpen()) return;
+      var a = kandidaat();
+      if (!a) return;
+      ss.setItem(K, "1");
+      var st = w.getComputedStyle(a), bg = st.backgroundColor, kl = st.color;
+      if (!bg || bg === "transparent" || /rgba\(.*,\s*0\)$/.test(bg)) { bg = kl; kl = "#fff"; }
+      var css = d.createElement("style");
+      css.textContent = ".kt-exit{position:fixed;right:20px;bottom:20px;z-index:2147483000;max-width:360px;width:calc(100% - 40px);box-sizing:border-box;background:#fff;color:#1a1a1a;border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.22);border:1px solid rgba(128,128,128,.28);padding:18px 18px 16px;font:inherit;transform:translateY(24px);opacity:0;transition:transform .25s ease,opacity .25s ease}" +
+        ".kt-exit--in{transform:none;opacity:1}.kt-exit__kop{margin:0 28px 12px 0;font-weight:700;font-size:1.05rem;line-height:1.3}" +
+        ".kt-exit__x{position:absolute;top:8px;right:8px;width:32px;height:32px;border:0;background:none;color:#555;font-size:22px;line-height:1;cursor:pointer;border-radius:50%}.kt-exit__x:hover{background:#f0f0f0}" +
+        ".kt-exit a.kt-exit__knop{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;box-sizing:border-box;padding:12px 16px;border-radius:10px;font-weight:700;text-decoration:none;text-align:center;line-height:1.25}" +
+        ".kt-exit a.kt-exit__knop img{width:20px;height:20px;object-fit:contain;flex:none;margin:0}" +
+        "@media (max-width:640px){.kt-exit{right:10px;left:10px;bottom:10px;width:auto;max-width:none}}" +
+        "@media (prefers-reduced-motion:reduce){.kt-exit{transition:none}}";
+      d.head.appendChild(css);
+      var box = d.createElement("div");
+      box.className = "kt-exit";
+      var bs = w.getComputedStyle(d.body), bb = bs.backgroundColor;
+      if (bb && bb !== "transparent" && !/rgba\(.*,\s*0\)$/.test(bb)) { box.style.background = bb; box.style.color = bs.color; }
+      box.setAttribute("role", "dialog");
+      box.setAttribute("aria-label", en ? "Before you go" : "Voordat je gaat");
+      var kop = d.createElement("p");
+      kop.className = "kt-exit__kop";
+      kop.textContent = en ? "Before you go" : "Voordat je gaat";
+      var x = d.createElement("button");
+      x.type = "button"; x.className = "kt-exit__x"; x.setAttribute("aria-label", en ? "Close" : "Sluiten"); x.textContent = "×";
+      var k = a.cloneNode(true);
+      k.removeAttribute("id"); k.removeAttribute("data-ecta-pos");
+      k.className = "kt-exit__knop";
+      k.setAttribute("data-pos", "exit");
+      k.style.background = bg; k.style.color = kl; if (parseFloat(st.borderRadius) > 0) k.style.borderRadius = st.borderRadius;
+      box.appendChild(x); box.appendChild(kop); box.appendChild(k);
+      d.body.appendChild(box);
+      requestAnimationFrame(function () { requestAnimationFrame(function () { box.classList.add("kt-exit--in"); }); });
+      x.addEventListener("click", function () { sluit(box); });
+      k.addEventListener("click", function () { setTimeout(function () { sluit(box); }, 50); });
+      d.addEventListener("keydown", function (e) { if (e.key === "Escape") sluit(box); });
+    };
+
+    // Wie al op een partner- of offerteknop klikte, krijgt niets meer te zien.
+    d.addEventListener("click", function (e) {
+      var t = e.target && e.target.closest && e.target.closest('a[data-vendor], a[data-lead], a[rel~="sponsored"]');
+      if (t) { try { ss.setItem(K, "1"); } catch (err) {} }
+    }, true);
+
+    var fijn = w.matchMedia && w.matchMedia("(pointer: fine)").matches;
+    if (fijn) {
+      d.addEventListener("mouseout", function (e) {
+        if (e.relatedTarget || e.clientY > 8 || Date.now() - start < 6000) return;
+        toon();
+      });
+    } else {
+      var maxY = 0, vorigY = w.scrollY || 0, vorigT = Date.now();
+      w.addEventListener("scroll", function () {
+        var y = w.scrollY || 0, t = Date.now(), vh = w.innerHeight || 700;
+        if (y > maxY) maxY = y;
+        var dt = t - vorigT;
+        if (dt > 0 && dt < 400 && vorigY - y > 0.25 * vh && maxY > 1.5 * vh && y > 300 && t - start > 10000) toon();
+        if (dt >= 300) { vorigY = y; vorigT = t; }
+      }, { passive: true });
+    }
+  } catch (err) {}
+})();
