@@ -83,6 +83,17 @@ export const POST_IMAGES = {
     sections: {},
     noPhoto: ['Quick comparison table', 'Frame and build', 'Mounting: front mount, wheel deck, pedal plate', 'Price (sim-lab.eu, euro)', 'Which bases and pedals fit', 'Which one fits you'],
   },
+  'sim-lab-cockpit-comparison': {
+    hero: img({
+      file: 'sim-lab-p1x-pro-cockpit',
+      alt: 'Sim-Lab P1X Pro cockpit with a blue bucket seat, steering wheel and curved monitor on the monitor stand',
+      caption: 'The Sim-Lab P1X Pro, one of four Sim-Lab profile cockpits.',
+      author: 'Sim-Lab', licence: 'Press image', site: 'Sim-Lab',
+      source: 'https://sim-lab.eu/products/p1x-pro-sim-racing-cockpit', // 3-12-2026 (Dave): official Sim-Lab product photo, widened to 3:2 with extended dark backdrop
+    }),
+    sections: {},
+    noPhoto: ['All four Sim-Lab cockpits at a glance', 'What is the cheapest Sim-Lab cockpit?', 'GT1 Pro or P1X Pro: is the extra €140 worth it?', 'P1X Pro or P1X Ultimate?', 'Which Sim-Lab cockpit fits you?'],
+  },
   'sim-racing-cockpit-guide': {
     hero: img({
       file: 'sim-lab-p1x-pro-cockpit',
