@@ -202,6 +202,7 @@ test('Asetek B: alleen bestaande woorden; build byte-gelijk aan de stand vóór 
   const b = basis(); if (!b) { t.skip(`${PRE_B} niet in deze clone`); return; }
   let metB = 0;
   for (const f of walk('dist')) {
+    if (f === join('dist', 'favicon.ico')) continue; // favicon.ico erbij 13-12
     if (f === join('dist', 'contact', 'index.html') || AUTEUR_DIST.has(f)) continue; // auteursnamen 6-12: eigen bodywijziging (datumlift)
     if (DR_0212.has(f) || f === WK48 || SIMLAB_0212.has(f) || G3_0212.has(f) || AMAZON_0212.has(f) || RAZER_0312.has(f) || WALL_JS.test(f) || FOTO.test(f)) continue;
     const o = join(b, 'dist', relative('dist', f));
