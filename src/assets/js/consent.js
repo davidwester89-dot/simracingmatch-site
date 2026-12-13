@@ -158,6 +158,81 @@ if (consent.enabled) {
       fetch("https://klikteller.matchteller.workers.dev/", { method: "POST", body: body, keepalive: true, credentials: "omit", mode: "no-cors", headers: { "Content-Type": "text/plain" } }).catch(function () {});
     } catch (err) {}
   }
+  // Gedragsmeting (13-12-2026): waarop bezoekers klikken (alle links en knoppen) en hoe lang en hoe ver ze actief lezen.
+  // Geen cookies, geen IP, geen persoonsgegevens: alleen een willekeurige code per tabblad (sessionStorage kt_sid), pagina,
+  // bron, apparaattype, scrolldiepte en actieve seconden (tabblad zichtbaar en in de laatste 30 s bewogen, gescrold of getikt).
+  // Eigen bezoeken: open eenmalig ?intern=1 of ?eigen=1 (uit: =0); die tellen als test en nooit mee.
+  (function ktGedrag(site, bron) {
+    try {
+      if (typeof fetch !== "function" || !document.addEventListener) return;
+      var KT = "https://klikteller.matchteller.workers.dev/stap", ss = null, ls = null;
+      try { ss = window.sessionStorage; } catch (e) {}
+      try { ls = window.localStorage; } catch (e) {}
+      var get = function (st, k) { try { return st ? st.getItem(k) : null; } catch (e) { return null; } };
+      var put = function (st, k, v) { try { if (st) { if (v === null) st.removeItem(k); else st.setItem(k, v); } } catch (e) {} };
+      var q = new URLSearchParams(location.search);
+      if (q.get("eigen") === "1" || q.get("intern") === "1") put(ls, "kt_eigen", "1");
+      if (q.get("eigen") === "0" || q.get("intern") === "0") put(ls, "kt_eigen", null);
+      var eigen = get(ls, "kt_eigen") === "1" || get(ls, "bm_intern") === "1";
+      var sid = get(ss, "kt_sid");
+      if (!sid || !/^[0-9a-f]{12}$/.test(sid)) { sid = ""; for (var i = 0; i < 12; i++) sid += "0123456789abcdef"[Math.floor(Math.random() * 16)]; put(ss, "kt_sid", sid); }
+      var w = window.innerWidth || 1200, grof = window.matchMedia && matchMedia("(pointer: coarse)").matches;
+      var app = w < 768 ? "mobiel" : (grof && w < 1280 ? "tablet" : "desktop");
+      var maxSc = 0, sec = 0, act = Date.now(), verstuurd = -1;
+      var pos = function () {
+        var d = document.documentElement, hgt = Math.max(d.scrollHeight - window.innerHeight, 1);
+        if (d.scrollHeight <= window.innerHeight * 1.05) return 100;
+        return Math.min(100, Math.max(0, Math.round((window.scrollY || d.scrollTop || 0) / hgt * 100)));
+      };
+      var meet = function () { var p = pos(); if (p > maxSc) maxSc = p; };
+      var stuur = function (st, x, sc) {
+        try {
+          var b = { s: site, i: sid, st: st, p: location.pathname, b: bron, d: app, x: x || "", sc: sc, sec: Math.round(sec) };
+          if (eigen) b.e = 1;
+          if (navigator.webdriver) b.w = 1;
+          fetch(KT, { method: "POST", body: JSON.stringify(b), keepalive: true, credentials: "omit", mode: "no-cors", headers: { "Content-Type": "text/plain" } }).catch(function () {});
+        } catch (e) {}
+      };
+      var bezig = function () { act = Date.now(); };
+      ["scroll", "mousemove", "keydown", "touchstart", "pointerdown", "wheel"].forEach(function (t) { window.addEventListener(t, bezig, { passive: true }); });
+      window.addEventListener("scroll", meet, { passive: true });
+      setInterval(function () { if (document.visibilityState === "visible" && Date.now() - act < 30000) sec += 1; }, 1000);
+      var verlaat = function () { meet(); var s = Math.round(sec); if (s === verstuurd) return; verstuurd = s; stuur("leest", "", maxSc); };
+      document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") verlaat(); else bezig(); });
+      window.addEventListener("pagehide", verlaat);
+      stuur("bekeken", "", null);
+      setTimeout(meet, 1500);
+      var slug = function (v, max) {
+        v = String(v || "").toLowerCase();
+        if (v.normalize) v = v.normalize("NFD").replace(/[̀-ͯ]/g, "");
+        return v.replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, max);
+      };
+      document.addEventListener("click", function (e) {
+        try {
+          var el = e.target && e.target.closest ? e.target.closest("a, button, summary, [role=button], input[type=submit], input[type=button]") : null;
+          if (!el) return;
+          var img = el.querySelector && el.querySelector("img[alt]");
+          var tekst = slug(el.getAttribute("aria-label") || (el.textContent || "").trim() || el.value || el.getAttribute("title") || (img && img.alt) || el.id, 40) || "zonder-tekst";
+          var href = el.tagName === "A" ? (el.getAttribute("href") || "") : "", soort = "knop", doel = "";
+          if (el.getAttribute("data-vendor") || el.getAttribute("data-lead") || /\bsponsored\b/.test(el.getAttribute("rel") || "")) soort = "partner";
+          if (/^tel:/i.test(href)) soort = "bel";
+          else if (/^mailto:/i.test(href)) soort = "mail";
+          else if (href.charAt(0) === "#") { if (soort !== "partner") soort = "anker"; doel = href.slice(1); }
+          else if (href && !/^javascript:/i.test(href)) {
+            var u = new URL(href, location.href);
+            if (soort === "partner") u.searchParams.forEach(function (v) { if (/^https?:\/\//.test(v)) { try { u = new URL(v); } catch (er) {} } });
+            var h = u.hostname.replace(/^www\./, "");
+            if (h === location.hostname.replace(/^www\./, "")) { if (soort !== "partner") soort = "intern"; doel = u.pathname + (u.hash || ""); }
+            else { if (soort !== "partner") soort = "extern"; doel = h + u.pathname; }
+          }
+          var zone = el.closest("[class*=consent]:not(html):not(body), [id*=consent], [class*=cookie]:not(html):not(body), [id*=cookie]") ? "cookie"
+            : el.closest("header, nav") ? "menu" : el.closest("footer") ? "footer" : "inhoud";
+          meet();
+          stuur("klik-" + soort, zone + "__" + tekst + "__" + doel.replace(/[^\w\-./]/g, "").slice(0, 70), pos());
+        } catch (er) {}
+      }, true);
+    } catch (err) {}
+  })("srm", ktBron);
   document.addEventListener('click', (e) => {
     const t = e.target.closest('[data-consent-open], a[data-vendor], a[data-cta], a[data-quiz], [data-quiz]');
     if (!t) return;

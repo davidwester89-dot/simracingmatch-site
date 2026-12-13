@@ -2,7 +2,7 @@
 // Only established facts: cookie lifetime from consent.js (cookie_expires), GA4 retention from the property setting.
 // "Who is responsible?" is deliberately NOT here: that follows the business-registration decision.
 export const PRIVACY_UPDATED = '3 December 2026';
-export const PRIVACY_UPDATED_ISO = '2026-12-03';
+export const PRIVACY_UPDATED_ISO = '2026-12-13';
 
 const NETWORKS = [
   { re: /(^|\.)sjv\.io$|(^|\.)pxf\.io$|impact\.com$/, name: 'Impact', privacy: 'https://impact.com/privacy-policy/' },
@@ -40,7 +40,7 @@ export function partnerNetwork(siteName, partnerUrls) {
 export function legalBasis() {
   return `<h2>Legal basis</h2><ul>
 <li><strong>Analytics (Google Analytics):</strong> only with your consent (Article 6(1)(a) GDPR). Placing the cookies also requires your consent under the Dutch Telecommunications Act (Article 11.7a).</li>
-<li><strong>Click counter:</strong> when you click a link to a retailer, we count that click anonymously: only the date, the page and the retailer. No cookies, no IP address or other identifier, so no consent is needed. Basis: legitimate interest (Article 6(1)(f) GDPR), namely knowing which comparisons actually help visitors. The count runs via Cloudflare. Cloudflare technically sees your IP address to handle the request, but we do not receive or store it.</li>
+<li><strong>Click and reading counter:</strong> we measure anonymously which pages are viewed, which links and buttons are clicked, how far people scroll and how many seconds they actively read: only the date, the page, the text and target of the link or button, the type of source (for example Google), the type of device and a random code that exists only in this browser tab (sessionStorage) and disappears when you close it. No cookies, no name and no IP address, so no consent is needed. We keep this for at most 13 months. Basis: legitimate interest (Article 6(1)(f) GDPR), namely knowing which comparisons actually help visitors. The count runs via Cloudflare. Cloudflare technically sees your IP address to handle the request, but we do not receive or store it.</li>
 <li><strong>Email to us:</strong> we use your message and email address to answer your question. This is our legitimate interest (Article 6(1)(f) GDPR).</li>
 <li><strong>Hosting:</strong> technical data such as your IP address is needed to deliver the site securely. This is also legitimate interest (Article 6(1)(f) GDPR).</li></ul>`;
 }
