@@ -8,6 +8,7 @@ import { knop, impactDeep, PARTNERLINKS, amazonUrl } from './lib/partnerlinks.js
 import { PTAG, BASES } from './wheelbases.mjs';
 
 export const RIG_DATE = '2026-12-06';
+export const RIG_UPD = '2026-12-14'; // 14-12 taalronde: PXN V10-spec verduidelijkt (bodywijziging, L7). Prijsdatum blijft RIG_DATE.
 export const RIG_PATH = '/rig-configurator/';
 
 const pxn = (h) => impactDeep(PARTNERLINKS.pxn, `https://eu.e-pxn.com/products/${h}`);
@@ -222,11 +223,11 @@ export const rigConfigurator = {
   h1: 'Sim racing rig configurator',
   crumb: 'Rig configurator',
   og: 'home',
-  lastmod: RIG_DATE,
+  lastmod: RIG_UPD,
   scripts: ['/js/rig-config.js'],
   description: 'Build your sim racing rig: pick a wheel base, wheel, pedals, cockpit and extras, see the total price and go straight to each part in the official store.',
   schema: [
-    { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Sim racing rig configurator', url: SITE.domain + RIG_PATH, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' }, dateModified: RIG_DATE },
+    { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Sim racing rig configurator', url: SITE.domain + RIG_PATH, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' }, dateModified: RIG_UPD },
     faqSchema,
   ],
   hreflangNl: '',
@@ -281,5 +282,5 @@ ${STEPS.map((st, k) => [st, k]).filter(([st]) => EXTRAS.includes(st.id)).map(([s
 
 <h2>FAQ</h2>${FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${a}</p></details>`).join('')}
 <section class="cta-band"><div><h2>Not sure where to start?</h2><p>Answer five questions and see which wheel bases fit your platform, budget and space.</p></div><a class="btn lg" href="/#setup-match" data-cta="rig_band" data-quiz="start">Find your setup</a></section>
-<p class="muted">Updated <time datetime="${RIG_DATE}">${fmtDate(RIG_DATE)}</time> · By ${AUTEUR}</p>`,
+<p class="muted">Updated <time datetime="${RIG_UPD}">${fmtDate(RIG_UPD)}</time> · By ${AUTEUR}</p>`,
 };
