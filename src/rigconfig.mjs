@@ -39,7 +39,7 @@ const SHOP = {
 // incl: parts a bundle already contains. eur / usd: price on the check date. amazon: no price shown.
 export const STEPS = [
   { id: 'base', n: 'Wheel base', req: true, hint: 'The motor that drives the wheel. A bundle also brings the wheel and pedals.', items: [
-    { id: 'pxn-v10', v: 45245674193103, name: 'PXN V10 Pro Bundle', shop: 'pxn', url: pxn('pxn-v10-pro-bundle'), eur: 249.00, plat: ['pc', 'xbox'], incl: ['wheel', 'pedals'], spec: '3.2 Nm direct drive base, 270 mm wheel and magnetic pedals in one box. PC, PS4 and Xbox.' },
+    { id: 'pxn-v10', v: 45245674193103, name: 'PXN V10 Pro Bundle', shop: 'pxn', url: pxn('pxn-v10-pro-bundle'), eur: 249.00, plat: ['pc', 'xbox'], incl: ['wheel', 'pedals'], spec: '3.2 Nm direct drive base, 270 mm wheel and magnetic pedals in one box. PC, Xbox and PS4, not PS5.' },
     { id: 'pxn-vd6', v: 44434374033615, name: 'PXN VD6', shop: 'pxn', url: pxn('pxn-vd6-wheel-base'), eur: 339.00, plat: ['pc'], qr: 'pxn', spec: '6 Nm direct drive base for PC. Wheel and pedals sold separately.' },
     { id: 'asetek-initium', name: 'Asetek Initium DD5.5', shop: 'asetek', url: asetek('initium-direct-drive-wheelbase-eu'), eur: 354.87, plat: ['pc'], qr: 'asetek', spec: '5.5 Nm direct drive base for PC, 8 Nm with the Boost Kit.' },
     { id: 'pxn-vd10', v: 44434329206991, name: 'PXN VD10', shop: 'pxn', url: pxn('pxn-vd10-wheel-base'), eur: 399.00, plat: ['pc'], qr: 'pxn', spec: '10 Nm constant, 12 Nm peak. PC.' },
