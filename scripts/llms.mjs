@@ -30,7 +30,7 @@ for (const u of urls) {
   if (!groups.has(key)) groups.set(key, []);
   groups.get(key).push(`- [${t.replace(/\s+[|·–—]\s+[^|·–—]*$/, '') || t}](${u})${d ? ': ' + d : ''}`);
 }
-if (!home) throw new Error('llms: geen homepage in sitemap');
+if (!home) { console.log('llms.txt: overgeslagen (preview of noindex-build zonder homepage)'); process.exit(0); }
 const name = home.site || home.t.split(/\s[|·–—]\s/).pop();
 const order = ['', ...[...groups.keys()].filter((k) => k && k !== 'over'), 'over'];
 let txt = `# ${name}\n\n> ${home.d}\n\nWebsite: ${home.u}\n`;
