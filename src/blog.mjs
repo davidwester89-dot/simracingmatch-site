@@ -8,6 +8,16 @@ import { POST_IMAGES, figure } from './post-images.mjs';
 import { amazonBlok } from './lib/partnerlinks.js';
 
 /** Reading time from the real word count (≈220 words per minute). */
+// FAQPage-schema uit de zichtbare "## FAQ"-sectie van een post (### vraag + antwoord). AEO, 17-12-2026.
+function faqFromMd(md) {
+  const m = md.match(/^##\s+(?:FAQ|Frequently asked questions)\s*$([\s\S]*?)(?=^##\s|(?![\s\S]))/mi);
+  if (!m) return null;
+  const items = [...m[1].matchAll(/^###\s+(.+?)\s*$([\s\S]*?)(?=^###\s|(?![\s\S]))/gm)]
+    .map(([, q, a]) => [q.trim(), a.replace(/\{\{[^}]*\}\}/g, '').replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[*_`]/g, '').replace(/\s+/g, ' ').trim()])
+    .filter(([q, a]) => q && a);
+  return items.length >= 2 ? { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) } : null;
+}
+
 export const readMin = (md) => Math.max(1, Math.round(md.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').split(/\s+/).filter((w) => w && !/^(\||-{3,})$/.test(w)).length / 220)); // table pipes/separators are not words
 
 const POSTS_DIR = join(dirname(fileURLToPath(import.meta.url)), 'posts');
@@ -106,7 +116,7 @@ export function blogPostPages(posts) {
         inLanguage: 'en',
         keywords: p.keyword || undefined,
         image: imgs?.hero ? SITE.domain + `/img/blog/${imgs.hero.file}.webp` : undefined,
-      }],
+      }, faqFromMd(p.body)].filter(Boolean),
       body: `<article class="article-body prose"><header class="article-head"><p class="meta"><span class="kicker">Blog</span><time datetime="${p.datePublished}">${fmtDate(p.datePublished)}</time>${p.dateModified !== p.datePublished || p.updatedLine === 'true' ? ` · Updated <time datetime="${p.dateModified}">${fmtDate(p.dateModified)}</time>` : ''} · ${readMin(p.body)} min read</p><h1>${esc(p.title.replace(/\s*\|\s*SimracingMatch\s*$/i, ''))}</h1>
 <p class="src author">By ${AUTEUR}</p></header>
 ${hero}${htmlA}
