@@ -3,7 +3,7 @@ slug: asetek-la-prima-vs-forte-vs-invicta
 title: "Asetek La Prima vs Forte vs Invicta: which pedals should you buy?"
 description: "Asetek La Prima, Forte or Invicta pedals? Prices, how each brake works, compatibility and which set fits your budget and rig."
 datePublished: 2026-12-08
-dateModified: 2026-12-08
+dateModified: 2026-12-18
 keyword: asetek forte vs invicta
 updatedLine: true
 ---
@@ -40,7 +40,7 @@ It is Asetek's bestseller and the set most sim racers end up with. Next to other
 
 ## Invicta: full hydraulic
 
-Invicta is fully hydraulic, with Asetek's patented T.H.O.R.P. II system. It is the closest to a real race car brake, and needs a very stiff rig. On a flexible cockpit or a wheel stand you lose most of the benefit. See the [sim racing cockpit guide](/blog/sim-racing-cockpit-guide/) for rigs that can take it.
+Invicta is fully hydraulic, with Asetek's patented T.H.O.R.P. II system. It is the closest to a real race car brake, and needs a very stiff rig. On a flexible cockpit or a wheel stand you lose most of the benefit. See the [sim racing cockpit guide](/blog/sim-racing-cockpit-guide/) for rigs that can take it, such as the [Sim-Lab P1X Pro](https://sim-lab.eu/en-nl/products/p1x-pro-sim-racing-cockpit?ref=SINRACINGMATCH){{ptag}}.
 
 Invicta costs almost €400 more than Forte. That money buys feel, not lap time: pick it if you race seriously or use the sim to train for real-life driving.
 
