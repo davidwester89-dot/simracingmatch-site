@@ -1,0 +1,188 @@
+// srm-prints: print-on-demand checkout for simracingmatch.com/prints/.
+// Flow: shop page → POST /checkout (order in D1 + Mollie payment) → customer pays → Mollie webhook
+// → Gelato order with our print-file URL → Gelato prints locally and ships to the customer. No manual step.
+//
+// GET  /print/<track>/<style>/<size>.pdf?d=&t=&c=   vector print file (PDF, 3 mm bleed) – Gelato downloads this
+// POST /checkout                                    { track, style, size, driver, laptime, car, address{...}, email }
+// POST /mollie/webhook                              id=tr_xxx
+// GET  /order/<id>                                  { status } for the thank-you page (no personal data)
+// cron (every 15 min)                               retries paid orders that did not reach Gelato yet
+//
+// Secrets: MOLLIE_KEY, GELATO_KEY. Vars: GELATO_UIDS (JSON size→productUid), GELATO_MODE ('order' | 'draft').
+// Binding: DB (D1 klikteller, table srm_print_order).
+import * as PDFLib from 'pdf-lib';
+import fontkit from '@pdf-lib/fontkit';
+import TRACKS from '../../../src/data/tracks.json';
+import { STYLES, SIZES, COUNTRIES, NEEDS_STATE, toPDF } from '../../../src/lib/poster.js';
+import BOLD from '../fonts/BarlowCondensed-Bold.ttf';
+import MEDIUM from '../fonts/BarlowCondensed-Medium.ttf';
+
+const SHOP = 'https://simracingmatch.com';
+const ORIGINS = new Set([SHOP, 'https://www.simracingmatch.com', 'https://davidwester89-dot.github.io']);
+const BY_ID = Object.fromEntries(TRACKS.map((t) => [t.id, t]));
+
+const json = (data, status = 200, origin) => new Response(JSON.stringify(data), {
+  status,
+  headers: { 'content-type': 'application/json', ...(origin ? { 'access-control-allow-origin': origin, vary: 'origin' } : {}) },
+});
+const str = (v, max) => String(v ?? '').replace(/[\u0000-\u001f\u007f<>]/g, '').trim().slice(0, max);
+const newId = () => [...crypto.getRandomValues(new Uint8Array(8))].map((b) => 'abcdefghjkmnpqrstuvwxyz23456789'[b % 31]).join('');
+
+function personal(q) {
+  return { driver: str(q.driver ?? q.d, 28), laptime: str(q.laptime ?? q.t, 12), car: str(q.car ?? q.c, 4) };
+}
+
+export function printUrl(base, o) {
+  const q = new URLSearchParams();
+  if (o.driver) q.set('d', o.driver);
+  if (o.laptime) q.set('t', o.laptime);
+  if (o.car) q.set('c', o.car);
+  const qs = q.toString();
+  return `${base}/print/${o.track}/${o.style}/${o.size}.pdf${qs ? '?' + qs : ''}`;
+}
+
+async function printFile(url) {
+  const m = url.pathname.match(/^\/print\/([a-z0-9-]+)\/([a-z]+)\/(\d+x\d+)\.pdf$/);
+  if (!m || !BY_ID[m[1]] || !STYLES[m[2]] || !SIZES[m[3]]) return new Response('Not found', { status: 404 });
+  const opts = { style: m[2], size: m[3], ...personal(Object.fromEntries(url.searchParams)) };
+  const bytes = await toPDF(BY_ID[m[1]], opts, { PDFLib, fontkit, fonts: { bold: new Uint8Array(BOLD), medium: new Uint8Array(MEDIUM) } });
+  return new Response(bytes, { headers: { 'content-type': 'application/pdf', 'cache-control': 'public, max-age=86400', 'content-disposition': `inline; filename="${m[1]}-${m[2]}-${m[3]}.pdf"` } });
+}
+
+async function mollie(env, path, body, idem) {
+  const r = await fetch('https://api.mollie.com/v2/' + path, {
+    method: body ? 'POST' : 'GET',
+    headers: { authorization: 'Bearer ' + env.MOLLIE_KEY, ...(body ? { 'content-type': 'application/json' } : {}), ...(idem ? { 'idempotency-key': idem } : {}) },
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(`mollie ${r.status} ${data.detail || ''}`);
+  return data;
+}
+
+async function checkout(req, env, origin) {
+  let b;
+  try { b = await req.json(); } catch { return json({ error: 'bad_json' }, 400, origin); }
+  const track = BY_ID[str(b.track, 40)];
+  const style = STYLES[b.style] ? b.style : null;
+  const size = SIZES[b.size] ? b.size : null;
+  const a = b.address || {};
+  const addr = {
+    firstName: str(a.firstName, 40), lastName: str(a.lastName, 40), addressLine1: str(a.addressLine1, 80), addressLine2: str(a.addressLine2, 80),
+    postCode: str(a.postCode, 12), city: str(a.city, 50), state: str(a.state, 30).toUpperCase(), country: str(a.country, 2).toUpperCase(),
+    email: str(b.email, 120).toLowerCase(),
+  };
+  const missing = [];
+  if (!track) missing.push('track');
+  if (!style) missing.push('style');
+  if (!size) missing.push('size');
+  for (const k of ['firstName', 'lastName', 'addressLine1', 'postCode', 'city']) if (!addr[k]) missing.push(k);
+  if (!COUNTRIES[addr.country]) missing.push('country');
+  if (NEEDS_STATE.has(addr.country) && !addr.state) missing.push('state');
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(addr.email)) missing.push('email');
+  if (missing.length) return json({ error: 'missing', fields: missing }, 422, origin);
+
+  const p = personal(b);
+  const id = newId();
+  const eur = SIZES[size].eur;
+  await env.DB.prepare(`INSERT INTO srm_print_order (id, created, status, track, style, size, driver, laptime, car, eur, address, email)
+    VALUES (?1, ?2, 'open', ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11)`)
+    .bind(id, new Date().toISOString(), track.id, style, size, p.driver, p.laptime, p.car, eur, JSON.stringify(addr), addr.email).run();
+  const self = new URL(req.url).origin;
+  const pay = await mollie(env, 'payments', {
+    amount: { currency: 'EUR', value: eur.toFixed(2) },
+    description: `SimracingMatch print ${track.title} ${SIZES[size].label} #${id}`,
+    redirectUrl: `${SHOP}/prints/thank-you/?order=${id}`,
+    cancelUrl: `${SHOP}/prints/${track.id}/`,
+    webhookUrl: `${self}/mollie/webhook`,
+    metadata: { order: id },
+    billingEmail: addr.email,
+  }, id);
+  await env.DB.prepare(`UPDATE srm_print_order SET mollie_id = ?2 WHERE id = ?1`).bind(id, pay.id).run();
+  return json({ id, url: pay._links.checkout.href }, 200, origin);
+}
+
+async function sendToGelato(env, o, self) {
+  if (!env.GELATO_KEY) return { ok: false, reason: 'no_key' };
+  const uids = JSON.parse(env.GELATO_UIDS || '{}');
+  if (!uids[o.size]) return { ok: false, reason: 'no_uid' };
+  const addr = JSON.parse(o.address);
+  const body = {
+    orderType: env.GELATO_MODE === 'order' ? 'order' : 'draft',
+    orderReferenceId: o.id,
+    customerReferenceId: o.email,
+    currency: 'EUR',
+    items: [{ itemReferenceId: o.id + '-1', productUid: uids[o.size], quantity: 1, files: [{ type: 'default', url: printUrl(self, o) }] }],
+    shippingAddress: {
+      firstName: addr.firstName, lastName: addr.lastName, addressLine1: addr.addressLine1, addressLine2: addr.addressLine2 || undefined,
+      city: addr.city, postCode: addr.postCode, state: addr.state || undefined, country: addr.country, email: addr.email,
+    },
+  };
+  const r = await fetch('https://order.gelatoapis.com/v4/orders', { method: 'POST', headers: { 'x-api-key': env.GELATO_KEY, 'content-type': 'application/json' }, body: JSON.stringify(body) });
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok) return { ok: false, reason: `gelato ${r.status} ${String(data.message || '').slice(0, 200)}` };
+  return { ok: true, gelatoId: data.id };
+}
+
+// Moves a paid order to Gelato exactly once (status guard 'paid' → 'sending').
+async function fulfil(env, id, self) {
+  const lock = await env.DB.prepare(`UPDATE srm_print_order SET status = 'sending' WHERE id = ?1 AND status = 'paid'`).bind(id).run();
+  if (!lock.meta.changes) return;
+  const o = await env.DB.prepare(`SELECT * FROM srm_print_order WHERE id = ?1`).bind(id).first();
+  let res;
+  try { res = await sendToGelato(env, o, self); } catch (e) { res = { ok: false, reason: String(e.message || e).slice(0, 200) }; }
+  if (res.ok) {
+    await env.DB.prepare(`UPDATE srm_print_order SET status = 'sent', gelato_id = ?2, sent = ?3, error = NULL WHERE id = ?1`).bind(id, res.gelatoId, new Date().toISOString()).run();
+  } else {
+    await env.DB.prepare(`UPDATE srm_print_order SET status = 'paid', error = ?2, tries = COALESCE(tries, 0) + 1 WHERE id = ?1`).bind(id, res.reason).run();
+  }
+}
+
+async function webhook(req, env) {
+  const form = await req.formData().catch(() => null);
+  const pid = form && String(form.get('id') || '');
+  if (!/^tr_[A-Za-z0-9]+$/.test(pid)) return new Response('ok');
+  const p = await mollie(env, 'payments/' + pid);
+  const id = p.metadata && p.metadata.order;
+  const o = id && await env.DB.prepare(`SELECT id, status, eur, mollie_id FROM srm_print_order WHERE id = ?1`).bind(id).first();
+  if (!o || o.mollie_id !== pid) return new Response('ok');
+  if (p.status === 'paid' && Number(p.amount.value) === Number(o.eur)) {
+    await env.DB.prepare(`UPDATE srm_print_order SET status = 'paid', paid = ?2 WHERE id = ?1 AND status = 'open'`).bind(id, p.paidAt || new Date().toISOString()).run();
+    await fulfil(env, id, new URL(req.url).origin);
+  } else if (['canceled', 'expired', 'failed'].includes(p.status)) {
+    await env.DB.prepare(`UPDATE srm_print_order SET status = ?2 WHERE id = ?1 AND status = 'open'`).bind(id, p.status).run();
+  }
+  return new Response('ok');
+}
+
+export default {
+  async fetch(req, env) {
+    const url = new URL(req.url);
+    const origin = ORIGINS.has(req.headers.get('origin')) ? req.headers.get('origin') : null;
+    try {
+      if (req.method === 'OPTIONS') {
+        return new Response(null, { status: 204, headers: { 'access-control-allow-origin': origin || SHOP, 'access-control-allow-methods': 'POST, GET', 'access-control-allow-headers': 'content-type', 'access-control-max-age': '86400', vary: 'origin' } });
+      }
+      if (req.method === 'GET' && url.pathname.startsWith('/print/')) return await printFile(url);
+      if (req.method === 'POST' && url.pathname === '/checkout') {
+        if (!origin) return json({ error: 'origin' }, 403);
+        return await checkout(req, env, origin);
+      }
+      if (req.method === 'POST' && url.pathname === '/mollie/webhook') return await webhook(req, env);
+      const m = url.pathname.match(/^\/order\/([a-z0-9]{8})$/);
+      if (req.method === 'GET' && m) {
+        const o = await env.DB.prepare(`SELECT status FROM srm_print_order WHERE id = ?1`).bind(m[1]).first();
+        const status = !o ? 'unknown' : ['paid', 'sending', 'sent'].includes(o.status) ? 'paid' : o.status;
+        return json({ status }, 200, origin || SHOP);
+      }
+      return new Response('Not found', { status: 404 });
+    } catch (e) {
+      console.error(e);
+      return json({ error: 'server' }, 500, origin);
+    }
+  },
+  async scheduled(_ev, env) {
+    const { results } = await env.DB.prepare(`SELECT id FROM srm_print_order WHERE status = 'paid' AND COALESCE(tries, 0) < 20 LIMIT 10`).all();
+    for (const r of results) await fulfil(env, r.id, env.SELF_URL || 'https://srm-prints.matchteller.workers.dev');
+  },
+};

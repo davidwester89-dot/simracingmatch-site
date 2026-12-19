@@ -13,6 +13,7 @@ test('on-page SEO: unique titles, meta 70-155, one H1, canonical, hreflang', () 
   const titles = new Map(); const descs = new Map();
   for (const f of files) {
     const s = readFileSync(f, 'utf8');
+    if (s.includes('<meta name="robots" content="noindex">')) continue; // e.g. /prints/thank-you/: no canonical, not in sitemap
     const url = 'https://simracingmatch.com/' + f.replace(/^dist\//, '').replace(/index\.html$/, '');
     const title = unesc(s.match(/<title>(.*?)<\/title>/)[1]);
     assert.ok(!titles.has(title), `dup title ${f}`); titles.set(title, f);

@@ -47,6 +47,7 @@ export const SVG = {
 const NAV = [
   ['/', 'Home'],
   ['/#setup-match', MATCH_CTA, 'nav-cta'],
+  ['/prints/', 'Track prints'],
   ['/blog/', 'Blog'],
   ['/contact/', 'Contact'],
 ];
@@ -111,7 +112,7 @@ export function layout(p) {
 <meta name="viewport" content="width=device-width,initial-scale=1">
 ${p.path === '/' ? "<meta name='impact-site-verification' value='35fa02aa-9ecb-4229-ae1e-7f5c562867eb'>" : ''}
 ${p.path === '/' ? '<meta name="e08923fead07e26" content="c805cc3c2262098e1a99fce841da04b0" />' : ''}
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'${boot ? ' ' + boot.hashes : ''}${G.script}; style-src 'self' 'unsafe-inline'; img-src 'self' data:${G.img}; font-src 'self'; connect-src 'self'${G.connect} https://klikteller.matchteller.workers.dev; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'${boot ? ' ' + boot.hashes : ''}${G.script}; style-src 'self' 'unsafe-inline'; img-src 'self' data:${G.img}; font-src 'self'; connect-src 'self'${G.connect} https://klikteller.matchteller.workers.dev https://srm-prints.matchteller.workers.dev; base-uri 'self'; form-action 'self'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>${esc(p.title)}</title>
 <meta name="description" content="${esc(p.description)}">
@@ -147,7 +148,7 @@ ${reportError(url)}
 <footer class="site"><div class="wrap">
 <div class="cols">
 <div><a class="logo" href="/">${LOGO}<span>${BRAND}</span></a><p class="muted">Honest help choosing a sim racing setup.</p></div>
-<div><p class="fh">Explore</p><ul><li><a href="/#setup-match" data-cta="footer_match" data-quiz="start">${MATCH_CTA}</a></li><li><a href="/wheel-bases/compare/">Compare wheel bases</a></li><li><a href="/blog/">Blog</a></li><li><a href="/contact/">Contact</a></li></ul></div>
+<div><p class="fh">Explore</p><ul><li><a href="/#setup-match" data-cta="footer_match" data-quiz="start">${MATCH_CTA}</a></li><li><a href="/wheel-bases/compare/">Compare wheel bases</a></li><li><a href="/prints/">Track prints</a></li><li><a href="/blog/">Blog</a></li><li><a href="/contact/">Contact</a></li></ul></div>
 <div><p class="fh">Legal</p><ul><li><a href="/privacy/">Privacy &amp; cookies</a></li>${GA_ID ? '<li><a href="/privacy/#cookies" data-consent-open>Cookie settings</a></li>' : ''}<li><a href="/disclaimer/">Disclaimer</a></li></ul></div>
 </div>
 ${networkFooter()}
