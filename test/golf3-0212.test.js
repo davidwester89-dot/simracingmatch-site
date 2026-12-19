@@ -31,5 +31,5 @@ test('Golf 3: direct antwoord, FAQPage = zichtbare tekst, CTA, datum 2-12', () =
     assert.ok(sm.includes(`<loc>https://simracingmatch.com${p}</loc><lastmod>${d}</lastmod>`), `${p}: sitemap`);
     assert.doesNotMatch(s, /aggregateRating|ratingValue/);
   }
-  assert.ok(sm.includes('<loc>https://simracingmatch.com/blog/</loc><lastmod>2026-12-13</lastmod>'), 'blog-hub volgt nieuwste post (Sim-Lab-cockpitvergelijking 13-12)');
+  assert.ok(sm.includes('<loc>https://simracingmatch.com/blog/</loc><lastmod>2026-12-19</lastmod>'), 'blog-hub volgt nieuwste post (Sim-Lab-cockpitvergelijking 13-12)');
 });

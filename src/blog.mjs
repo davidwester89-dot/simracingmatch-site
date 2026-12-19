@@ -59,7 +59,9 @@ export function loadPosts() {
 export function blogIndexPage(posts) {
   // Hub date: follows the hub's own body only (bodyOnlyHubs, l7.config). The cards show datePublished, so the newest
   // datePublished sets the visible Updated line and the sitemap lastmod; a later update of a post does not lift /blog/ (techronde 19-11).
-  const newest = posts.map((p) => p.datePublished).sort().at(-1);
+  // HUB_BODY: last change of the hub's own body (a card's read time changed: gift guide + track prints 19-12).
+  const HUB_BODY = '2026-12-19';
+  const newest = [...posts.map((p) => p.datePublished), ...(posts.length ? [HUB_BODY] : [])].sort().at(-1);
   const updated = newest ? `<p class="muted">Updated <time datetime="${newest}">${fmtDate(newest)}</time></p>` : '';
   const list = posts.length
     ? `<ul class="blog-list">${posts.map((p) => `<li><a class="card" href="/blog/${p.slug}/"><p class="meta"><time datetime="${p.datePublished}">${fmtDate(p.datePublished)}</time> · ${readMin(p.body)} min read</p><h2>${esc(p.title)}</h2><p class="muted">${esc(p.description)}</p><span class="more">Read article <span aria-hidden="true">→</span></span></a></li>`).join('')}</ul>`
