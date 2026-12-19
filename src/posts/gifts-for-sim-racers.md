@@ -3,7 +3,7 @@ slug: gifts-for-sim-racers
 title: "Gifts for sim racers 2026: the best picks by budget"
 description: "Christmas gifts for sim racers in four budgets: headsets, shifters and button boxes under €150, a wheel set under €300, direct drive and rigs above."
 datePublished: 2026-12-05
-dateModified: 2026-12-06
+dateModified: 2026-12-19
 keyword: gifts for sim racers
 updatedLine: true
 ---
@@ -21,6 +21,7 @@ Below are our picks in four budgets, with prices from the makers' own stores, ch
 | Simsonn HS Pro shifter{{ptag}} {{knop:View at Simsonn;https://www.simsonn.com/products/simsonn-hs-pro-dual-mode-shifter?ref=SIMRACINGMATCH}} | €130.95 | Anyone with a wheel but no shifter |
 | PXN V10 Pro bundle{{ptag}} {{knop:View at PXN;https://pxnsimracing.sjv.io/7X6qgd?u=https%3A%2F%2Feu.e-pxn.com%2Fproducts%2Fpxn-v10-pro-bundle}} | €259.00 | Someone who still races on a controller |
 | PXN VD10{{ptag}} {{knop:View at PXN;https://pxnsimracing.sjv.io/7X6qgd?u=https%3A%2F%2Feu.e-pxn.com%2Fproducts%2Fpxn-vd10-wheel-base}} | €399.00 | A PC racer ready for direct drive |
+| [Track print of their favourite circuit](/prints/) | from €34.00 | Every sim racer, on any platform |
 | Sim-Lab GT1 Evo{{ptag}} {{knop:View at Sim-Lab;https://sim-lab.eu/en-nl/products/gt1-evo-sim-racing-cockpit?ref=SINRACINGMATCH}} | €379.00 | Anyone whose wheel is clamped to a desk |
 
 ## How do you pick a gift for a sim racer?
@@ -52,6 +53,10 @@ Small budget, big effect. These work with almost any setup.
 The **BlackShark V3 X HyperSpeed** is the safe choice: 2.4 GHz wireless, 270 g and up to 70 hours of battery. The **Kraken V4 X Sensa HD Haptics** turns engine and kerb sound into vibration in the earcups, a fun extra for someone who has everything. Our [Razer headset comparison](/blog/razer-headset-sim-racing/) covers all three Razer models.
 
 A shifter is the gift most wheel sets leave out. The **Simsonn HS Pro** switches between H-pattern and sequential and has a real notch going into each gear; the **HB Pro** handbrake is the rally and drift add-on. Our [Simsonn HS Pro vs SQ Pro](/blog/simsonn-hs-pro-vs-sq-pro/) comparison has the details.
+
+### A poster of their favourite circuit
+
+Our own [track prints](/prints/) are minimalist posters of 39 circuits, from [Spa-Francorchamps](/prints/spa-francorchamps/) and [Suzuka](/prints/suzuka/) to [Zandvoort](/prints/zandvoort/) and [Monza](/prints/monza/). You can add their driver name, personal best lap time and car number for free. Prices are €34, €49 and €69 for 30 × 40, 50 × 70 and 70 × 100 cm, including shipping. It works for every sim racer, whatever platform they race on. Each poster is printed to order, so allow about a week for delivery.
 
 The **Slim Racer** gives 12 real buttons for ignition, pit limiter, lights and wipers. The **A10 wheel stand** is steel, foldable and turns a sofa into a cockpit.
 
@@ -105,6 +110,7 @@ The **P1X Pro** has heavier profiles than the GT1 range and three wheel mount op
 
 - **Apex Sim Racing** is a US store that charges in US dollars and ships abroad. Outside the US, import VAT and duties can apply on delivery, so order first.
 - **Razer, PXN, Sim-Lab, Asetek, Simsonn and Teufel** sell from EU stores in euros incl. VAT.
+- **Track prints** are printed to order near the delivery address and take about a week.
 - **Rigs are big parcels.** A rig needs assembly, so it is the one gift you may want to give unboxed.
 
 Not sure what fits their setup? The match on the [home page](/#setup-match) asks five questions and points to a base, pedals and a rig. The [setup cost guide](/blog/sim-racing-setup-cost/) shows what a full rig costs, and our [rig configurator](/rig-configurator/) adds up a complete build part by part. For Dutch readers, Goodfellas Sim Racing has a [Christmas gift guide in Dutch](https://www.goodfellassimracing.nl/kerstcadeau-simracer.html).
