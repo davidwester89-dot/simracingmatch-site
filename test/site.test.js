@@ -116,7 +116,7 @@ test('build (production theme A): pages, sitemap, CNAME, English, tracking hooks
   for (const f of html) {
     const s = readFileSync(f, 'utf8');
     for (const r of verboden) assert.ok(!r.test(s), `${f} has ${r}`);
-    if (!f.endsWith('404.html') && !f.includes('/blog/index.html')) {
+    if (!f.endsWith('404.html') && !f.includes('/blog/index.html') && !s.includes('<meta name="robots" content="noindex">')) {
       assert.match(s, /<link rel="canonical" href="https:\/\/simracingmatch\.com\//);
     }
     const title = unesc(s.match(/<title>(.*?)<\/title>/)[1]);

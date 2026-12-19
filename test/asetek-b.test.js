@@ -183,6 +183,9 @@ const FOTO = /[\\/]img[\\/](blog|rig)[\\/]/; // rig: productfoto's rig-configura
 // Partners eerst (Dave 2-12): drie pagina's met bodywijziging overslaan; overal de nieuwe CSS (.ptag/.stores) en de footerzin
 // terugzetten, en in de sitemap de lastmod van die drie pagina's gelijk aan de basis.
 // XXL SEO/AEO-ronde 17-12-2026: robots.txt (AI-crawlers), nieuw llms.txt, FAQPage-schema in blogposts met zichtbare FAQ (alleen <head>).
+// Track prints 19-12: nieuwe shopbestanden en de sitebrede nav-/footerlink + CSP-bron tellen niet mee.
+const PRINTS_1912 = (f) => /^dist[\\/](prints[\\/]|img[\\/]prints[\\/]|og[\\/]prints|fonts[\\/](barlow|LICENSE-Barlow)|js[\\/](prints|lib[\\/]poster))/.test(f);
+const zonderPrints = (s) => s.replace('<li><a href="/prints/">Track prints</a></li>', '').replaceAll('<a href="/prints/">Track prints</a>', '').replaceAll('<a href="/prints/" aria-current="page">Track prints</a>', '').replace(' https://srm-prints.matchteller.workers.dev', '').replace(/\n<url><loc>https:\/\/simracingmatch\.com\/prints\/[^\n]*<\/url>/g, '');
 const AEO_1712 = (f) => f === join('dist', 'robots.txt') || f === join('dist', 'llms.txt');
 const zonderFaqLd = (s) => s.replace(/<script type="application\/ld\+json">\{"@context":"https:\/\/schema\.org","@type":"FAQPage"[\s\S]*?<\/script>\n?/, '');
 const DR_0212 = new Set(['dist/index.html', 'dist/js/q1.js', 'dist/wheel-bases/compare/index.html', 'dist/disclaimer/index.html']);
@@ -207,12 +210,12 @@ test('Asetek B: alleen bestaande woorden; build byte-gelijk aan de stand vóór 
   for (const f of walk('dist')) {
     if (f === join('dist', 'favicon.ico')) continue; // favicon.ico erbij 13-12
     if (f === join('dist', 'contact', 'index.html') || AUTEUR_DIST.has(f)) continue; // auteursnamen 6-12: eigen bodywijziging (datumlift)
-    if (AEO_1712(f)) continue;
+    if (AEO_1712(f) || PRINTS_1912(f)) continue;
     if (DR_0212.has(f) || f === WK48 || SIMLAB_0212.has(f) || G3_0212.has(f) || AMAZON_0212.has(f) || RAZER_0312.has(f) || WALL_JS.test(f) || FOTO.test(f)) continue;
     const o = join(b, 'dist', relative('dist', f));
     assert.ok(existsSync(o), `nieuw bestand ${f}`);
     const yRaw = readFileSync(o, 'utf8');
-    const x = Buffer.from(zonderDesign(f, zonderFoto(zonderCrop(oudeAuteur(/[\\/]blog[\\/]/.test(f) && !/FAQPage/.test(yRaw) ? zonderFaqLd(readFileSync(f, 'utf8')) : readFileSync(f, 'utf8'), f))), yRaw)), y = Buffer.from(zonderFoto(zonderCrop(zonderCredit(yRaw)))); // bronregel onder foto's weg (Dave 1-12-2026)
+    const x = Buffer.from(zonderPrints(zonderDesign(f, zonderFoto(zonderCrop(oudeAuteur(/[\\/]blog[\\/]/.test(f) && !/FAQPage/.test(yRaw) ? zonderFaqLd(readFileSync(f, 'utf8')) : readFileSync(f, 'utf8'), f))), yRaw))), y = Buffer.from(zonderFoto(zonderCrop(zonderCredit(yRaw)))); // bronregel onder foto's weg (Dave 1-12-2026)
     if (x.equals(y)) continue;
     const xs = stripNet(zonderWall(naB(f, x.toString('utf8')), y.toString('utf8')));
     if (xs === y.toString('utf8')) continue;

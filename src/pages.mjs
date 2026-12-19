@@ -5,6 +5,7 @@ import { CONSENT_KEY } from './lib/consent.js';
 import { PARTNERLINKS, B_PARTNERLINKS, PRODUCTLINKS, mozaEuProductExit, knop } from './lib/partnerlinks.js';
 import { loadPosts, blogIndexPage, blogPostPages } from './blog.mjs';
 import { rigConfigurator } from './rigconfig.mjs';
+import { printsPages } from './prints.mjs';
 import { wheelBasePages, MVF_DATE, BASES, WB_LOGOS, WB_CHECKED, MATCH_DATE, HOME_DATE, DR_DATE, PTAG, sortedBases, perNm } from './wheelbases.mjs';
 export { MATCH_DATE };
 /** Quiz data. `url` stays the editorial manufacturer page. `exit` is a neutral manufacturer href only; match-logic.js never reads it. */
@@ -229,5 +230,5 @@ export const notfound = {
 /** All pages for the build: home, legal, blog index, posts (if any), 404. */
 export function allPages() {
   const posts = loadPosts();
-  return [home, privacy, disclaimer, contact, rigConfigurator, ...wheelBasePages(), blogIndexPage(posts), ...blogPostPages(posts), notfound];
+  return [home, privacy, disclaimer, contact, rigConfigurator, ...wheelBasePages(), blogIndexPage(posts), ...blogPostPages(posts), ...printsPages(), notfound];
 }
