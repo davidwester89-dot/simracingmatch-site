@@ -3,7 +3,7 @@ slug: asetek-la-prima-vs-forte-vs-invicta
 title: "Asetek La Prima vs Forte vs Invicta: which pedals should you buy?"
 description: "Asetek La Prima, Forte or Invicta pedals? Prices, how each brake works, compatibility and which set fits your budget and rig."
 datePublished: 2026-12-08
-dateModified: 2026-12-18
+dateModified: 2026-12-19
 keyword: asetek forte vs invicta
 updatedLine: true
 ---
@@ -34,7 +34,7 @@ At €202.84 it is on sale for half its normal price, which makes it one of the 
 
 The Forte brake uses a load cell powered cylinder (Asetek calls it M.L.C.P.C.). You get the feel of a hydraulic brake without going full hydraulic: a progressive brake with a firm end, closer to a real race car. Asetek lists a maximum brake force of 180 kg at the pedal plate, so you can set it very stiff if your rig can take it.
 
-It is Asetek's bestseller and the set most sim racers end up with. Next to other sets in the same price range, see [load cell pedals](/blog/load-cell-pedals/).
+It is Asetek's bestseller and the set most sim racers end up with. To compare it with other sets in the same price range, see [load cell pedals](/blog/load-cell-pedals/).
 
 {{knop:Check Forte pedals;https://www.asetek.com/simsports/product/forte-sim-racing-pedals-brake-throttle/?aff=SIMRACINGMATCH}}{{ptag}}
 
@@ -70,7 +70,7 @@ Yes, the La Prima brake uses a load cell.
 
 ### Do Asetek pedals work on console?
 
-Asetek lists PC compatibility for all three sets. Check the product page before you buy for console.
+Asetek lists PC compatibility for all three sets. On console, check the product page before you buy.
 
 ### Is a clutch included?
 
