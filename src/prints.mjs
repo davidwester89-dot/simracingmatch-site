@@ -155,7 +155,7 @@ export const printsTerms = {
   description: 'Terms for ordering SimracingMatch track prints: prices, delivery, withdrawal, damage and contact.',
   body: `<article class="prose"><h1>Shop terms</h1>
 <p class="muted">Updated <time datetime="${PRINTS_DATE}">${fmtDate(PRINTS_DATE)}</time></p>
-<h2>Seller</h2><p>Track prints are sold by SimracingMatch, part of Matchcheck, the Netherlands. Email <a href="mailto:${SITE.email}">${SITE.email}</a>.<!--SELLER--></p>
+<h2>Seller</h2><p>Track prints are sold by Matchcheck (sole proprietorship, trading as SimracingMatch), Spoorstraat 17, 1815 BG Alkmaar, the Netherlands. Chamber of Commerce (KvK) 42213411. Email <a href="mailto:${SITE.email}">${SITE.email}</a>.</p>
 <h2>Prices and payment</h2><p>All prices are in euros and include VAT and shipping. You pay in advance through Mollie (iDEAL, card, Apple Pay, PayPal and other methods). Your order is final once the payment succeeds.</p>
 <h2>Production and delivery</h2><p>Each poster is printed to order by our print partner at a location close to the delivery address and shipped directly to you. Printing usually takes 2 to 4 working days; delivery time depends on the country. You receive a tracking link by email when it ships. We deliver to the countries listed in the checkout.</p>
 <h2>Right of withdrawal</h2><p>Posters <strong>without</strong> personalisation can be returned within 14 days after delivery without giving a reason. Tell us by email within those 14 days and send the poster back undamaged within 14 days after that; return shipping is at your own cost. We refund the purchase price within 14 days after we receive it.</p>
