@@ -21,12 +21,13 @@ const zichtbaar = (body, oud) => {
     .replace(`<span class="kicker">Wheel bases</span>${t(oud)}`, `<span class="kicker">Wheel bases</span>${t(TOPKNOP_UPD)}`)
     .replace(`Updated ${fmtDate(oud)}`, `Updated ${fmtDate(TOPKNOP_UPD)}`);
 };
-export const tilTopknop = (pg) => (!TOPKNOP[pg.path] ? pg : {
+// Vloer, geen plafond (SEO-ronde 20-12): is de pagina later zelf bijgewerkt, dan blijft die datum staan.
+export const tilTopknop = (pg) => { if (!TOPKNOP[pg.path]) return pg; if (pg.lastmod && pg.lastmod >= TOPKNOP_UPD) return pg; return {
   ...pg, lastmod: TOPKNOP_UPD, body: zichtbaar(pg.body, pg.lastmod),
   ...(pg.stamp ? { stamp: { ...pg.stamp, updated: TOPKNOP_UPD } } : {}),
   ...(pg.article ? { article: { ...pg.article, updated: TOPKNOP_UPD } } : {}),
   ...(pg.schema ? { schema: pg.schema.map((x) => (x && 'dateModified' in x ? { ...x, dateModified: TOPKNOP_UPD } : x)) } : {}),
-});
+}; };
 
 export function topknopHtml(path, html) {
   const t = TOPKNOP[path];

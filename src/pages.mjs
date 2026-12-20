@@ -155,6 +155,7 @@ ${q(5, 'style', 'Driving style', [['casual', 'Casual (GT, F1, Forza)'], ['compet
 
 <h2>Wheel base guides</h2>
 <ul class="wb-links">
+<li><a href="/wheel-bases/" data-cta="home_wb">Sim racing wheel bases</a><span class="muted"> All six brands at a glance: torque, price range and platforms.</span></li>
 <li><a href="/wheel-bases/compare/" data-cta="home_wb">Compare direct drive wheel bases</a><span class="muted"> Torque, platforms, EU price and price per Nm for six brands.</span></li>
 <li><a href="/wheel-bases/direct-drive-vs-belt/" data-cta="home_wb">Direct drive vs belt driven wheels</a><span class="muted"> How gear, belt and direct drive differ.</span></li>
 <li><a href="/wheel-bases/how-much-torque/" data-cta="home_wb">How much torque do you need?</a><span class="muted"> What makers advise, and what your mount must hold.</span></li>

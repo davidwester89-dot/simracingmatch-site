@@ -1,9 +1,9 @@
 ---
 slug: best-direct-drive-wheel-base-under-500
-title: "Best direct drive wheel base under €500 (2026)"
+title: "Best direct drive wheel base under €500 (2027)"
 description: "The best direct drive wheel bases under €500 for PC, PS5 and Xbox: PXN VD10, Moza R9, Fanatec CSL DD, Logitech RS50 and more, by torque and price."
 datePublished: 2026-12-03
-dateModified: 2026-12-06
+dateModified: 2026-12-20
 keyword: best direct drive wheel base under 500
 ---
 
@@ -52,7 +52,7 @@ Most bases under €500 do not work on PlayStation. Fanatec states that the CSL 
 - **Thrustmaster T598 Servo Base, €399.99:** 5 Nm constant torque, which Thrustmaster says can overshoot by up to +100% for short peaks.
 - **Fanatec Gran Turismo DD Pro (8 Nm), €499.95:** right at the limit of this budget, and the way into Fanatec's PlayStation range.
 
-Moza has announced its first PS5 bases, but they are not on sale in the EU store yet. Our [PS5 direct drive article](/blog/ps5-direct-drive-wheels-2026/) follows them.
+Moza's first PS5 line-up went on sale on 10 December 2026. The R16S Ultra base (€699) is above this budget; the R5S Pro set (€499) includes a 6 N·m base, wheel and pedals. Our [PS5 direct drive article](/blog/ps5-direct-drive-wheels-2026/) has the details.
 
 ## Best for Xbox: Fanatec CSL DD (8 Nm)
 

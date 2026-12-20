@@ -24,7 +24,7 @@ export const MOZA_REF_DATE = '2026-11-06';
 /** L7 push date of neutral Moza links on /wheel-bases/compare/. */
 export const MOZA_EU_EXIT_DATE = '2026-11-11';
 /** L7 push date of / for neutral quiz exits and removal of the quiz partner note. */
-export const HOME_DATE = '2026-12-10'; // Christmas gift-guide strip until 24-12 (was 2026-12-06)
+export const HOME_DATE = '2026-12-20'; // hub link /wheel-bases/ in the guides list (SEO 20-12; was 10-12 gift-guide strip)
 // Partners first (Dave 2-12-2026): partner stores first in store lists, with the tag Partner. The match and the table order
 // (price per Nm) stay as they are. Body change on /, /wheel-bases/compare/ and /disclaimer/.
 export const DR_DATE = '2026-12-02';
@@ -33,6 +33,10 @@ export const SPELL_DATE = '2026-12-03';
 export const NEXT_DATE = '2026-12-06';
 /** Taalronde 20-12: two wording fixes ('marked PC only' on compare, 'the highest of the two brands' on Moza vs Fanatec). L7. */
 export const TAAL20_DATE = '2026-12-20'; // next-step box (rig configurator, gift guide, comparisons) on compare, torque, Moza vs Fanatec
+/** SEO round 20-12 (Dave 20-12): hub /wheel-bases/, FAQ on compare and direct drive vs belt, Moza PS5 launch (10-12) in the text, titles 2027. L7. */
+export const SEO20_DATE = '2026-12-20';
+/** Moza PS5 line-up, on sale 10-12-2026 (mozaracing.com news, read 20-12). Not in BASES until the next full price check of the EU store. */
+export const MOZA_PS5 = { r16s: 699, r16sNm: 18, r16sSim: 799, r5s: 499, r5sNm: 6, date: '10 December 2026', url: 'https://mozaracing.com/blogs/news/moza-playstation-officially-licensed-direct-drive-lineup' };
 export const PTAG = '<span class="ptag">Partner<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 10.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
 /** Day we read every price and spec on the manufacturer pages. */
 export const WB_CHECKED = '2026-10-28';
@@ -103,7 +107,7 @@ const nextStep = (links) => `<p class="post-cta">${links.map(([h, t], n) => `<a 
 const page = ({ path, title, h1, crumb, description, keyword, body, scripts, faq, next, published = WB_DATE, updated = WB_DATE, checked = WB_CHECKED, updatedLine = updated !== published }) => ({
   path, title, h1, crumb, description, og: 'home', ogType: 'article', lastmod: updated,
   article: { date: published, updated },
-  parents: [['/wheel-bases/compare/', 'Wheel bases']].filter(([h]) => h !== path),
+  parents: [['/wheel-bases/', 'Wheel bases']].filter(([h]) => h !== path),
   hreflangNl: '', scripts,
   schema: [{ '@context': 'https://schema.org', '@type': 'Article', headline: h1, description, datePublished: published, dateModified: updated, author: AUTHOR, publisher: ORG, mainEntityOfPage: SITE.domain + path, inLanguage: 'en', keywords: keyword }, ...(faq ? [g3FaqSchema(faq)] : [])],
   body: `<article class="article-body prose"><header class="article-head"><p class="meta"><span class="kicker">Wheel bases</span><time datetime="${updated}">${fmtDate(updated)}</time></p><h1>${esc(h1)}</h1>
@@ -115,9 +119,12 @@ ${next ? body.replace('</p>', '</p>\n' + nextStep(next)) : body}${faq ? '\n' + g
 const a = (href, text) => `<a href="${href}" rel="noopener">${text}</a>`;
 const sources = (list) => `<h2 class="src-h">Sources</h2><ul>${list.map(([t, h]) => `<li>${a(h, esc(t))}</li>`).join('')}</ul>`;
 const cluster = (self) => `<h2>More on wheel bases</h2><ul>${[
+  ['/wheel-bases/', 'Sim racing wheel bases: every brand, type and price range in one overview'],
   ['/wheel-bases/compare/', 'Direct drive wheel base comparison: torque, platform and price per Nm'],
   ['/wheel-bases/direct-drive-vs-belt/', 'Direct drive vs belt and gear: how the drive types differ'],
   ['/wheel-bases/how-much-torque/', 'How much torque you need for sim racing, and what your mount must hold'],
+  ['/wheel-bases/moza-vs-fanatec/', 'Moza vs Fanatec: both brands’ direct drive bases side by side'],
+  ['/blog/ps5-direct-drive-wheels-2026/', 'PS5 direct drive wheels, including Moza’s new R16S Ultra'],
 ].filter(([h]) => h !== self).map(([h, t]) => `<li><a href="${h}">${t}</a></li>`).join('')}</ul>`;
 
 /**
@@ -157,15 +164,27 @@ ${rows}
   return commercial ? `<div class="out">${table}</div>` : table;
 }
 
+const cheapest = () => [...BASES].sort((x, y) => x.price - y.price)[0];
+const strongest = () => [...BASES].sort((x, y) => y.nm - x.nm)[0];
+const psBases = () => BASES.filter((b) => b.platforms.includes('PlayStation'));
+const COMPARE_FAQ = [
+  ['Which direct drive wheel base has the best price per Nm?', `At regular prices, the ${sortedBases()[0].brand} ${sortedBases()[0].model}: ${eur(Math.round(perNm(sortedBases()[0]) * 100) / 100)} per Nm (${eur(sortedBases()[0].price)} ÷ ${sortedBases()[0].nm}). Price per Nm is our sum and says nothing about feel, software or build quality.`],
+  ['What is the cheapest direct drive wheel base?', `In this table, the ${cheapest().brand} ${cheapest().model} at ${eur(cheapest().price)} regular price, base only, with ${cheapest().torque}. A steering wheel, pedals and a mount come on top.`],
+  ['Which direct drive wheel bases work on PS5?', `In this table: ${psBases().map((b) => `${b.brand} ${b.model}`).join(', ')}. Moza’s R16S Ultra (€${MOZA_PS5.r16s}) also works on PS5 and went on sale on ${MOZA_PS5.date}. The base itself must be PlayStation-licensed; a PlayStation wheel on another base is not enough.`],
+  ['What is the strongest direct drive wheel base?', `The ${strongest().brand} ${strongest().model}, with ${strongest().torque}, at ${eur(strongest().price)}. Most sim racers need far less: Fanatec calls 10 to 15 Nm the sweet spot.`],
+  ['Does a wheel base come with a steering wheel and pedals?', 'No. Every price in this table is for the base only. Bundles with a wheel and pedals are left out because their prices include other parts.'],
+];
+
 export const wbCompare = page({
   path: '/wheel-bases/compare/',
-  title: 'Direct Drive Wheel Base Comparison | SimracingMatch',
+  title: `Direct Drive Wheel Base Comparison 2027: ${BASES.length} bases`,
   h1: 'Direct drive wheel base comparison',
-  crumb: 'Wheel bases',
+  crumb: 'Comparison',
   keyword: 'direct drive wheel base comparison',
   description: 'Compare direct drive wheel bases from Moza, Fanatec, Simucube, Asetek, Logitech G and Thrustmaster: torque, platforms, EU price and price per Nm.',
   scripts: ['/js/wb-filter.js'],
-  updated: TAAL20_DATE,
+  updated: SEO20_DATE,
+  faq: COMPARE_FAQ,
   next: [['/rig-configurator/', 'Build your rig in the configurator'], ['/blog/best-direct-drive-wheel-base-under-500/', 'Best direct drive base under €500'], ['/blog/gifts-for-sim-racers/', 'Gift ideas for sim racers']],
   body: `<p class="lead">This table puts the direct drive wheel bases that six brands sell on their own EU stores side by side: torque, platforms, regular price and price per Nm. We read every figure on the maker’s product page on ${fmtDate(WB_CHECKED)}. The order is price per Nm, lowest first, and it never depends on commission.</p>
 <p>New to direct drive? Read <a href="/wheel-bases/direct-drive-vs-belt/">how direct drive differs from belt and gear drive</a> first. Not sure how strong a base you need? See <a href="/wheel-bases/how-much-torque/">how much torque you need for sim racing</a>. Choosing between two brands? Read <a href="/wheel-bases/moza-vs-fanatec/">Moza vs Fanatec</a>.</p>
@@ -182,11 +201,11 @@ ${compareTable()}
 <h2>Platform: check this before price</h2>
 <p>A cheap price per Nm is no use if the base does not work on your console. The makers are clear about it:</p>
 <ul>
-<li><strong>PlayStation:</strong> in this table only the Fanatec Gran Turismo DD Pro and ClubSport DD+, the PS/PC versions of the Logitech G RS50 Base and PRO DD11, and the Thrustmaster T598 Servo Base are listed for PlayStation. Fanatec states that the CSL DD “is not compatible with any PlayStation® console and cannot be upgraded to achieve compatibility”. Moza says PlayStation is “not officially supported” on the R16 Ultra.</li>
+<li><strong>PlayStation:</strong> in this table only the Fanatec Gran Turismo DD Pro and ClubSport DD+, the PS/PC versions of the Logitech G RS50 Base and PRO DD11, and the Thrustmaster T598 Servo Base are listed for PlayStation. Fanatec states that the CSL DD “is not compatible with any PlayStation® console and cannot be upgraded to achieve compatibility”. Moza says PlayStation is “not officially supported” on the R16 Ultra; its separate PS5 base, the R16S Ultra (${MOZA_PS5.r16sNm} N·m peak torque, €${MOZA_PS5.r16s}), went on sale on ${MOZA_PS5.date}.</li>
 <li><strong>Xbox:</strong> several bases work on Xbox only with the right steering wheel. Fanatec says the CSL DD “becomes compatible with XBOX One® and XBOX Series X|S when used with any Fanatec XBOX-licensed Steering Wheel”. Moza says the R16 Ultra “can be used on Xbox when paired with the officially licensed MOZA ESX Steering Wheel”. ${bTekstlink('asetek')} says the DD10 is Xbox-ready “when paired with an Asetek Racing Xbox-compatible steering wheel”. Logitech G says Xbox compatibility “can be added by attaching a wheel that is compatible with Xbox, such as the RS Wheel Hub for Xbox”.</li>
 <li><strong>PC only:</strong> Simucube’s FAQ says: “Our products are compatible with PC only.” The other bases marked PC only in the table are listed for PC only on their product pages.</li>
 </ul>
-<p>Racing on PS5? Our news article on <a href="/blog/ps5-direct-drive-wheels-2026/">Moza’s first PS5 direct drive wheels and the Thrustmaster T-GT III</a> covers what is announced but not yet in this table.</p>
+<p>Racing on PS5? Our news article on <a href="/blog/ps5-direct-drive-wheels-2026/">Moza’s first PS5 direct drive wheels and the Thrustmaster T-GT III</a> covers Moza’s new R16S Ultra and R5S Pro and the T-GT III bundle, which are not yet in this table.</p>
 <h2>What the table shows per budget</h2>
 <p>A few patterns stand out from the figures, without saying which base is “best”:</p>
 <ul>
@@ -199,7 +218,7 @@ ${compareTable()}
 <ul>
 <li><strong>Sim-Lab DDS TorqueSync™ Founders Edition:</strong> Sim-Lab’s EU store lists this direct drive base as a preorder, with new orders shipping “from the end of November” (DDS26, 26 Nm, €1,499; DDS39, 39 Nm, €1,999; with VAT; checked on ${fmtDate(WB_CHECKED)}). We add it to the table once it ships.</li>
 <li><strong>Bundles</strong> with a wheel and pedals are left out, because their prices include other parts. Belt and gear wheels such as the Thrustmaster T300RS GT are covered in <a href="/wheel-bases/direct-drive-vs-belt/">direct drive vs belt</a>.</li>
-<li><strong>Announced, not yet on sale:</strong> Moza’s PS5 bases and the Thrustmaster T-GT III. See the <a href="/blog/ps5-direct-drive-wheels-2026/">PS5 article</a> and the <a href="/blog/simracing-expo-2026-announcements/">SimRacing Expo 2026 round-up</a>.</li>
+<li><strong>New PS5 bases:</strong> Moza’s R16S Ultra (€${MOZA_PS5.r16s}, base only) and R5S Pro set (€${MOZA_PS5.r5s}) went on sale on ${MOZA_PS5.date}, the Thrustmaster T-GT III bundle on 3 December 2026. We add the R16S Ultra after our next full price check. See the <a href="/blog/ps5-direct-drive-wheels-2026/">PS5 article</a> and the <a href="/blog/simracing-expo-2026-announcements/">SimRacing Expo 2026 round-up</a>.</li>
 </ul>
 <h2>Brand stores</h2>
 <p>Partner stores come first, then the other brand stores in alphabetical order. That order says nothing about the table.</p>
@@ -216,8 +235,13 @@ ${sources(sortedBases().map((b) => [`${b.brand}: ${b.model}`, b.url]).concat([
 
 export const wbDdVsBelt = page({
   path: '/wheel-bases/direct-drive-vs-belt/',
-  updated: '2026-12-06', // byline with author name (6-12)
-  title: 'Direct Drive vs Belt Driven Wheel | SimracingMatch',
+  updated: SEO20_DATE, // FAQ + hub link 20-12 (was 6-12 byline)
+  title: 'Direct Drive vs Belt Driven Wheel: Which to Buy?',
+  faq: [
+    ['Is direct drive better than a belt driven wheel?', 'Direct drive gives more torque and, according to its makers, more detail at low force, because there is no belt or gear between motor and wheel. It also costs more, and a direct drive price is usually for the base alone. A belt or gear wheel is still a sound choice for a small budget or a desk setup.'],
+    ['How much torque does a belt driven wheel have?', 'Fanatec says the popular entry belt and gear systems typically run at around 2 to 3 Nm, so 5 Nm is already a step up. Logitech lists its G29 and G920 as a 2.3 Nm racing system.'],
+    ['What is the cheapest direct drive wheel base?', 'Base only, at regular prices on the makers’ EU stores: the Logitech G RS50 Base (PC) at €299.99, the Fanatec CSL DD (5 Nm) at €329.95, the Asetek Racing Initium at €354.87 and the Moza R9 V3 at €399.'],
+  ],
   h1: 'Direct drive vs belt driven wheel: what is the difference?',
   crumb: 'Direct drive vs belt',
   keyword: 'direct drive vs belt driven wheel',
@@ -279,7 +303,7 @@ ${sources([
 
 export const wbTorque = page({
   path: '/wheel-bases/how-much-torque/',
-  updated: NEXT_DATE,
+  updated: SEO20_DATE, // cluster list adds hub link 20-12
   faq: [
     ['Is 8 Nm enough for sim racing?', 'For many sim racers, yes. Fanatec writes that 8 Nm “can also be more than sufficient” and that for many it is all they need. In our comparison table, bases from 5 to 8 Nm cost €299.99 to €499.95 (base only).'],
     ['Do GT and formula cars need more torque than rally cars?', 'No. Fanatec notes that modern race cars such as GT3 and formula cars often have power steering, so high torque is not needed for realism. Extra headroom helps most with rally, drift and older cars without power steering.'],
@@ -361,15 +385,15 @@ const mfPerNm = (b) => eur(Math.round(perNm(b) * 100) / 100);
 const byModel = (m) => BASES.find((b) => b.model === m);
 export const wbMozaFanatec = page({
   path: '/wheel-bases/moza-vs-fanatec/',
-  title: 'Moza vs Fanatec 2026: direct drive wheel bases compared',
+  title: 'Moza vs Fanatec 2027: direct drive wheel bases compared',
   h1: 'Moza vs Fanatec: direct drive wheel bases compared',
   crumb: 'Moza vs Fanatec',
   keyword: 'moza vs fanatec',
   description: 'Moza or Fanatec? Their direct drive wheel bases side by side: torque, price, PS5, Xbox and PC support, and the wheels and pedals that work with each.',
   scripts: ['/js/wb-filter.js'],
-  published: MVF_DATE, updated: TAAL20_DATE, checked: MVF_CHECKED, updatedLine: true,
+  published: MVF_DATE, updated: SEO20_DATE, checked: MVF_CHECKED, updatedLine: true,
   faq: [
-    ['Which Moza or Fanatec wheel bases work on PS5?', `In this table, only Fanatec’s ClubSport DD+ (18 Nm, ${mfEur(byModel('ClubSport DD+ (18 Nm)'))}) and Gran Turismo DD Pro (8 Nm, ${mfEur(byModel('Gran Turismo DD Pro Wheel Base (8 Nm)'))}) list PlayStation. The Moza bases here are for PC; the R16 Ultra also works on Xbox with the Moza ESX wheel.`],
+    ['Which Moza or Fanatec wheel bases work on PS5?', `In this table, only Fanatec’s ClubSport DD+ (18 Nm, ${mfEur(byModel('ClubSport DD+ (18 Nm)'))}) and Gran Turismo DD Pro (8 Nm, ${mfEur(byModel('Gran Turismo DD Pro Wheel Base (8 Nm)'))}) list PlayStation. The Moza bases here are for PC; the R16 Ultra also works on Xbox with the Moza ESX wheel. Moza’s separate PS5 base, the R16S Ultra (€${MOZA_PS5.r16s}), went on sale on ${MOZA_PS5.date}.`],
     ['Is Moza cheaper than Fanatec?', `Per Nm, Moza’s three Ultra bases are the lowest in this table: ${mfPerNm(byModel('R16 Ultra'))} to ${mfPerNm(byModel('R25 Ultra'))}. Fanatec’s bases run from ${mfPerNm(byModel('ClubSport DD (15 Nm)'))} to ${mfPerNm(byModel('CSL DD (5 Nm)'))} per Nm. The makers state torque differently, so compare the wording too.`],
     ['What is the strongest Moza and Fanatec base?', `Both top out at 25 Nm: the Moza R25 Ultra (sustained, ${mfEur(byModel('R25 Ultra'))}) and the Fanatec Podium DD (holding torque, 33 Nm peak overshoot, ${mfEur(byModel('Podium DD (25 Nm)'))}).`],
   ],
@@ -393,7 +417,7 @@ ${compareTable(MF)}
 <p>Platform is where the two brands differ most, so check it before price.</p>
 <ul>
 <li><strong>PC:</strong> all ${mf('Moza').length + mf('Fanatec').length} bases in the table. Moza says the R9 V3 “is fully PC-compatible”. Fanatec says its bases are compatible with PC “when combined with a Fanatec Steering Wheel”.</li>
-<li><strong>PlayStation:</strong> only two of these bases, both from Fanatec. The Gran Turismo DD Pro “is compatible with PS5® and PS4® consoles”, and the ClubSport DD+ “is compatible with all PlayStation®4 consoles and PlayStation®5 consoles”. For the CSL DD, ClubSport DD and Podium DD, Fanatec says the base “is not compatible with any PlayStation® console and cannot be upgraded to achieve compatibility”. On the R16 Ultra page Moza says “PlayStation is not officially supported”; its other bases list “Platform: PC”. Moza has announced its first PS5 bases and says it “will announce further details regarding pricing, availability, and the official launch date at a later stage”; see our <a href="/blog/ps5-direct-drive-wheels-2026/">article on Moza’s PS5 direct drive wheels</a>.</li>
+<li><strong>PlayStation:</strong> only two of these bases, both from Fanatec. The Gran Turismo DD Pro “is compatible with PS5® and PS4® consoles”, and the ClubSport DD+ “is compatible with all PlayStation®4 consoles and PlayStation®5 consoles”. For the CSL DD, ClubSport DD and Podium DD, Fanatec says the base “is not compatible with any PlayStation® console and cannot be upgraded to achieve compatibility”. On the R16 Ultra page Moza says “PlayStation is not officially supported”; its other bases list “Platform: PC”. Moza’s first PS5 bases went on sale on ${MOZA_PS5.date}: the R16S Ultra base (${MOZA_PS5.r16sNm} N·m peak torque, €${MOZA_PS5.r16s}) and the R5S Pro set (€${MOZA_PS5.r5s}); see our <a href="/blog/ps5-direct-drive-wheels-2026/">article on Moza’s PS5 direct drive wheels</a>.</li>
 <li><strong>Xbox:</strong> always through the steering wheel. Fanatec says the CSL DD, ClubSport DD and Podium DD become compatible with “XBOX One® and XBOX Series X|S when used with any Fanatec XBOX-licensed steering wheel”. Of the Moza bases, only the R16 Ultra is listed for Xbox: it “can be used on Xbox when paired with the officially licensed MOZA ESX Steering Wheel. The wheelbase alone does not provide Xbox compatibility.”</li>
 </ul>
 <h2>Wheels and pedals in each ecosystem</h2>
@@ -406,7 +430,7 @@ ${compareTable(MF)}
 <h2>Which fits you</h2>
 <p>Sorted by platform and regular price, using only the figures above:</p>
 <ul>
-<li><strong>PlayStation:</strong> of these two brands, only the Fanatec Gran Turismo DD Pro (${mfEur(byModel('Gran Turismo DD Pro Wheel Base (8 Nm)'))}, 8 Nm) and ClubSport DD+ (${mfEur(byModel('ClubSport DD+ (18 Nm)'))}, 18 Nm) are listed for PS5 today.</li>
+<li><strong>PlayStation:</strong> of these two brands, only the Fanatec Gran Turismo DD Pro (${mfEur(byModel('Gran Turismo DD Pro Wheel Base (8 Nm)'))}, 8 Nm) and ClubSport DD+ (${mfEur(byModel('ClubSport DD+ (18 Nm)'))}, 18 Nm) are in this table for PS5. Moza’s R16S Ultra (€${MOZA_PS5.r16s}, 18 N·m peak) is the new Moza option since ${MOZA_PS5.date}.</li>
 <li><strong>Xbox:</strong> a Fanatec CSL DD, ClubSport DD or Podium DD with a Fanatec Xbox-licensed wheel, or the Moza R16 Ultra (${mfEur(byModel('R16 Ultra'))}) with the Moza ESX wheel.</li>
 <li><strong>PC, up to €400:</strong> Fanatec CSL DD (5 Nm) at ${mfEur(byModel('CSL DD (5 Nm)'))} or Moza R9 V3 (9 Nm) at ${mfEur(byModel('R9 V3'))}.</li>
 <li><strong>PC, €400 to €800:</strong> Fanatec CSL DD (8 Nm) ${mfEur(byModel('CSL DD (8 Nm)'))}, Gran Turismo DD Pro ${mfEur(byModel('Gran Turismo DD Pro Wheel Base (8 Nm)'))}, ClubSport DD ${mfEur(byModel('ClubSport DD (15 Nm)'))} and ClubSport DD+ ${mfEur(byModel('ClubSport DD+ (18 Nm)'))}; Moza R12 V2 ${mfEur(byModel('R12 V2'))}, R16 Ultra ${mfEur(byModel('R16 Ultra'))} and R21 Ultra ${mfEur(byModel('R21 Ultra'))}.</li>
@@ -420,4 +444,63 @@ ${sources([...mf('Moza'), ...mf('Fanatec')].map((b) => [`${b.brand}: ${b.model}`
 ]))}`,
 });
 
-export const wheelBasePages = () => [wbCompare, wbDdVsBelt, wbTorque, wbMozaFanatec];
+// Hub /wheel-bases/ (SEO 20-12): GSC showed 'wheel bases' and 'sim racing wheel base' at position 75-80 with no page for them.
+// Everything on it comes from BASES (maker pages, WB_CHECKED) or from the child pages; no new claims.
+const BRANDS = ['Moza', 'Fanatec', 'Simucube', 'Asetek Racing', 'Logitech G', 'Thrustmaster'];
+const range = (xs, f) => { const a = Math.min(...xs), b = Math.max(...xs); return a === b ? f(a) : `${f(a)} – ${f(b)}`; };
+const nmF = (n) => `${n} Nm`;
+const brandRow = (brand) => {
+  const bs = BASES.filter((b) => b.brand === brand);
+  const pf = ['PC', 'PlayStation', 'Xbox'].filter((p) => bs.some((b) => b.platforms.includes(p)));
+  return `<tr><td>${brandLogo(brand)}<strong>${esc(brand)}</strong></td><td>${bs.length}</td><td>${range(bs.map((b) => b.nm), nmF)}</td><td>${range(bs.map((b) => b.price), eur)}</td><td>${pf.join(', ')}</td></tr>`;
+};
+const cheapestOn = (p) => [...BASES].filter((b) => b.platforms.includes(p)).sort((x, y) => x.price - y.price)[0];
+const HUB_FAQ = [
+  ['What is a wheel base in sim racing?', 'The wheel base is the motor unit your steering wheel clicks onto. It reads your steering and pushes back with force feedback. On a direct drive base the wheel sits straight on the motor shaft; cheaper wheels pass the force through a belt or gears.'],
+  ['Which wheel base brand is best?', `No brand is best for everyone. Platform decides first: Simucube is PC only, while Fanatec, Logitech G, Thrustmaster and, since December 2026, Moza sell PlayStation-licensed bases. Then compare torque and price: our table of ${BASES.length} bases lists price per Nm, lowest first, and the order never depends on commission.`],
+  ['How many Nm do I need?', 'For most sim racers 8 to 15 Nm is enough. Fanatec calls 10 to 15 Nm the sweet spot and says 8 Nm can be more than sufficient. Above 15 Nm, check that your desk, stand or cockpit can hold the base.'],
+  ['What is the cheapest direct drive wheel base?', `In our table, the ${cheapest().brand} ${cheapest().model} at ${eur(cheapest().price)} (base only). For PlayStation, the cheapest are the ${cheapestOn('PlayStation').brand} ${cheapestOn('PlayStation').model} at ${eur(cheapestOn('PlayStation').price)} and, since ${MOZA_PS5.date}, Moza’s R5S Pro set at €${MOZA_PS5.r5s}.`],
+];
+export const wbHub = (() => {
+  const p = page({
+    path: '/wheel-bases/',
+    title: 'Sim Racing Wheel Bases 2027: Every Brand Compared',
+    h1: 'Sim racing wheel bases: brands, torque and prices',
+    crumb: 'Wheel bases',
+    keyword: 'sim racing wheel bases',
+    description: `Sim racing wheel bases from Moza, Fanatec, Simucube, Asetek, Logitech G and Thrustmaster: ${BASES.length} direct drive bases by torque, platform and price.`,
+    published: SEO20_DATE, updated: SEO20_DATE,
+    faq: HUB_FAQ,
+    next: [['/wheel-bases/compare/', `Compare all ${BASES.length} wheel bases`], ['/rig-configurator/', 'Build your rig in the configurator'], ['/blog/best-direct-drive-wheel-base-under-500/', 'Best direct drive base under €500']],
+    body: `<p class="lead">A wheel base is the motor your steering wheel clicks onto, and it decides how strong and detailed your force feedback feels. We compare ${BASES.length} direct drive wheel bases from six brands, from ${eur(cheapest().price)} to ${eur(Math.max(...BASES.map((b) => b.price)))} and from ${Math.min(...BASES.map((b) => b.nm))} to ${strongest().nm} Nm, using only the makers’ own product pages.</p>
+<h2>Quick answers by platform</h2>
+<ul>
+<li><strong>PC:</strong> every brand works. The lowest regular price is the ${cheapestOn('PC').brand} ${cheapestOn('PC').model} at ${eur(cheapestOn('PC').price)}; the best price per Nm is the ${sortedBases()[0].brand} ${sortedBases()[0].model}.</li>
+<li><strong>PlayStation 5:</strong> the base itself must be licensed. In our table that is ${psBases().map((b) => `${b.brand} ${b.model}`).join(', ')}. Moza’s R16S Ultra (€${MOZA_PS5.r16s}) joined on ${MOZA_PS5.date}. More in <a href="/blog/ps5-direct-drive-wheels-2026/">PS5 direct drive wheels</a>.</li>
+<li><strong>Xbox:</strong> usually through the steering wheel. Fanatec, Moza, Asetek Racing and Logitech G bases work on Xbox only with one of their Xbox-compatible wheels.</li>
+<li><strong>Under €500:</strong> see the <a href="/blog/best-direct-drive-wheel-base-under-500/">best direct drive bases under €500</a>.</li>
+</ul>
+<h2>Wheel base brands at a glance</h2>
+<div class="table-wrap wb-wrap"><table class="wb-table"><thead><tr><th scope="col">Brand</th><th scope="col">Bases</th><th scope="col">Torque (maker)</th><th scope="col">Regular price, EU store</th><th scope="col">Platforms</th></tr></thead>
+<tbody>
+${BRANDS.map(brandRow).join('\n')}
+</tbody></table></div>
+<p>Torque figures are the makers’ own and are not all measured the same way (“peak”, “holding”, “sustained”). Every model, with price per Nm and a platform filter, is in the <a href="/wheel-bases/compare/">full wheel base comparison</a>.</p>
+<h2>Direct drive, belt or gear?</h2>
+<p>Gear and belt wheels pass the motor’s force through gears or a belt and usually come with a wheel and pedals in the box. Fanatec says entry belt and gear systems typically run at around 2 to 3 Nm. A direct drive base puts the wheel straight on the motor shaft, which gives more torque and more detail, but the price is usually for the base alone. The full explanation is in <a href="/wheel-bases/direct-drive-vs-belt/">direct drive vs belt driven wheels</a>.</p>
+<h2>How much torque you need</h2>
+<p>For most drivers 8 to 15 Nm is plenty; modern GT and formula cars need less than rally or drift cars. More torque also asks more of your mount: Moza asks R16 Ultra buyers to confirm their mount can hold 16 N·m. Read <a href="/wheel-bases/how-much-torque/">how much torque you need for sim racing</a> before you pick a strong base.</p>
+<h2>All wheel base guides</h2>
+<ul>
+<li><a href="/wheel-bases/compare/">Direct drive wheel base comparison</a>: all ${BASES.length} bases with torque, platform, price and price per Nm.</li>
+<li><a href="/wheel-bases/moza-vs-fanatec/">Moza vs Fanatec</a>: the two biggest ranges side by side.</li>
+<li><a href="/blog/best-direct-drive-wheel-base-under-500/">Best direct drive wheel base under €500</a>: picks for PC, PS5 and Xbox.</li>
+<li><a href="/blog/ps5-direct-drive-wheels-2026/">PS5 direct drive wheels</a>: what works on PlayStation, including Moza’s new bases.</li>
+<li><a href="/wheel-bases/how-much-torque/">How much torque do you need?</a> and <a href="/wheel-bases/direct-drive-vs-belt/">direct drive vs belt</a>.</li>
+<li>Pedals and rigs: <a href="/blog/load-cell-pedals/">load cell pedals compared</a> and the <a href="/blog/sim-racing-cockpit-guide/">sim racing cockpit guide</a>.</li>
+</ul>`,
+  });
+  return { ...p, schema: [...p.schema, { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Sim racing wheel base guides', itemListElement: ['/wheel-bases/compare/', '/wheel-bases/moza-vs-fanatec/', '/wheel-bases/how-much-torque/', '/wheel-bases/direct-drive-vs-belt/'].map((u, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE.domain + u })) }] };
+})();
+
+export const wheelBasePages = () => [wbHub, wbCompare, wbDdVsBelt, wbTorque, wbMozaFanatec];
