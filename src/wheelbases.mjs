@@ -30,7 +30,9 @@ export const HOME_DATE = '2026-12-10'; // Christmas gift-guide strip until 24-12
 export const DR_DATE = '2026-12-02';
 /** Spelling check 3-12-2026: brand no longer doubled in the compare table (Simucube). L7. */
 export const SPELL_DATE = '2026-12-03';
-export const NEXT_DATE = '2026-12-06'; // next-step box (rig configurator, gift guide, comparisons) on compare, torque, Moza vs Fanatec
+export const NEXT_DATE = '2026-12-06';
+/** Taalronde 20-12: two wording fixes ('marked PC only' on compare, 'the highest of the two brands' on Moza vs Fanatec). L7. */
+export const TAAL20_DATE = '2026-12-20'; // next-step box (rig configurator, gift guide, comparisons) on compare, torque, Moza vs Fanatec
 export const PTAG = '<span class="ptag">Partner<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 10.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
 /** Day we read every price and spec on the manufacturer pages. */
 export const WB_CHECKED = '2026-10-28';
@@ -163,7 +165,7 @@ export const wbCompare = page({
   keyword: 'direct drive wheel base comparison',
   description: 'Compare direct drive wheel bases from Moza, Fanatec, Simucube, Asetek, Logitech G and Thrustmaster: torque, platforms, EU price and price per Nm.',
   scripts: ['/js/wb-filter.js'],
-  updated: NEXT_DATE,
+  updated: TAAL20_DATE,
   next: [['/rig-configurator/', 'Build your rig in the configurator'], ['/blog/best-direct-drive-wheel-base-under-500/', 'Best direct drive base under €500'], ['/blog/gifts-for-sim-racers/', 'Gift ideas for sim racers']],
   body: `<p class="lead">This table puts the direct drive wheel bases that six brands sell on their own EU stores side by side: torque, platforms, regular price and price per Nm. We read every figure on the maker’s product page on ${fmtDate(WB_CHECKED)}. The order is price per Nm, lowest first, and it never depends on commission.</p>
 <p>New to direct drive? Read <a href="/wheel-bases/direct-drive-vs-belt/">how direct drive differs from belt and gear drive</a> first. Not sure how strong a base you need? See <a href="/wheel-bases/how-much-torque/">how much torque you need for sim racing</a>. Choosing between two brands? Read <a href="/wheel-bases/moza-vs-fanatec/">Moza vs Fanatec</a>.</p>
@@ -182,7 +184,7 @@ ${compareTable()}
 <ul>
 <li><strong>PlayStation:</strong> in this table only the Fanatec Gran Turismo DD Pro and ClubSport DD+, the PS/PC versions of the Logitech G RS50 Base and PRO DD11, and the Thrustmaster T598 Servo Base are listed for PlayStation. Fanatec states that the CSL DD “is not compatible with any PlayStation® console and cannot be upgraded to achieve compatibility”. Moza says PlayStation is “not officially supported” on the R16 Ultra.</li>
 <li><strong>Xbox:</strong> several bases work on Xbox only with the right steering wheel. Fanatec says the CSL DD “becomes compatible with XBOX One® and XBOX Series X|S when used with any Fanatec XBOX-licensed Steering Wheel”. Moza says the R16 Ultra “can be used on Xbox when paired with the officially licensed MOZA ESX Steering Wheel”. ${bTekstlink('asetek')} says the DD10 is Xbox-ready “when paired with an Asetek Racing Xbox-compatible steering wheel”. Logitech G says Xbox compatibility “can be added by attaching a wheel that is compatible with Xbox, such as the RS Wheel Hub for Xbox”.</li>
-<li><strong>PC only:</strong> Simucube’s FAQ says: “Our products are compatible with PC only.” The other bases marked only PC in the table are listed for PC only on their product pages.</li>
+<li><strong>PC only:</strong> Simucube’s FAQ says: “Our products are compatible with PC only.” The other bases marked PC only in the table are listed for PC only on their product pages.</li>
 </ul>
 <p>Racing on PS5? Our news article on <a href="/blog/ps5-direct-drive-wheels-2026/">Moza’s first PS5 direct drive wheels and the Thrustmaster T-GT III</a> covers what is announced but not yet in this table.</p>
 <h2>What the table shows per budget</h2>
@@ -365,7 +367,7 @@ export const wbMozaFanatec = page({
   keyword: 'moza vs fanatec',
   description: 'Moza or Fanatec? Their direct drive wheel bases side by side: torque, price, PS5, Xbox and PC support, and the wheels and pedals that work with each.',
   scripts: ['/js/wb-filter.js'],
-  published: MVF_DATE, updated: NEXT_DATE, checked: MVF_CHECKED, updatedLine: true,
+  published: MVF_DATE, updated: TAAL20_DATE, checked: MVF_CHECKED, updatedLine: true,
   faq: [
     ['Which Moza or Fanatec wheel bases work on PS5?', `In this table, only Fanatec’s ClubSport DD+ (18 Nm, ${mfEur(byModel('ClubSport DD+ (18 Nm)'))}) and Gran Turismo DD Pro (8 Nm, ${mfEur(byModel('Gran Turismo DD Pro Wheel Base (8 Nm)'))}) list PlayStation. The Moza bases here are for PC; the R16 Ultra also works on Xbox with the Moza ESX wheel.`],
     ['Is Moza cheaper than Fanatec?', `Per Nm, Moza’s three Ultra bases are the lowest in this table: ${mfPerNm(byModel('R16 Ultra'))} to ${mfPerNm(byModel('R25 Ultra'))}. Fanatec’s bases run from ${mfPerNm(byModel('ClubSport DD (15 Nm)'))} to ${mfPerNm(byModel('CSL DD (5 Nm)'))} per Nm. The makers state torque differently, so compare the wording too.`],
@@ -381,7 +383,7 @@ ${compareTable(MF)}
 <h2>Torque and price per Nm</h2>
 <ul>
 <li><strong>Range.</strong> Moza’s bases run from 9 Nm (R9 V3, ${mfEur(byModel('R9 V3'))}) to 25 Nm (R25 Ultra, ${mfEur(byModel('R25 Ultra'))}). Fanatec’s run from 5 Nm (CSL DD, ${mfEur(byModel('CSL DD (5 Nm)'))}) to 25 Nm (Podium DD, ${mfEur(byModel('Podium DD (25 Nm)'))}).</li>
-<li><strong>Price per Nm.</strong> Our sum is the regular price divided by the maker’s torque figure. The lowest of the two brands is the Moza R16 Ultra at ${mfPerNm(byModel('R16 Ultra'))} (${mfEur(byModel('R16 Ultra'))} ÷ 16). Fanatec’s lowest is the ClubSport DD at ${mfPerNm(byModel('ClubSport DD (15 Nm)'))} (${mfEur(byModel('ClubSport DD (15 Nm)'))} ÷ 15). The highest of both brands is the Fanatec CSL DD (5 Nm) at ${mfPerNm(byModel('CSL DD (5 Nm)'))}.</li>
+<li><strong>Price per Nm.</strong> Our sum is the regular price divided by the maker’s torque figure. The lowest of the two brands is the Moza R16 Ultra at ${mfPerNm(byModel('R16 Ultra'))} (${mfEur(byModel('R16 Ultra'))} ÷ 16). Fanatec’s lowest is the ClubSport DD at ${mfPerNm(byModel('ClubSport DD (15 Nm)'))} (${mfEur(byModel('ClubSport DD (15 Nm)'))} ÷ 15). The highest of the two brands is the Fanatec CSL DD (5 Nm) at ${mfPerNm(byModel('CSL DD (5 Nm)'))}.</li>
 <li><strong>The numbers are not measured the same way.</strong> Moza gives “Peak Torque: 9 N·m” for the R9 V3 and “Peak Torque: 12 N·m” for the R12 V2, but sustained torque for its Ultra bases: the R21 Ultra’s rating “refers to sustained torque, not a short-term peak”. Fanatec rates its ClubSport and Podium bases by holding torque and lists the Podium DD at “25 Nm holding torque (33 Nm peak overshoot)”. So the R25 Ultra and the Podium DD both say 25 Nm, but not for the same thing.</li>
 <li><strong>Fanatec CSL DD: 5 or 8 Nm.</strong> The 5 Nm version reaches 8 Nm with the “Boost Kit 180 (sold separately)”. The 8 Nm version has the “Boost Kit 180 included”.</li>
 <li><strong>Regular price.</strong> On ${fmtDate(MVF_CHECKED)} Moza’s store showed a temporary sale price for the R9 V3 and R12 V2 without an end date; we leave those out and use the regular price everywhere on this page.</li>
