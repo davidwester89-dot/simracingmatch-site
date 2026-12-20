@@ -1,15 +1,18 @@
 ---
 slug: ps5-direct-drive-wheels-2026
-title: "PS5 Direct Drive Wheels 2026: Moza R16S, T-GT III, Fanatec"
-description: "Which direct drive wheels work on PS5? Licensed bases you can buy now, Thrustmaster's T-GT III at €699.99 and Moza's R16S Ultra, awaiting Sony approval."
+title: "PS5 Direct Drive Wheels 2027: Moza R16S Ultra now on sale"
+description: "Which direct drive wheels work on PS5? Moza's R16S Ultra (€699) and R5S Pro are now on sale, next to Fanatec GT DD Pro, ClubSport DD+, RS50 and T-GT III."
 datePublished: 2026-10-19
-dateModified: 2026-12-06
+dateModified: 2026-12-20
 keyword: ps5 direct drive wheel
+updatedLine: true
 ---
 
-If you race on PlayStation 5, your choice of direct drive wheels is about to grow. Moza has shown its first PS5 wheelbases, and Thrustmaster has put a date and price on a new direct drive bundle for Gran Turismo 7.
+If you race on PlayStation 5, you have more direct drive choice than ever. Moza put its first PS5 wheelbases on sale on 10 December 2026, and Thrustmaster's T-GT III direct drive bundle for Gran Turismo 7 has been on sale since 3 December.
 
-Below is what the manufacturers have confirmed, what they haven't, and what you can buy today. All prices and specs come from the brands' own pages, checked 19 October 2026.
+**In short:** on PS5 the wheel base itself must be PlayStation-licensed. On sale today: the Fanatec Gran Turismo DD Pro and ClubSport DD+, the Logitech G RS50 and PRO DD11 (PS/PC versions), the Thrustmaster T598 and T-GT III, and Moza's R16S Ultra (€699, base only) and R5S Pro set (€499).
+
+Below is what the manufacturers have confirmed and what you can buy today. All prices and specs come from the brands' own pages, first checked 19 October 2026; the Moza section was updated on 20 December 2026.
 
 ## Why PS5 sim racers had fewer direct drive options
 
@@ -24,17 +27,17 @@ Fanatec also notes that a PlayStation-ready steering wheel does not make a non-l
 
 [Build your rig in the configurator](/rig-configurator/) · [Best direct drive base under €500](/blog/best-direct-drive-wheel-base-under-500/) · [Gift ideas for sim racers](/blog/gifts-for-sim-racers/)
 
-## Moza R5S Pro and R16S Ultra: Moza's first PS5 bases
+## Moza R5S Pro and R16S Ultra: on sale since 10 December
 
-On 17 September 2026, at Tokyo Game Show, Moza announced its first officially licensed hardware for PS5. There are three products:
+On 17 September 2026, at Tokyo Game Show, Moza announced its first officially licensed hardware for PS5. On 10 December 2026 all three products went on sale on Moza's own store:
 
-- **R5S Pro Racing Simulator:** an all-in-one package with wheelbase, steering wheel and pedals, aimed at getting started
-- **R16S Ultra Racing Simulator:** the R16S wheelbase plus a steering wheel, aimed at experienced racers
-- **R16S Ultra Direct Drive Wheel Base:** the base on its own, for building your own setup around a compatible Moza wheel
+- **R5S Pro Racing Simulator:** wheelbase with 6 N·m peak torque, ES Pro steering wheel and SRP Lite2 pedals in one box, €499 ($469)
+- **R16S Ultra Racing Simulator:** wheelbase with 18 N·m peak torque plus the ES Pro steering wheel, pedals sold separately, €799 ($749)
+- **R16S Ultra Direct Drive Wheel Base:** the base on its own, for building your own setup around a compatible Moza wheel, €699 ($649)
 
-Moza says the line-up will support Gran Turismo 7 natively from launch, plus "a growing selection of compatible racing titles". The products were also on show at SimRacing Expo in Frankfurt (16–18 October 2026).
+Moza says all three work on PS5 and PS4. They also support PC, which Moza notes is "not tested nor endorsed by Sony Interactive Entertainment". For Gran Turismo 7, Moza worked with Polyphony Digital to bring its PUREFORCE force feedback, button presets and telemetry lighting to PlayStation.
 
-What is **not yet announced**: prices, torque figures and a release date. Moza also says the products will work with PS5 "subject to Sony Interactive Entertainment's final product approval". So for now, you can't compare them on price or strength.
+At €699 for 18 N·m, the R16S Ultra base sits between Fanatec's Gran Turismo DD Pro (8 Nm, €499.95) and ClubSport DD+ (18 Nm, €799.95). The R5S Pro is the lowest-priced complete PS5 direct drive set in this article.
 
 ## Thrustmaster T-GT III: €699.99, sales from 3 December
 
@@ -74,14 +77,33 @@ A few practical checks before you buy a PS5 direct drive wheel:
 - **Torque.** The options above range from 5 Nm to 18 Nm. More torque gives stronger forces, but it isn't the only thing that matters for a first setup. Our [direct drive wheel base comparison](/wheel-bases/compare/) lists torque, platforms and price per Nm for every base, and [direct drive vs belt driven wheels](/wheel-bases/direct-drive-vs-belt/) explains the drive types.
 - **Budget for the whole setup.** Add wheel, pedals and mounting. A base-only price can look cheaper than it really is.
 - **Space.** The Gran Turismo DD Pro bundle and the RS50 System include a table clamp. For the ClubSport DD+, Fanatec sells a table clamp separately, or you mount it on a cockpit.
-- **Timing.** The T-GT III has a date. Moza's PS5 bases don't yet.
+- **Timing.** The T-GT III (since 3 December) and Moza's PS5 bases (since 10 December) are both on sale now.
 
 Not sure which mix fits? Our setup match asks five questions about budget, platform, space, experience and driving style, and shows setups that fit. The order never depends on commission. Want the wider picture? See [everything announced at SimRacing Expo 2026](/blog/simracing-expo-2026-announcements/).
 
 [Find your setup](/#setup-match) · [More articles on the blog](/blog/)
 
+## FAQ
+
+### Which direct drive wheels work on PS5?
+
+Only bases with an official PlayStation licence. On sale now: the Fanatec Gran Turismo DD Pro (8 Nm, €499.95 base only) and ClubSport DD+ (18 Nm, €799.95), the PS/PC versions of the Logitech G RS50 Base and PRO DD11, the Thrustmaster T598 Servo Base and T-GT III bundle, and since 10 December 2026 Moza's R16S Ultra (€699 base only) and R5S Pro set (€499).
+
+### Is the Moza R16S Ultra officially licensed for PS5?
+
+Yes. Moza calls the R5S Pro and R16S Ultra officially licensed for PlayStation and put them on sale on 10 December 2026. They work on PS5 and PS4. Moza says they also support PC, which Sony has not tested or endorsed.
+
+### Does the Fanatec CSL DD work on PS5?
+
+No. Fanatec states the CSL DD "is not compatible with any PlayStation console and cannot be upgraded to achieve compatibility". A PlayStation-ready steering wheel does not change that: the base itself must be licensed.
+
+### What is the cheapest direct drive wheel for PS5?
+
+Base only, the Thrustmaster T598 Servo Base (5 Nm) and the Logitech G RS50 Base for PS/PC (8 Nm) cost €399.99 each on their makers' EU stores. As a complete set with wheel and pedals, Moza's R5S Pro costs €499.
+
 ## Sources
 
+- [Moza Racing: PlayStation officially licensed direct drive lineup](https://mozaracing.com/blogs/news/moza-playstation-officially-licensed-direct-drive-lineup)
 - [Moza Racing: PS5 racing wheels at TGS 2026](https://eu.mozaracing.com/blogs/news/moza-tgs-2026)
 - [Thrustmaster: T-GT III announcement](https://www.thrustmaster.com/t-gt-iii/)
 - [Fanatec Community: New Bundle Pricing and Contents](https://forum.fanatec.com/news/new-bundle-pricing-and-contents-r599/)

@@ -1,9 +1,9 @@
 ---
 slug: sim-racing-cockpit-guide
-title: "Sim racing cockpit guide: choose a rig, from €379"
+title: "Sim racing cockpit guide 2027: how to choose (from €379)"
 description: "How to choose a sim racing cockpit: profile or tube frame, flex under direct drive, seat and monitor mount. Bare profile rigs from €379 to €899."
 datePublished: 2026-11-19
-dateModified: 2026-12-06
+dateModified: 2026-12-20
 updatedLine: true
 keyword: sim racing cockpit
 ---
@@ -78,6 +78,20 @@ Using only the facts above:
 Still choosing the wheel base that goes in it? Our match on the [home page](/) asks five questions, and the [wheel base comparison](/wheel-bases/compare/) lists torque, platform and price per Nm, with Sim-Lab's store in the brand stores list.
 
 [Find your setup](/#setup-match) · [More articles on the blog](/blog/)
+
+## FAQ
+
+### Do I need a cockpit for sim racing?
+
+Not for a belt or entry wheel: a desk or wheel stand works. With a direct drive base and a load cell brake, a rigid cockpit keeps the wheel and pedals in place. For its 25 Nm Podium bases, Fanatec says a very strong cockpit is particularly important.
+
+### How much does a sim racing cockpit cost?
+
+Sim-Lab's bare aluminium profile cockpits run from €379.00 (GT1 Evo) to €899.00 (P1X Ultimate) on its EU store. A monitor mount and a seat cost extra.
+
+### Profile rig or tube frame: which is better?
+
+Neither is better by default. A profile rig adjusts along slots and lets you bolt accessories anywhere on the frame. A tube frame adjusts differently, so check the range of the wheel and pedal mounts before you buy.
 
 ## Sources
 

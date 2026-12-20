@@ -3,7 +3,7 @@ slug: simracing-expo-2026-announcements
 title: "SimRacing Expo 2026: New Wheelbases and Wheels Announced"
 description: "Asetek DD10, PXN S16, Moza's first PS5 bases and Fanatec Project Obsidian: what was announced at SimRacing Expo Frankfurt 2026, with prices and dates."
 datePublished: 2026-10-19
-dateModified: 2026-12-06
+dateModified: 2026-12-20
 keyword: simracing expo 2026
 ---
 
@@ -67,7 +67,7 @@ Moza first showed its PlayStation 5 line-up at Tokyo Game Show on 17 September 2
 - **R16S Ultra Racing Simulator:** the R16S wheelbase plus a steering wheel
 - **R16S Ultra Direct Drive Wheel Base:** the base on its own
 
-Moza says this is its first officially licensed hardware for PS5, with native support for Gran Turismo 7. Two things are still open. Moza has **not yet announced prices, torque figures or a release date**. It also notes that the products will work with PS5 **subject to Sony's final product approval**.
+Moza says this is its first officially licensed hardware for PS5, with native support for Gran Turismo 7. **Update 20 December 2026:** the line-up went on sale on 10 December 2026. The R16S Ultra base costs €699 (18 N·m peak torque), the R16S Ultra Racing Simulator €799 and the R5S Pro set €499 (6 N·m peak torque). Details in our [PS5 direct drive guide](/blog/ps5-direct-drive-wheels-2026/).
 
 ## Fanatec Project Obsidian and Trak Racer
 
@@ -86,15 +86,30 @@ Trak Racer showed two TRZ motorcycle simulators, licensed racing simulators and 
 Expo news is exciting, but most of it isn't on sale yet. Some practical points:
 
 - **Want direct drive soon?** The Asetek DD10 has a confirmed price and a date only days away. Just check the platform: it supports PC, and Xbox only with an Xbox-compatible Asetek wheel.
-- **On PS5?** Moza's PS5 bases are announced, but without a price, torque figures or Sony's final approval, you can't plan around them yet. Read our guide to [PS5 direct drive wheels in 2026](/blog/ps5-direct-drive-wheels-2026/) for the options you can buy today.
+- **On PS5?** Moza's PS5 bases have been on sale since 10 December 2026: the R16S Ultra base costs €699 and the R5S Pro set €499. Read our guide to [PS5 direct drive wheels in 2026](/blog/ps5-direct-drive-wheels-2026/) for the options you can buy today.
 - **Prototypes are not products.** Project Obsidian and ClubSport Pedals V4 are aimed at 2027. Specs and prices can still change.
 
 The safest way to choose is to start from your own situation: budget, platform, space and how seriously you race. Our setup match asks exactly those questions and shows setups that fit. The order never depends on commission.
 
 [Find your setup](/#setup-match) · [More articles on the blog](/blog/)
 
+## FAQ
+
+### What was announced at SimRacing Expo 2026?
+
+At SimRacing Expo Frankfurt (16 to 18 October 2026) the main news was the Asetek Racing DD10 direct drive base, the Asetek GT Nova wheel, PXN's S16 and S23, Moza's first PS5 line-up and Fanatec's Project Obsidian wheel prototype, on a stand shared with Trak Racer.
+
+### Are Moza's PS5 wheel bases on sale?
+
+Yes. Moza's R5S Pro set (€499), R16S Ultra Racing Simulator (€799) and R16S Ultra base (€699) went on sale on 10 December 2026.
+
+### When is the Fanatec Project Obsidian wheel coming out?
+
+Fanatec gives 2027 as the launch target, with no price yet.
+
 ## Sources
 
+- [Moza Racing: PlayStation officially licensed direct drive lineup](https://mozaracing.com/blogs/news/moza-playstation-officially-licensed-direct-drive-lineup)
 - [Asetek: Asetek Racing at SimRacing Expo: what you missed](https://www.asetek.com/simsports/blogs/asetek-racing-at-simracing-expo-what-you-missed/)
 - [Asetek: DD10 Wheelbase](https://www.asetek.com/simsports/landing/dd10-wheelbase/)
 - [PXN press release via Games Press: S16 at SimRacing Expo Frankfurt 2026](https://www.gamespress.com/PXN-Brings-S16-Direct-Drive-Wheel-Base-to-Europe-for-First-Hands-On-Se)

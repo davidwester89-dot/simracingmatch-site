@@ -1,9 +1,9 @@
 ---
 slug: load-cell-pedals
-title: "Load cell pedals 2026: worth it? Sets and prices compared"
-description: "Which load cell pedals fit your wheel base, console and budget? Sets from Fanatec, Logitech G, Moza and more: brake force, PS5/Xbox/PC and price."
+title: "Load cell pedals 2027: are they worth it? 12 sets compared"
+description: "Are load cell pedals worth it? 12 sets from €149.99 compared: Fanatec, Logitech G, Moza, Thrustmaster, Sim-Lab and Asetek, by brake force and price."
 datePublished: 2026-11-05
-dateModified: 2026-12-08
+dateModified: 2026-12-20
 updatedLine: true
 keyword: load cell pedals
 ---
@@ -58,7 +58,7 @@ On PC, most of these sets also run on their own via USB, next to any wheel base.
 
 On consoles, the pedals must go through a licensed wheel base:
 
-- **PlayStation 5:** Fanatec's CSL Elite Pedals V2 work on PS4 and PS5 "if connected to a PlayStation-licensed Fanatec Wheel Base". For Logitech G, "Console compatibility requires connection to a compatible Logitech G Wheel". Thrustmaster's Raceline Pedals III LC and LC Upgrade work on PS5 "with Thrustmaster Force Feedback racing wheel bases". Moza does not list PS5 for these pedals; its first PS5 bases still await Sony's final approval (see [Moza's PS5 wheels](/blog/ps5-direct-drive-wheels-2026/)).
+- **PlayStation 5:** Fanatec's CSL Elite Pedals V2 work on PS4 and PS5 "if connected to a PlayStation-licensed Fanatec Wheel Base". For Logitech G, "Console compatibility requires connection to a compatible Logitech G Wheel". Thrustmaster's Raceline Pedals III LC and LC Upgrade work on PS5 "with Thrustmaster Force Feedback racing wheel bases". Moza does not list PS5 for these pedals; its first PS5 line-up went on sale on 10 December 2026, with SRP Lite2 pedals in the R5S Pro set (see [Moza's PS5 wheels](/blog/ps5-direct-drive-wheels-2026/)).
 - **Xbox:** Fanatec pedals need a compatible Fanatec base "combined with an XBOX-licensed Fanatec Steering Wheel". Moza lists the CRP2 for "PC and Xbox systems". Logitech G and Thrustmaster again work through their own bases.
 - **Logitech G29, G920 or G923:** Logitech says "Connection to G29/G920/G923 requires Racing Adapter". On PC, a USB pedal set can run next to these wheels in games that support a second controller.
 
@@ -81,6 +81,28 @@ By platform: on PS5 and Xbox, choose pedals from the brand of your wheel base. O
 {{amazon:B0F94F27XV,B0FKGWRQ29,B07W5JKTTH,B0FKGDN7H6,B0G3PW11ZD}}
 
 [Find your setup](/#setup-match) · [More articles on the blog](/blog/)
+
+## FAQ
+
+### What is a load cell brake pedal?
+
+A brake pedal with a force sensor. It measures how hard you press, not how far the pedal moves, so you brake by pressure as in a real car. Many sets pair a load cell brake with Hall sensors on the throttle and clutch.
+
+### Are load cell pedals worth it?
+
+The makers point to one gain: consistency. You learn to brake by pressure, which is easier to repeat lap after lap. No maker publishes a lap time gain. Plan a firm mount: Logitech G says about 30 kg is the limit for pedals on the floor unless they are secured.
+
+### What are the cheapest load cell pedals?
+
+In our table: the Logitech G RS Pedals (€149.99), the Moza SRP2 (€159.00) and the Fanatec CSL Pedals LC (€179.90). Own Thrustmaster Raceline pedals? The Raceline LC Upgrade kit adds a load cell brake for €139.99.
+
+### Can I add a load cell to the pedals I already have?
+
+Only with a kit made for your set. Thrustmaster's Raceline LC Upgrade (€139.99) fits the Raceline Pedals LTE and Raceline Pedals III. For other pedals, check the maker's own accessory page before you buy a separate load cell.
+
+### Do load cell pedals work on PS5 and Xbox?
+
+Through the right wheel base. On PS5, Fanatec pedals need a PlayStation-licensed Fanatec base, Logitech G pedals a compatible Logitech G wheel and Thrustmaster's Raceline LC pedals a Thrustmaster force feedback base. Moza lists the CRP2 for PC and Xbox. On PC you can mix brands over USB.
 
 ## Sources
 

@@ -186,6 +186,8 @@ const FOTO = /[\\/]img[\\/](blog|rig)[\\/]/; // rig: productfoto's rig-configura
 // Track prints 19-12: nieuwe shopbestanden en de sitebrede nav-/footerlink + CSP-bron tellen niet mee.
 const PRINTS_1912 = (f) => /^dist[\\/](prints[\\/]|img[\\/]prints[\\/]|og[\\/]prints|fonts[\\/](barlow|LICENSE-Barlow)|js[\\/](prints|lib[\\/]poster))/.test(f);
 const zonderPrints = (s) => s.replace('<li><a href="/prints/">Track prints</a></li>', '').replaceAll('<a href="/prints/">Track prints</a>', '').replaceAll('<a href="/prints/" aria-current="page">Track prints</a>', '').replace(' https://srm-prints.matchteller.workers.dev', '').replace(/\n<url><loc>https:\/\/simracingmatch\.com\/prints\/[^\n]*<\/url>/g, '');
+// SEO-ronde 20-12 (Dave): alle blogposts + blogindex, wheel-bases (hub nieuw), home, sitemap: eigen bodywijziging, vastgepind in l7/seo/wheelbases-tests.
+const SEO_2012 = (f) => /^dist[\\/](blog|wheel-bases)[\\/]/.test(f) || f === join('dist', 'index.html') || f === join('dist', 'sitemap.xml');
 const AEO_1712 = (f) => f === join('dist', 'robots.txt') || f === join('dist', 'llms.txt');
 const zonderFaqLd = (s) => s.replace(/<script type="application\/ld\+json">\{"@context":"https:\/\/schema\.org","@type":"FAQPage"[\s\S]*?<\/script>\n?/, '');
 const DR_0212 = new Set(['dist/index.html', 'dist/js/q1.js', 'dist/wheel-bases/compare/index.html', 'dist/disclaimer/index.html']);
@@ -206,11 +208,12 @@ const AUTEUR_DIST = new Set(['/blog/best-direct-drive-wheel-base-under-500/', '/
 test('Asetek B: alleen bestaande woorden; build byte-gelijk aan de stand vóór B na het terugzetten van de B-links (ranking, datums, tabellen, bronnen)', (t) => {
   build();
   const b = basis(); if (!b) { t.skip(`${PRE_B} niet in deze clone`); return; }
-  let metB = 0;
+  let metB = 0, seoB = 0;
   for (const f of walk('dist')) {
     if (f === join('dist', 'favicon.ico')) continue; // favicon.ico erbij 13-12
     if (f === join('dist', 'contact', 'index.html') || AUTEUR_DIST.has(f)) continue; // auteursnamen 6-12: eigen bodywijziging (datumlift)
-    if (AEO_1712(f) || PRINTS_1912(f)) continue;
+    if (SEO_2012(f) && new RegExp(B_RE.source).test(readFileSync(f, 'utf8'))) seoB++; // B-links blijven aanwezig op de SEO-pagina's
+    if (AEO_1712(f) || PRINTS_1912(f) || SEO_2012(f)) continue;
     if (DR_0212.has(f) || f === WK48 || SIMLAB_0212.has(f) || G3_0212.has(f) || AMAZON_0212.has(f) || RAZER_0312.has(f) || WALL_JS.test(f) || FOTO.test(f)) continue;
     const o = join(b, 'dist', relative('dist', f));
     assert.ok(existsSync(o), `nieuw bestand ${f}`);
@@ -223,7 +226,7 @@ test('Asetek B: alleen bestaande woorden; build byte-gelijk aan de stand vóór 
     metB++;
   }
   for (const f of walk(join(b, 'dist'))) if (!FOTO.test(f)) assert.ok(existsSync(join('dist', relative(join(b, 'dist'), f))), `weg: ${f}`);
-  assert.ok(metB > 0);
+  assert.ok(metB > 0 || seoB > 0);
 });
 
 test('Asetek B: negatieve tests (plek en L7-unwrap)', () => {

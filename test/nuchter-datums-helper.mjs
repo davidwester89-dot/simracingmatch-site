@@ -26,4 +26,6 @@ const _n6 = nachtrun0612Datum;
 export const AUTEUR_TEST = new Set(['/blog/best-direct-drive-wheel-base-under-500/', '/blog/moza-ford-mustang-gtd-wheel/', '/blog/pxn-v10-pro-review/', '/blog/razer-headset-sim-racing/', '/blog/sim-lab-gt1-evo-vs-gt1-pro/', '/blog/sim-racing-button-box/', '/blog/simracing-expo-2026-announcements/', '/blog/simsonn-hs-pro-vs-sq-pro/', '/blog/teufel-speakers-sim-racing/', '/wheel-bases/direct-drive-vs-belt/', '/contact/']);
 // Taalronde 20-12: compare + Moza vs Fanatec (L7).
 export const TAAL20_TEST = new Set(['/wheel-bases/compare/', '/wheel-bases/moza-vs-fanatec/']);
-export const next0612Datum = (pad, vorige) => TAAL20_TEST.has(pad) ? '2026-12-20' : TOPKNOP_TEST.has(pad) ? '2026-12-08' /* partnerknop bovenaan 8-12 */ : NEXT_PADEN.has(pad) || AUTEUR_TEST.has(pad) ? '2026-12-06' : _n6(pad, vorige);
+// SEO-ronde 20-12 (Dave): alle blogposts (gerelateerde gidsen + FAQ/titels), alle wheel-base-pagina's (hub-kruimel/FAQ), home (hublink).
+export const SEO20_TEST = (pad) => pad === '/' || /^\/blog\/[^/]+\/$/.test(pad) || pad.startsWith('/wheel-bases/');
+export const next0612Datum = (pad, vorige) => SEO20_TEST(pad) ? '2026-12-20' : TAAL20_TEST.has(pad) ? '2026-12-20' : TOPKNOP_TEST.has(pad) ? '2026-12-08' /* partnerknop bovenaan 8-12 */ : NEXT_PADEN.has(pad) || AUTEUR_TEST.has(pad) ? '2026-12-06' : _n6(pad, vorige);

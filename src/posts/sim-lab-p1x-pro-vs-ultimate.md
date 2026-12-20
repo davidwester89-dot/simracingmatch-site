@@ -1,9 +1,9 @@
 ---
 slug: sim-lab-p1x-pro-vs-ultimate
-title: "Sim-Lab P1X Pro vs Ultimate: which cockpit fits?"
-description: "Sim-Lab P1X Pro or P1X Ultimate? Frame, mounting options, price and which wheel bases and pedals fit, using only Sim-Lab's own product pages."
+title: "Sim-Lab P1X Pro vs Ultimate: what the extra €110 buys"
+description: "Sim-Lab P1X Pro (€789) or P1X Ultimate (€899)? Same footprint, mounts and compatibility; the Ultimate adds fully slotted profiles and straight uprights."
 datePublished: 2026-11-11
-dateModified: 2026-12-06
+dateModified: 2026-12-20
 updatedLine: true
 keyword: sim lab p1x pro vs ultimate
 ---
@@ -77,6 +77,24 @@ This page compares two P1X models. For frame types, rigidity, seat and monitor m
 Sim-Lab's store is in the brand stores list on our [wheel base comparison](/wheel-bases/compare/). Not sure which wheel base and pedals to put in it? Our match on the [home page](/) asks five questions.
 
 [Find your setup](/#setup-match) · [More articles on the blog](/blog/)
+
+## FAQ
+
+### What is the difference between the Sim-Lab P1X Pro and P1X Ultimate?
+
+The frame and €110. Both have the same footprint, wheel mounts, compatibility lists and 3-year warranty. The Ultimate has fully slotted profiles with four slots on each side and straight uprights, which make accessories easier to attach. The Pro uses heavy-duty profiles with bespoke sandwich plates.
+
+### How much does the Sim-Lab P1X Pro cost?
+
+€789.00 as a bare cockpit on Sim-Lab's EU store, €979.00 with the Integrated Vario Single monitor mount and €1,089.00 with the Triple mount. The P1X Ultimate costs €899.00, €1,088.00 and €1,198.00.
+
+### What are the dimensions of the P1X Pro and P1X Ultimate?
+
+Sim-Lab lists the same size for both: 1350 mm long, 580 mm wide (680 mm at the widest point) and 770 mm high.
+
+### Which wheel bases fit the Sim-Lab P1X?
+
+Almost every base we compare. Use the front mount for Simucube and Fanatec DD bases with front holes, the Fanatec DD mount for Fanatec, and the wheel deck for Moza, Logitech G, Thrustmaster and Asetek. The Moza R16 Ultra is not on Sim-Lab's list, so check with Sim-Lab first.
 
 ## Sources
 

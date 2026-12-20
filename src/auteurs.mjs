@@ -26,9 +26,10 @@ export const AUTEUR_PADEN = new Set([
   '/wheel-bases/direct-drive-vs-belt/',
 ]);
 // Datumlift (L7) voor pagina's in AUTEUR_PADEN: lastmod, zichtbare bijgewerkt-datum en dateModified.
-export const tilAuteur = (pg) => (!AUTEUR_PADEN.has(pg.path) ? pg : {
-  ...pg, lastmod: AUTEUR_UPD,
-  ...(pg.stamp ? { stamp: { ...pg.stamp, updated: AUTEUR_UPD } } : {}),
-  ...(pg.article ? { article: { ...pg.article, updated: AUTEUR_UPD } } : {}),
-  ...(pg.schema ? { schema: pg.schema.map((x) => (x && 'dateModified' in x ? { ...x, dateModified: AUTEUR_UPD } : x)) } : {}),
-});
+// Vloer, geen plafond (SEO-ronde 20-12): een latere eigen update van de pagina blijft staan.
+export const tilAuteur = (pg) => { if (!AUTEUR_PADEN.has(pg.path)) return pg; const D = [AUTEUR_UPD, pg.lastmod].filter(Boolean).sort().at(-1); return {
+  ...pg, lastmod: D,
+  ...(pg.stamp ? { stamp: { ...pg.stamp, updated: D } } : {}),
+  ...(pg.article ? { article: { ...pg.article, updated: D } } : {}),
+  ...(pg.schema ? { schema: pg.schema.map((x) => (x && 'dateModified' in x ? { ...x, dateModified: D } : x)) } : {}),
+}; };

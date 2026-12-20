@@ -36,7 +36,7 @@ export const POST_IMAGES = {
         author: 'Logitech G', licence: 'Press image', site: 'Logitech press',
         source: 'https://press.logitech.eu/de-de/logitech-g-bringt-mit-trueforce-lenkrad-ultrarealistische-rennsimulation-auf-playstation4-playstation5-und-pc/',
       }),
-      "Moza R5S Pro and R16S Ultra: Moza's first PS5 bases": img({
+      "Moza R5S Pro and R16S Ultra: on sale since 10 December": img({
         file: 'ps5-moza-ps5-lineup-press', height: 675,
         alt: 'MOZA Racing PS5 line-up: two direct drive wheel bases, two steering wheels and a pedal set, with the PlayStation Official Licensed Product badge',
         caption: 'Official MOZA image of its first PS5 line-up, with the new wheel bases, steering wheels and pedals.',

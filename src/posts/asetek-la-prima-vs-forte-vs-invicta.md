@@ -3,7 +3,7 @@ slug: asetek-la-prima-vs-forte-vs-invicta
 title: "Asetek La Prima vs Forte vs Invicta: which pedals should you buy?"
 description: "Asetek La Prima, Forte or Invicta pedals? Prices, how each brake works, compatibility and which set fits your budget and rig."
 datePublished: 2026-12-08
-dateModified: 2026-12-19
+dateModified: 2026-12-20
 keyword: asetek forte vs invicta
 updatedLine: true
 ---

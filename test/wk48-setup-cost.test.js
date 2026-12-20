@@ -8,14 +8,14 @@ execSync('node build.mjs', { stdio: 'ignore', env: { ...process.env, BASE: '', P
 const h = readFileSync('dist/blog/sim-racing-setup-cost/index.html', 'utf8');
 const main = (h.match(/<main[\s\S]*<\/main>/) || [''])[0];
 test('wk48 setup cost: title, meta, byline, datums (gepubliceerd 26-11, bijgewerkt 3-12)', () => {
-  assert.match(h, /<title>Sim racing setup cost 2026: from €359 to €2,973/);
+  assert.match(h, /<title>Sim racing setup cost 2027: €359, €800 or €2,973 builds/);
   const meta = h.match(/<meta name="description" content="([^"]*)"/)[1];
   assert.ok(meta.length >= 120 && meta.length <= 155, 'meta ' + meta.length);
   assert.match(h, /By (Daan Willems|Rick Postma|Jesse van Dam)</);
   assert.match(h, /"author":\{"@type":"Person","name":"(Daan Willems|Rick Postma|Jesse van Dam)"/);
-  assert.match(h, /"datePublished":"2026-11-26","dateModified":"2026-12-06"/ /* inlink rig-configurator 6-12 (was 4-12 PXN V10 Pro review) */);
+  assert.match(h, /"datePublished":"2026-11-26","dateModified":"2026-12-20"/ /* SEO-ronde 20-12 (titel 2027, FAQ, gerelateerde gidsen); was 6-12 inlink rig-configurator 6-12 (was 4-12 PXN V10 Pro review) */);
   const sm = readFileSync('dist/sitemap.xml', 'utf8');
-  assert.ok(sm.includes('<loc>https://simracingmatch.com/blog/sim-racing-setup-cost/</loc><lastmod>2026-12-06</lastmod>'));
+  assert.ok(sm.includes('<loc>https://simracingmatch.com/blog/sim-racing-setup-cost/</loc><lastmod>2026-12-20</lastmod>'));
 });
 test('wk48 setup cost: geen sponsored link, geen CTA-blok, geen niet-partnermerken bij naam, geen reddit', () => {
   // Sim-Lab (GoAffPro) en PXN (Impact-deeplink ?u= naar de productpagina). Sinds 3-12 ook in de tekst op de productnaam

@@ -60,7 +60,7 @@ export function blogIndexPage(posts) {
   // Hub date: follows the hub's own body only (bodyOnlyHubs, l7.config). The cards show datePublished, so the newest
   // datePublished sets the visible Updated line and the sitemap lastmod; a later update of a post does not lift /blog/ (techronde 19-11).
   // HUB_BODY: last change of the hub's own body (a card's read time changed: gift guide + track prints 19-12).
-  const HUB_BODY = '2026-12-19';
+  const HUB_BODY = '2026-12-20'; // SEO-ronde 20-12: kaarttitels/-meta en leestijden van de posts gewijzigd (was 19-12)
   const newest = [...posts.map((p) => p.datePublished), ...(posts.length ? [HUB_BODY] : [])].sort().at(-1);
   const updated = newest ? `<p class="muted">Updated <time datetime="${newest}">${fmtDate(newest)}</time></p>` : '';
   const list = posts.length
@@ -81,6 +81,23 @@ export function blogIndexPage(posts) {
     noindex: posts.length === 0,
     body: `<article class="prose"><h1>Blog</h1><p class="lead">Practical guides for choosing sim racing gear. Specs and prices from manufacturers, with check dates.</p><p class="post-cta"><a href="/rig-configurator/" class="btn" data-cta="next_step">Build your rig in the configurator</a><a href="/blog/gifts-for-sim-racers/" data-cta="next_step">Gift ideas for sim racers</a><a href="/blog/best-direct-drive-wheel-base-under-500/" data-cta="next_step">Best direct drive base under €500</a></p><p>Here you find buying guides per platform, such as which direct drive wheel bases work on PS5, and news on new wheel bases, wheels and pedals with their prices and launch dates. Every post links to the manufacturer pages it is based on. Not sure where to start? <a href="/#setup-match" data-cta="blog_intro_match" data-quiz="start">${MATCH_CTA}</a>.</p>${list}${updated}</article>`,
   };
+}
+
+// Related guides (SEO 20-12): internal links within a topic cluster, so strong posts (P1X, PS5) lift the rest.
+const CLUSTERS = [
+  ['ps5-direct-drive-wheels-2026', 'best-direct-drive-wheel-base-under-500', 'pxn-v10-pro-review', 'moza-ford-mustang-gtd-wheel', 'simracing-expo-2026-announcements'],
+  ['sim-lab-p1x-pro-vs-ultimate', 'sim-lab-gt1-evo-vs-gt1-pro', 'sim-lab-cockpit-comparison', 'sim-racing-cockpit-guide', 'sim-racing-setup-cost'],
+  ['load-cell-pedals', 'asetek-la-prima-vs-forte-vs-invicta', 'simsonn-hs-pro-vs-sq-pro', 'sim-racing-button-box', 'razer-headset-sim-racing', 'teufel-speakers-sim-racing'],
+];
+const EXTRA = { 'gifts-for-sim-racers': ['sim-racing-setup-cost', 'best-direct-drive-wheel-base-under-500', 'sim-racing-button-box'] };
+function related(slug, posts) {
+  const bySlug = Object.fromEntries(posts.map((p) => [p.slug, p]));
+  const c = CLUSTERS.find((x) => x.includes(slug)) || [];
+  const i = c.indexOf(slug);
+  const own = i < 0 ? (EXTRA[slug] || []) : [...c.slice(i + 1), ...c.slice(0, i)].slice(0, 3);
+  const links = own.filter((s) => bySlug[s]).map((s) => [`/blog/${s}/`, bySlug[s].title]);
+  links.push(c === CLUSTERS[1] ? ['/blog/load-cell-pedals/', bySlug['load-cell-pedals']?.title] : ['/wheel-bases/', 'Sim racing wheel bases: brands, torque and prices']);
+  return `<h2>Related guides</h2><ul class="related">${links.filter(([, t]) => t).map(([h, t]) => `<li><a href="${h}">${esc(t)}</a></li>`).join('')}</ul>`;
 }
 
 export function blogPostPages(posts) {
@@ -122,6 +139,7 @@ export function blogPostPages(posts) {
       body: `<article class="article-body prose"><header class="article-head"><p class="meta"><span class="kicker">Blog</span><time datetime="${p.datePublished}">${fmtDate(p.datePublished)}</time>${p.dateModified !== p.datePublished || p.updatedLine === 'true' ? ` · Updated <time datetime="${p.dateModified}">${fmtDate(p.dateModified)}</time>` : ''} · ${readMin(p.body)} min read</p><h1>${esc(p.title.replace(/\s*\|\s*SimracingMatch\s*$/i, ''))}</h1>
 <p class="src author">By ${AUTEUR}</p></header>
 ${hero}${htmlA}
+${related(p.slug, posts)}
 </article>`,
     };
   });
