@@ -15,7 +15,7 @@ import * as PDFLib from 'pdf-lib';
 import fontkit from '@pdf-lib/fontkit';
 import TRACKS from '../../../src/data/tracks.json';
 import { STYLES, SIZES, FRAMES, FORMATS, PRODUCTS, CASE_MODELS, priceFor, COUNTRIES, NEEDS_STATE, toPDF } from '../../../src/lib/poster.js';
-import { GF, MERCH, MERCH_SIZES, MERCH_FILES } from './merch.js';
+import { GF, MERCH, MERCH_SIZES, MERCH_FILES, DRINK_UIDS } from './merch.js';
 import BOLD from '../fonts/BarlowCondensed-Bold.ttf';
 import MEDIUM from '../fonts/BarlowCondensed-Medium.ttf';
 
@@ -44,7 +44,7 @@ export function printUrl(base, o) {
 }
 
 async function printFile(url) {
-  const m = url.pathname.match(/^\/print\/([a-z0-9-]+)\/([a-z]+)\/(\d+x\d+|tote|case)\.pdf$/);
+  const m = url.pathname.match(/^\/print\/([a-z0-9-]+)\/([a-z]+)\/(\d+x\d+|tote|case|mug|bottle)\.pdf$/);
   if (!m || !BY_ID[m[1]] || !STYLES[m[2]] || !(SIZES[m[3]] || FORMATS[m[3]])) return new Response('Not found', { status: 404 });
   const opts = { style: m[2], size: m[3], ...personal(Object.fromEntries(url.searchParams)) };
   const bytes = await toPDF(BY_ID[m[1]], opts, { PDFLib, fontkit, fonts: { bold: new Uint8Array(BOLD), medium: new Uint8Array(MEDIUM) } });
@@ -95,7 +95,8 @@ async function merchCheckout(req, env, origin, b) {
   const product = b.product;
   const phone = MERCH[product].phone;
   const model = phone && CASE_MODELS[b.model] ? b.model : '';
-  const size = phone ? 'case' : MERCH_SIZES.includes(b.size) ? b.size : null;
+  const one = MERCH[product].one;
+  const size = phone ? 'case' : one || (MERCH_SIZES.includes(b.size) ? b.size : null);
   const addr = address(b);
   const missing = [...(phone ? (model ? [] : ['model']) : size ? [] : ['size']), ...addressMissing(addr)];
   if (missing.length) return json({ error: 'missing', fields: missing }, 422, origin);
@@ -104,7 +105,7 @@ async function merchCheckout(req, env, origin, b) {
   await env.DB.prepare(`INSERT INTO srm_print_order (id, created, status, track, style, size, frame, eur, address, email, product, model)
     VALUES (?1, ?2, 'open', 'goodfellas', 'black', ?3, 'none', ?4, ?5, ?6, ?7, ?8)`)
     .bind(id, new Date().toISOString(), size, eur, JSON.stringify(addr), addr.email, product, model).run();
-  return pay(env, req, origin, id, eur, addr.email, `${MERCH[product].label} ${phone ? CASE_MODELS[model] : size} #${id}`, `${GF}/merch-bedankt.html?order=${id}`, `${GF}/merch.html`);
+  return pay(env, req, origin, id, eur, addr.email, `${MERCH[product].label}${phone ? ' ' + CASE_MODELS[model] : one ? '' : ' ' + size} #${id}`, `${GF}/merch-bedankt.html?order=${id}`, `${GF}/merch.html`);
 }
 
 function address(b) {
@@ -143,9 +144,11 @@ async function sendToGelato(env, o, self) {
   const uids = JSON.parse(env.GELATO_UIDS || '{}');
   const merch = MERCH[o.product];
   const key = merch ? (merch.phone ? `case:${o.model}` : o.product) : o.product === 'case' ? `case:${o.model}` : o.product === 'tote' ? 'tote' : o.frame && o.frame !== 'none' ? `${o.size}:${o.frame}` : o.size;
-  const productUid = merch && !merch.phone ? merch.uid(o.size) : uids[key];
+  const productUid = merch && !merch.phone ? merch.uid(o.size) : DRINK_UIDS[o.product] || uids[key];
   if (!productUid) return { ok: false, reason: 'no_uid ' + key };
-  const files = merch ? (merch.phone ? [{ type: 'default', url: MERCH_FILES.case }] : [{ type: 'default', url: MERCH_FILES.front }, { type: 'back', url: MERCH_FILES.back }]) : [{ type: 'default', url: printUrl(self, o) }];
+  const files = merch
+    ? (merch.phone ? [{ type: 'default', url: MERCH_FILES.case }] : merch.one ? [{ type: 'default', url: MERCH_FILES[merch.one] }] : [{ type: 'default', url: MERCH_FILES.front }, { type: 'back', url: MERCH_FILES.back }])
+    : [{ type: 'default', url: printUrl(self, o) }];
   const addr = JSON.parse(o.address);
   const body = {
     orderType: env.GELATO_MODE === 'order' ? 'order' : 'draft',
