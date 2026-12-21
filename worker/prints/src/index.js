@@ -249,6 +249,10 @@ export default {
           const r = await fetch(`https://product.gelatoapis.com/v3/products/${encodeURIComponent(parts[2])}/prices?country=${country}&currency=EUR`, { headers: h });
           return json(await r.json(), r.status);
         }
+        if (parts[1] === 'template' && /^[0-9a-f-]{36}$/.test(parts[2] || '')) {
+          const r = await fetch(`https://ecommerce.gelatoapis.com/v1/templates/${parts[2]}`, { headers: h });
+          return json(await r.json(), r.status);
+        }
         if (parts[1] === 'product' && parts[2]) {
           const r = await fetch(`https://product.gelatoapis.com/v3/products/${encodeURIComponent(parts[2])}`, { headers: h });
           return json(await r.json(), r.status);
