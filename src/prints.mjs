@@ -2,7 +2,7 @@
 // Checkout runs on the srm-prints worker (worker/prints): Mollie payment → Gelato order, no manual step.
 import { readFileSync } from 'node:fs';
 import { SITE, esc, ORG, fmtDate } from './layout.mjs';
-import { STYLES, SIZES, FRAMES, FRAMED_EUR, COUNTRIES, NEEDS_STATE, toSVG } from './lib/poster.js';
+import { STYLES, SIZES, FRAMES, FRAMED_EUR, PRODUCTS, CASE_MODELS, COUNTRIES, NEEDS_STATE, toSVG } from './lib/poster.js';
 import { NOTES } from './data/track-notes.mjs';
 
 export const PRINTS_DATE = '2026-12-21';
@@ -23,6 +23,7 @@ const SHIP_FAQ = [
   ['Is shipping included?', `Yes. The price you see is the price you pay, including VAT and shipping to the ${Object.keys(COUNTRIES).length} countries we deliver to.`],
   ['What paper do you print on?', 'Thick matte poster paper (around 200 gsm) with a soft, non-reflective finish. It is printed in high resolution from a vector file, so lines and text stay razor sharp at every size.'],
   ['Can I order it framed?', `Yes. Choose a black, white or oak wooden frame with a shatterproof plexiglass front and it arrives ready to hang: ${Object.entries(FRAMED_EUR).map(([k, v]) => `${SIZES[k].label} ${eur(v)}`).join(', ')}, including shipping. Without a frame you get the print only, in a standard frame size.`],
+  ['Is the design also on a tote bag or phone case?', `Yes. Pick <strong>Tote bag</strong> for a black cotton tote with the circuit in white (${'€'}${PRODUCTS.tote.eur}), or <strong>Phone case</strong> for a tough glossy case for ${Object.keys(CASE_MODELS).length} iPhone and Galaxy models (${'€'}${PRODUCTS.case.eur}). Both include shipping and can carry your name and lap time.`],
   ['Can I add my name and lap time?', 'Yes, for free. Add your driver name, your personal best lap time and your car number, and they are printed under the circuit name. Personalised posters are made just for you, so they cannot be returned unless they arrive damaged.'],
   ['What if my poster arrives damaged?', `Email <a href="mailto:${SITE.email}">${SITE.email}</a> with a photo within 14 days and we send a new one at no cost.`],
 ];
@@ -65,6 +66,8 @@ ${faqHtml(faq)}${UPD}`,
 const optStyle = (t) => Object.entries(STYLES).map(([k, s], i) => `<label class="pr-sw"><input type="radio" name="style" value="${k}"${i === 0 ? ' checked' : ''}><span class="pr-sw-c" style="background:${s.bg};border-color:${s.line}"><i style="background:${s.line}"></i></span><span>${s.label}</span></label>`).join('');
 const optSize = () => Object.entries(SIZES).map(([k, s], i) => `<label class="pr-sz" data-size="${k}"><input type="radio" name="size" value="${k}"${i === 1 ? ' checked' : ''}><span><b>${s.label}</b><small>${s.in}</small></span><span class="pr-sz-p">${eur(s.eur)}</span></label>`).join('');
 const optFrame = () => Object.entries(FRAMES).map(([k, f], i) => `<label class="pr-sw pr-fr"><input type="radio" name="frame" value="${k}"${i === 0 ? ' checked' : ''}><span class="pr-sw-c pr-fr-${k}"${f.color ? ` style="border-color:${f.color}"` : ''}><i></i></span><span>${f.label}</span></label>`).join('');
+const optProduct = () => Object.entries(PRODUCTS).map(([k, p], i) => `<label class="pr-pt"><input type="radio" name="product" value="${k}"${i === 0 ? ' checked' : ''}><span>${p.label}</span></label>`).join('');
+const modelOpts = () => `<option value="">Choose your phone…</option>` + Object.entries(CASE_MODELS).map(([k, l]) => `<option value="${k}">${esc(l)}</option>`).join('');
 const countryOpts = () => `<option value="">Choose…</option>` + Object.entries(COUNTRIES).sort((a, b) => a[1].localeCompare(b[1])).map(([c, n]) => `<option value="${c}">${esc(n)}</option>`).join('');
 
 const productPage = (t, i) => {
@@ -101,9 +104,11 @@ const productPage = (t, i) => {
 <form class="pr-buy" id="pr-form" novalidate data-api="${PRINTS_API}" data-track="${t.id}">
 <h1>${esc(t.title)} circuit poster</h1>
 <p class="pr-price"><b id="pr-price">${eur(SIZES['50x70'].eur)}</b> <span class="muted">incl. VAT and shipping</span></p>
-<fieldset class="pr-fs"><legend>Style</legend><div class="pr-sws">${optStyle(t)}</div></fieldset>
-<fieldset class="pr-fs"><legend>Size</legend><div class="pr-szs">${optSize()}</div></fieldset>
-<fieldset class="pr-fs"><legend>Frame</legend><div class="pr-sws pr-frs">${optFrame()}</div></fieldset>
+<fieldset class="pr-fs"><legend>Product</legend><div class="pr-pts">${optProduct()}</div></fieldset>
+<fieldset class="pr-fs" id="pr-model" hidden><legend>Phone</legend><select name="model" class="pr-model">${modelOpts()}</select></fieldset>
+<fieldset class="pr-fs" id="pr-style"><legend>Style</legend><div class="pr-sws">${optStyle(t)}</div></fieldset>
+<fieldset class="pr-fs" id="pr-size"><legend>Size</legend><div class="pr-szs">${optSize()}</div></fieldset>
+<fieldset class="pr-fs" id="pr-frame"><legend>Frame</legend><div class="pr-sws pr-frs">${optFrame()}</div></fieldset>
 <fieldset class="pr-fs"><legend>Make it yours <span class="muted">(optional, free)</span></legend>
 <div class="pr-pers"><label>Driver name<input name="driver" maxlength="28" autocomplete="nickname" placeholder="Your name"></label>
 <label>Lap time<input name="laptime" maxlength="12" inputmode="decimal" placeholder="2:17.432"></label>
