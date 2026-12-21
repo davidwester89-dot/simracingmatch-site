@@ -40,4 +40,7 @@ export const NOTES = {
   'buenos-aires': ['The Oscar y Juan Gálvez circuit in Buenos Aires is Argentina’s classic racing venue, named after two racing brothers.', ['the Ascari curve', 'the long straights']],
   johannesburg: ['Kyalami north of Johannesburg is a high-altitude circuit with fast sweeps and elevation changes.', ['Crowthorne', 'Barbecue', 'Sunset']],
   'watkins-glen': ['Watkins Glen in upstate New York is a fast, flowing classic, much loved in endurance racing and in sims.', ['the Esses', 'the Bus Stop', 'the Boot', 'the Outer Loop']],
+  nordschleife: ['The Nordschleife winds almost 21 km through the Eifel forests around the village of Nürburg, with more than 70 corners, blind crests and jumps.', ['Hatzenbach', 'Flugplatz', 'Fuchsröhre', 'Bergwerk', 'the Karussell', 'Pflanzgarten', 'Döttinger Höhe']],
+  sebring: ['Sebring in Florida was built on a wartime airfield and is famous for its bumpy concrete runway sections, home of the classic 12-hour race.', ['Turn 1', 'the Hairpin', 'the Ullman Straight', 'Sunset Bend']],
+  bathurst: ['Mount Panorama in Bathurst is a public road circuit that climbs a mountain, runs along the narrow top and plunges back down Conrod Straight.', ['Hell Corner', 'the Cutting', 'Skyline and the Esses', 'the Dipper', 'Forrest’s Elbow', 'the Chase']],
 };
