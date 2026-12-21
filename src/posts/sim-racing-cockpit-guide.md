@@ -1,9 +1,9 @@
 ---
 slug: sim-racing-cockpit-guide
-title: "Sim racing cockpit guide 2027: how to choose (from €379)"
-description: "How to choose a sim racing cockpit: profile or tube frame, flex under direct drive, seat and monitor mount. Bare profile rigs from €379 to €899."
+title: "Best sim racing cockpit 2027: budget pick and how to choose"
+description: "The best sim racing cockpit for your budget: profile or tube frame, flex under direct drive, with or without seat. Bare profile rigs from €379 to €899."
 datePublished: 2026-11-19
-dateModified: 2026-12-20
+dateModified: 2026-12-21
 updatedLine: true
 keyword: sim racing cockpit
 ---
@@ -66,7 +66,7 @@ On 16 November, Sim-Lab's EU store listed these regular prices for the Netherlan
 
 So within one brand, a bare profile cockpit runs from €379 to €899. Seat bundles showed a lower price without an end date, so we leave those out. We only list prices from makers' own pages; other brands are not in this guide. For the P1X pair in detail, read [Sim-Lab P1X Pro vs Ultimate](/blog/sim-lab-p1x-pro-vs-ultimate/). For the full rig with wheel base and pedals, see [what a sim racing setup costs](/blog/sim-racing-setup-cost/).
 
-## Which rig fits you
+## Best sim racing cockpit for your budget
 
 Using only the facts above:
 
@@ -88,6 +88,18 @@ Not for a belt or entry wheel: a desk or wheel stand works. With a direct drive 
 ### How much does a sim racing cockpit cost?
 
 Sim-Lab's bare aluminium profile cockpits run from €379.00 (GT1 Evo) to €899.00 (P1X Ultimate) on its EU store. A monitor mount and a seat cost extra.
+
+### What is the best budget sim racing cockpit?
+
+In this guide it is the Sim-Lab GT1 Evo: €379.00 bare on Sim-Lab's EU store, an aluminium profile frame rated for a 40 Nm wheel base and a 180 kg driver. A seat and monitor mount cost extra.
+
+### Should I buy a sim racing cockpit with a seat?
+
+Only if you have no suitable seat yet. On all Sim-Lab cockpits the seat is optional: you can add bucket seat brackets and a seat slider, and fit a seat you already own. A wheel stand in front of a chair takes less room, but the chair can roll back under hard braking.
+
+### Can I build a DIY sim racing cockpit?
+
+Yes. Profile rigs are slotted aluminium extrusions bolted together, so you can build one from loose profiles. Check two things: the frame must not flex under your wheel base torque, and the pedal plate must stay put under a load cell brake.
 
 ### Profile rig or tube frame: which is better?
 

@@ -52,7 +52,7 @@ Small budget, big effect. These work with almost any setup.
 
 The **BlackShark V3 X HyperSpeed** is the safe choice: 2.4 GHz wireless, 270 g and up to 70 hours of battery. The **Kraken V4 X Sensa HD Haptics** turns engine and kerb sound into vibration in the earcups, a fun extra for someone who has everything. Our [Razer headset comparison](/blog/razer-headset-sim-racing/) covers all three Razer models.
 
-A shifter is the gift most wheel sets leave out. The **Simsonn HS Pro** switches between H-pattern and sequential and has a real notch going into each gear; the **HB Pro** handbrake is the rally and drift add-on. Our [Simsonn HS Pro vs SQ Pro](/blog/simsonn-hs-pro-vs-sq-pro/) comparison has the details.
+A shifter is the gift most wheel sets leave out. The **Simsonn HS Pro** switches between H-pattern and sequential and has a real notch going into each gear; the **HB Pro** handbrake is the rally and drift add-on. Our [Simsonn HS Pro vs SQ Pro](/blog/simsonn-hs-pro-vs-sq-pro/) comparison has the details. A smaller extra: a pair of [sim racing gloves](/blog/best-sim-racing-gloves/), from about US$60.
 
 ### A poster of their favourite circuit
 
