@@ -3,7 +3,7 @@ slug: gifts-for-sim-racers
 title: "Gifts for sim racers 2026: the best picks by budget"
 description: "Christmas gifts for sim racers in four budgets: headsets, shifters and button boxes under €150, a wheel set under €300, direct drive and rigs above."
 datePublished: 2026-12-05
-dateModified: 2026-12-20
+dateModified: 2026-12-21
 keyword: gifts for sim racers
 updatedLine: true
 ---

@@ -56,7 +56,7 @@ export const printsHub = () => {
 <h2>Four styles, three sizes</h2>
 <p>Every circuit comes in four styles: <strong>Night</strong> (white line on near-black), <strong>Paper</strong> (black on warm white), <strong>Kerb</strong> (red-and-white kerb line) and <strong>Racing Green</strong> (cream on deep green). Sizes are ${Object.values(SIZES).map((s) => `${s.label} (${eur(s.eur)})`).join(', ')}, all including shipping. Every size is also available ready to hang in a black, white or oak frame, from ${eur(FRAMED_EUR['30x40'])}.</p>
 <h2>Made for sim racers</h2>
-<p>Most of these tracks are the ones you lap every week in your sim. Put the circuit where you set your best time above your rig, with your driver name and lap time printed under it. It also makes an easy gift: see our <a href="/blog/gifts-for-sim-racers/">gift guide for sim racers</a>.</p>
+<p>Most of these tracks are the ones you lap every week in your sim. Put the circuit where you set your best time above your rig, with your driver name and lap time printed under it. It also makes an easy gift: see our <a href="/blog/gifts-for-sim-racers/">gift guide for sim racers</a>. Not sure which circuit, style or size to pick? Read our <a href="/blog/race-track-posters/">guide to race track posters</a>.</p>
 ${faqHtml(faq)}${UPD}`,
   };
 };

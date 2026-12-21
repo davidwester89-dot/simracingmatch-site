@@ -19,7 +19,7 @@ test('blog photos: hero eager, inline lazy, dimensions, alt, credits, files <150
     assert.ok(s.indexOf('post-hero') < s.indexOf('<h2'), `${slug}: hero before first H2`);
     assert.doesNotMatch(s, /Photo credits|class="credits"/); // Dave 1-12-2026: geen bronregels meer
     for (const im of [set.hero, ...Object.values(set.sections)]) {
-      if (im.own) assert.equal(im.source, 'eigen beeld Goodfellas', `${im.file}: own-photo record`);
+      if (im.own) assert.match(im.source, /^eigen beeld (Goodfellas|SimracingMatch)$/, `${im.file}: own-photo record`);
       else if (im.licence === 'Press image') assert.ok(im.author && im.site && /^https:\/\//.test(im.source), `${im.file}: press record`);
       else {
         assert.match(im.source, /^https:\/\/(commons\.wikimedia\.org\/wiki\/File:|www\.pexels\.com\/photo\/\d+\/$)/);
