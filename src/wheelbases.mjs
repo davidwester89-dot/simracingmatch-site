@@ -35,6 +35,7 @@ export const NEXT_DATE = '2026-12-06';
 export const TAAL20_DATE = '2026-12-20'; // next-step box (rig configurator, gift guide, comparisons) on compare, torque, Moza vs Fanatec
 /** SEO round 20-12 (Dave 20-12): hub /wheel-bases/, FAQ on compare and direct drive vs belt, Moza PS5 launch (10-12) in the text, titles 2027. L7. */
 export const SEO20_DATE = '2026-12-20';
+export const TAAL21_DATE = '2026-12-21'; // hub: 'In our table those are A, B and C' (was 'that is A, B, C')
 /** Moza PS5 line-up, on sale 10-12-2026 (mozaracing.com news, read 20-12). Not in BASES until the next full price check of the EU store. */
 export const MOZA_PS5 = { r16s: 699, r16sNm: 18, r16sSim: 799, r5s: 499, r5sNm: 6, date: '10 December 2026', url: 'https://mozaracing.com/blogs/news/moza-playstation-officially-licensed-direct-drive-lineup' };
 export const PTAG = '<span class="ptag">Partner<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 10.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
@@ -469,14 +470,14 @@ export const wbHub = (() => {
     crumb: 'Wheel bases',
     keyword: 'sim racing wheel bases',
     description: `Sim racing wheel bases from Moza, Fanatec, Simucube, Asetek, Logitech G and Thrustmaster: ${BASES.length} direct drive bases by torque, platform and price.`,
-    published: SEO20_DATE, updated: SEO20_DATE,
+    published: SEO20_DATE, updated: TAAL21_DATE,
     faq: HUB_FAQ,
     next: [['/wheel-bases/compare/', `Compare all ${BASES.length} wheel bases`], ['/rig-configurator/', 'Build your rig in the configurator'], ['/blog/best-direct-drive-wheel-base-under-500/', 'Best direct drive base under €500']],
     body: `<p class="lead">A wheel base is the motor your steering wheel clicks onto, and it decides how strong and detailed your force feedback feels. We compare ${BASES.length} direct drive wheel bases from six brands, from ${eur(cheapest().price)} to ${eur(Math.max(...BASES.map((b) => b.price)))} and from ${Math.min(...BASES.map((b) => b.nm))} to ${strongest().nm} Nm, using only the makers’ own product pages.</p>
 <h2>Quick answers by platform</h2>
 <ul>
 <li><strong>PC:</strong> every brand works. The lowest regular price is the ${cheapestOn('PC').brand} ${cheapestOn('PC').model} at ${eur(cheapestOn('PC').price)}; the best price per Nm is the ${sortedBases()[0].brand} ${sortedBases()[0].model}.</li>
-<li><strong>PlayStation 5:</strong> the base itself must be licensed. In our table that is ${psBases().map((b) => `${b.brand} ${b.model}`).join(', ')}. Moza’s R16S Ultra (€${MOZA_PS5.r16s}) joined on ${MOZA_PS5.date}. More in <a href="/blog/ps5-direct-drive-wheels-2026/">PS5 direct drive wheels</a>.</li>
+<li><strong>PlayStation 5:</strong> the base itself must be licensed. In our table ${(() => { const n = psBases().map((b) => `${b.brand} ${b.model}`); return n.length === 1 ? `that is ${n[0]}` : `those are ${n.slice(0, -1).join(', ')} and ${n[n.length - 1]}`; })()}. Moza’s R16S Ultra (€${MOZA_PS5.r16s}) joined on ${MOZA_PS5.date}. More in <a href="/blog/ps5-direct-drive-wheels-2026/">PS5 direct drive wheels</a>.</li>
 <li><strong>Xbox:</strong> usually through the steering wheel. Fanatec, Moza, Asetek Racing and Logitech G bases work on Xbox only with one of their Xbox-compatible wheels.</li>
 <li><strong>Under €500:</strong> see the <a href="/blog/best-direct-drive-wheel-base-under-500/">best direct drive bases under €500</a>.</li>
 </ul>
