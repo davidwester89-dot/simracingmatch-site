@@ -169,6 +169,22 @@ export default {
         return await checkout(req, env, origin);
       }
       if (req.method === 'POST' && url.pathname === '/mollie/webhook') return await webhook(req, env);
+      // Setup helper: lists Gelato poster products (portrait) so GELATO_UIDS can be filled. Catalog data only, no secrets.
+      if (req.method === 'GET' && url.pathname === '/gelato/posters') {
+        if (!env.GELATO_KEY) return json({ error: 'no_key' }, 503);
+        const out = [];
+        for (let offset = 0; offset < 1000; offset += 100) {
+          const r = await fetch('https://product.gelatoapis.com/v3/catalogs/posters/products:search', {
+            method: 'POST', headers: { 'x-api-key': env.GELATO_KEY, 'content-type': 'application/json' },
+            body: JSON.stringify({ attributeFilters: { Orientation: ['ver'] }, limit: 100, offset }),
+          });
+          if (!r.ok) return json({ error: 'gelato', status: r.status }, 502);
+          const d = await r.json();
+          for (const p of d.products || []) out.push({ uid: p.productUid, format: p.attributes && p.attributes.PaperFormat, paper: p.attributes && p.attributes.PaperType });
+          if (!d.products || d.products.length < 100) break;
+        }
+        return json({ count: out.length, products: out.filter((p) => /300X400|500X700|700X1000|30X40|50X70|70X100/i.test(p.format || '')) });
+      }
       const m = url.pathname.match(/^\/order\/([a-z0-9]{8})$/);
       if (req.method === 'GET' && m) {
         const o = await env.DB.prepare(`SELECT status FROM srm_print_order WHERE id = ?1`).bind(m[1]).first();
