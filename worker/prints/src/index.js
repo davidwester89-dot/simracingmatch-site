@@ -88,7 +88,14 @@ async function checkout(req, env, origin) {
     VALUES (?1, ?2, 'open', ?3, ?4, ?5, ?12, ?6, ?7, ?8, ?9, ?10, ?11, ?13, ?14)`)
     .bind(id, new Date().toISOString(), track.id, style, size, p.driver, p.laptime, p.car, eur, JSON.stringify(addr), addr.email, frame, product, model).run();
   return pay(env, req, origin, id, eur, addr.email, `SimracingMatch ${product === 'poster' ? 'print' : P.label.toLowerCase()} ${track.title}${SIZES[size] ? ' ' + SIZES[size].label : ''}${frame !== 'none' ? ', ' + FRAMES[frame].label.toLowerCase() : ''}${model ? ', ' + CASE_MODELS[model] : ''} #${id}`,
-    `${SHOP}/prints/thank-you/?order=${id}`, `${SHOP}/prints/${track.id}/`);
+    ...backUrls(b, id, track.id));
+}
+
+// Return and cancel URLs: the GoodFellas shop (NL + EN) sells the same circuit products as SimracingMatch.
+function backUrls(b, id, track) {
+  if (b.site !== 'gf') return [`${SHOP}/prints/thank-you/?order=${id}`, `${SHOP}/prints/${track}/`];
+  const en = b.lang === 'en';
+  return [`${GF}${en ? '/en/shop/thank-you.html' : '/shop/bedankt.html'}?order=${id}`, `${GF}${en ? '/en' : ''}/shop/${track}.html`];
 }
 
 async function merchCheckout(req, env, origin, b) {
@@ -105,7 +112,7 @@ async function merchCheckout(req, env, origin, b) {
   await env.DB.prepare(`INSERT INTO srm_print_order (id, created, status, track, style, size, frame, eur, address, email, product, model)
     VALUES (?1, ?2, 'open', 'goodfellas', 'black', ?3, 'none', ?4, ?5, ?6, ?7, ?8)`)
     .bind(id, new Date().toISOString(), size, eur, JSON.stringify(addr), addr.email, product, model).run();
-  return pay(env, req, origin, id, eur, addr.email, `${MERCH[product].label}${phone ? ' ' + CASE_MODELS[model] : one ? '' : ' ' + size} #${id}`, `${GF}/merch-bedankt.html?order=${id}`, `${GF}/merch.html`);
+  return pay(env, req, origin, id, eur, addr.email, `${MERCH[product].label}${phone ? ' ' + CASE_MODELS[model] : one ? '' : ' ' + size} #${id}`, b.lang === 'en' ? `${GF}/en/merch-thank-you.html?order=${id}` : `${GF}/merch-bedankt.html?order=${id}`, b.lang === 'en' ? `${GF}/en/merch.html` : `${GF}/merch.html`);
 }
 
 function address(b) {
