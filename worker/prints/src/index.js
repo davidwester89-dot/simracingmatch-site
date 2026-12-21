@@ -13,7 +13,7 @@
 import * as PDFLib from 'pdf-lib';
 import fontkit from '@pdf-lib/fontkit';
 import TRACKS from '../../../src/data/tracks.json';
-import { STYLES, SIZES, FRAMES, priceFor, COUNTRIES, NEEDS_STATE, toPDF } from '../../../src/lib/poster.js';
+import { STYLES, SIZES, FRAMES, FORMATS, PRODUCTS, CASE_MODELS, priceFor, COUNTRIES, NEEDS_STATE, toPDF } from '../../../src/lib/poster.js';
 import BOLD from '../fonts/BarlowCondensed-Bold.ttf';
 import MEDIUM from '../fonts/BarlowCondensed-Medium.ttf';
 
@@ -42,8 +42,8 @@ export function printUrl(base, o) {
 }
 
 async function printFile(url) {
-  const m = url.pathname.match(/^\/print\/([a-z0-9-]+)\/([a-z]+)\/(\d+x\d+)\.pdf$/);
-  if (!m || !BY_ID[m[1]] || !STYLES[m[2]] || !SIZES[m[3]]) return new Response('Not found', { status: 404 });
+  const m = url.pathname.match(/^\/print\/([a-z0-9-]+)\/([a-z]+)\/(\d+x\d+|tote|case)\.pdf$/);
+  if (!m || !BY_ID[m[1]] || !STYLES[m[2]] || !(SIZES[m[3]] || FORMATS[m[3]])) return new Response('Not found', { status: 404 });
   const opts = { style: m[2], size: m[3], ...personal(Object.fromEntries(url.searchParams)) };
   const bytes = await toPDF(BY_ID[m[1]], opts, { PDFLib, fontkit, fonts: { bold: new Uint8Array(BOLD), medium: new Uint8Array(MEDIUM) } });
   return new Response(bytes, { headers: { 'content-type': 'application/pdf', 'cache-control': 'public, max-age=86400', 'content-disposition': `inline; filename="${m[1]}-${m[2]}-${m[3]}.pdf"` } });
@@ -64,9 +64,12 @@ async function checkout(req, env, origin) {
   let b;
   try { b = await req.json(); } catch { return json({ error: 'bad_json' }, 400, origin); }
   const track = BY_ID[str(b.track, 40)];
-  const style = STYLES[b.style] ? b.style : null;
-  const size = SIZES[b.size] ? b.size : null;
-  const frame = FRAMES[b.frame] ? b.frame : 'none';
+  const product = PRODUCTS[b.product] ? b.product : 'poster';
+  const P = PRODUCTS[product];
+  const style = P.style || (STYLES[b.style] ? b.style : null);
+  const size = P.size || (SIZES[b.size] ? b.size : null);
+  const frame = product === 'poster' && FRAMES[b.frame] ? b.frame : 'none';
+  const model = product === 'case' && CASE_MODELS[b.model] ? b.model : '';
   const a = b.address || {};
   const addr = {
     firstName: str(a.firstName, 40), lastName: str(a.lastName, 40), addressLine1: str(a.addressLine1, 80), addressLine2: str(a.addressLine2, 80),
@@ -77,6 +80,7 @@ async function checkout(req, env, origin) {
   if (!track) missing.push('track');
   if (!style) missing.push('style');
   if (!size) missing.push('size');
+  if (product === 'case' && !model) missing.push('model');
   for (const k of ['firstName', 'lastName', 'addressLine1', 'postCode', 'city']) if (!addr[k]) missing.push(k);
   if (!COUNTRIES[addr.country]) missing.push('country');
   if (NEEDS_STATE.has(addr.country) && !addr.state) missing.push('state');
@@ -85,14 +89,14 @@ async function checkout(req, env, origin) {
 
   const p = personal(b);
   const id = newId();
-  const eur = priceFor(size, frame);
-  await env.DB.prepare(`INSERT INTO srm_print_order (id, created, status, track, style, size, frame, driver, laptime, car, eur, address, email)
-    VALUES (?1, ?2, 'open', ?3, ?4, ?5, ?12, ?6, ?7, ?8, ?9, ?10, ?11)`)
-    .bind(id, new Date().toISOString(), track.id, style, size, p.driver, p.laptime, p.car, eur, JSON.stringify(addr), addr.email, frame).run();
+  const eur = priceFor(size, frame, product);
+  await env.DB.prepare(`INSERT INTO srm_print_order (id, created, status, track, style, size, frame, driver, laptime, car, eur, address, email, product, model)
+    VALUES (?1, ?2, 'open', ?3, ?4, ?5, ?12, ?6, ?7, ?8, ?9, ?10, ?11, ?13, ?14)`)
+    .bind(id, new Date().toISOString(), track.id, style, size, p.driver, p.laptime, p.car, eur, JSON.stringify(addr), addr.email, frame, product, model).run();
   const self = new URL(req.url).origin;
   const pay = await mollie(env, 'payments', {
     amount: { currency: 'EUR', value: eur.toFixed(2) },
-    description: `SimracingMatch print ${track.title} ${SIZES[size].label}${frame !== 'none' ? ', ' + FRAMES[frame].label.toLowerCase() : ''} #${id}`,
+    description: `SimracingMatch ${product === 'poster' ? 'print' : P.label.toLowerCase()} ${track.title}${SIZES[size] ? ' ' + SIZES[size].label : ''}${frame !== 'none' ? ', ' + FRAMES[frame].label.toLowerCase() : ''}${model ? ', ' + CASE_MODELS[model] : ''} #${id}`,
     redirectUrl: `${SHOP}/prints/thank-you/?order=${id}`,
     cancelUrl: `${SHOP}/prints/${track.id}/`,
     webhookUrl: `${self}/mollie/webhook`,
@@ -106,7 +110,7 @@ async function checkout(req, env, origin) {
 async function sendToGelato(env, o, self) {
   if (!env.GELATO_KEY) return { ok: false, reason: 'no_key' };
   const uids = JSON.parse(env.GELATO_UIDS || '{}');
-  const key = o.frame && o.frame !== 'none' ? `${o.size}:${o.frame}` : o.size;
+  const key = o.product === 'case' ? `case:${o.model}` : o.product === 'tote' ? 'tote' : o.frame && o.frame !== 'none' ? `${o.size}:${o.frame}` : o.size;
   if (!uids[key]) return { ok: false, reason: 'no_uid ' + key };
   const addr = JSON.parse(o.address);
   const body = {

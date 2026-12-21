@@ -1,5 +1,5 @@
 // Track print configurator: live SVG preview, price, then shipping address and checkout via the srm-prints worker.
-import { toSVG, FRAMES, priceFor, NEEDS_STATE } from './lib/poster.js';
+import { toSVG, FRAMES, PRODUCTS, priceFor, NEEDS_STATE } from './lib/poster.js';
 
 const form = document.getElementById('pr-form');
 if (form) {
@@ -12,8 +12,13 @@ if (form) {
   const stateBox = document.getElementById('pr-state');
   const api = form.dataset.api;
   const val = (n) => (form.elements[n] ? String(form.elements[n].value || '').trim() : '');
-  const opts = () => ({ style: val('style'), size: val('size'), frame: val('frame') || 'none', driver: val('driver'), laptime: val('laptime'), car: val('car') });
-  const cost = () => priceFor(val('size'), val('frame') || 'none');
+  const prod = () => (PRODUCTS[val('product')] ? val('product') : 'poster');
+  const opts = () => {
+    const P = PRODUCTS[prod()];
+    return { product: prod(), style: P.style || val('style'), size: P.size || val('size'), frame: prod() === 'poster' ? val('frame') || 'none' : 'none', model: prod() === 'case' ? val('model') : '', driver: val('driver'), laptime: val('laptime'), car: val('car') };
+  };
+  const cost = () => priceFor(val('size'), prod() === 'poster' ? val('frame') || 'none' : 'none', prod());
+  const box = (id) => document.getElementById(id);
   const eur = (n) => '€' + n.toFixed(2);
 
   let raf = 0;
@@ -23,6 +28,10 @@ if (form) {
       const o = opts();
       prev.innerHTML = toSVG(track, o);
       prev.dataset.frame = FRAMES[o.frame] ? o.frame : 'none';
+      prev.dataset.product = o.product;
+      box('pr-size').hidden = box('pr-frame').hidden = o.product !== 'poster';
+      box('pr-style').hidden = o.product === 'tote';
+      box('pr-model').hidden = o.product !== 'case';
       price.textContent = eur(cost());
       form.querySelectorAll('.pr-sz[data-size]').forEach((l) => { l.querySelector('.pr-sz-p').textContent = eur(priceFor(l.dataset.size, o.frame)); });
       if (go && !ship.hidden) go.textContent = `Pay ${eur(cost())}`;
@@ -48,6 +57,7 @@ if (form) {
       form.elements.firstName.focus();
       return;
     }
+    if (prod() === 'case' && !val('model')) { showErr('Please choose your phone model.'); form.elements.model.focus(); return; }
     const need = ['firstName', 'lastName', 'email', 'addressLine1', 'postCode', 'city', 'country'];
     if (NEEDS_STATE.has(val('country'))) need.push('state');
     const missing = need.filter((n) => !val(n) || (n === 'email' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(val(n))));

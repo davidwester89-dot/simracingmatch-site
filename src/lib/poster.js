@@ -23,7 +23,29 @@ export const FRAMES = {
   oak: { label: 'Oak frame', color: '#c69c6d' },
 };
 export const FRAMED_EUR = { '30x40': 69, '50x70': 129, '70x100': 189 };
-export const priceFor = (size, frame) => (frame && frame !== 'none' && FRAMES[frame] ? FRAMED_EUR[size] : (SIZES[size] || {}).eur);
+
+// Other products with the same artwork. size = print-file format (FORMATS), style = forced style or null (free choice).
+export const PRODUCTS = {
+  poster: { label: 'Poster' },
+  tote: { label: 'Tote bag', eur: 39, size: 'tote', style: 'night' },
+  case: { label: 'Phone case', eur: 35, size: 'case', style: null },
+};
+// Print formats for non-poster products (mm). tote: printed on a black bag, so no background. case: wrap file, artwork kept clear of the camera.
+export const FORMATS = {
+  tote: { w: 300, h: 400, noBg: true, bleed: 0 },
+  case: { w: 90, h: 170, top: 52, bottom: 14, bleed: 0 },
+};
+const CM = (b, m, label) => [`${b}_${m}`, label];
+export const CASE_MODELS = Object.fromEntries([
+  ...['16promax', '16pro', '16plus', '16', '15promax', '15pro', '15plus', '15', '14promax', '14pro', '14plus', '14', '13promax', '13pro', '13', '13mini', '12promax', '12pro', '12', '12mini']
+    .map((m) => CM('apple', 'iphone-' + m, 'iPhone ' + m.replace('promax', ' Pro Max').replace('pro', ' Pro').replace('plus', ' Plus').replace('mini', ' mini'))),
+  ...['23ultra', '23plus', '23', '22ultra', '22plus', '22', '21ultra', '21plus', '21']
+    .map((m) => CM('samsung', 'galaxy-s' + m, 'Galaxy S' + m.replace('ultra', ' Ultra').replace('plus', '+'))),
+]);
+export const priceFor = (size, frame, product = 'poster') => {
+  if (PRODUCTS[product] && PRODUCTS[product].eur) return PRODUCTS[product].eur;
+  return frame && frame !== 'none' && FRAMES[frame] ? FRAMED_EUR[size] : (SIZES[size] || {}).eur;
+};
 
 // Countries we ship to (Gelato prints locally in most of these). Prices include shipping.
 export const COUNTRIES = {
@@ -44,13 +66,14 @@ function clean(s, max) {
 
 // Build a resolution-independent layout for a track poster.
 export function layout(track, { size = '50x70', style = 'night', driver = '', laptime = '', car = '' } = {}) {
-  const S = SIZES[size] || SIZES['50x70'];
+  const S = SIZES[size] || FORMATS[size] || SIZES['50x70'];
   const st = STYLES[style] || STYLES.night;
   const W = S.w, H = S.h, u = W / 100; // u = 1% of width
   const margin = 12 * u;
-  const top = 18 * u;
+  const top = S.top ? S.top + 2 * u : 18 * u;
   const boxW = W - 2 * margin;
-  const boxH = H - top - 34 * u;
+  const Hb = H - (S.bottom || 0); // usable bottom edge for text
+  const boxH = Hb - top - 34 * u;
   const scale = Math.min(boxW / track.w, boxH / track.h);
   const ox = (W - track.w * scale) / 2;
   const oy = top + (boxH - track.h * scale) / 2;
@@ -66,15 +89,15 @@ export function layout(track, { size = '50x70', style = 'night', driver = '', la
   const personal = p.driver || p.laptime;
   const personalLine = [p.car && `#${p.car}`, p.driver, p.laptime && `PB ${p.laptime}`].filter(Boolean).join('  ·  ');
   return {
-    W, H, st, u, path, start: pts[0],
+    W, H, st, u, path, start: pts[0], noBg: !!S.noBg, bleed: S.bleed,
     strokeW: 1.7 * u,
     texts: [
-      { x: W / 2, y: 11 * u, size: 2.2 * u, color: st.mute, weight: 'medium', spacing: 0.6 * u, t: `${track.country.toUpperCase()}${track.opened ? '  ·  EST. ' + track.opened : ''}` },
-      { x: W / 2, y: H - 15 * u - (personal ? 3.5 * u : 0), size: 7.2 * u, color: st.text, weight: 'bold', spacing: 0.5 * u, t: track.title.toUpperCase() },
-      { x: W / 2, y: H - 8.6 * u - (personal ? 3.5 * u : 0), size: 2 * u, color: st.mute, weight: 'medium', spacing: 0.45 * u, t: meta },
-      ...(personal ? [{ x: W / 2, y: H - 6 * u, size: 2.6 * u, color: st.accent === '#121317' ? st.line : st.accent, weight: 'bold', spacing: 0.5 * u, t: personalLine }] : []),
+      { x: W / 2, y: S.top ? S.top - 1.5 * u : 11 * u, size: 2.2 * u, color: st.mute, weight: 'medium', spacing: 0.6 * u, t: `${track.country.toUpperCase()}${track.opened ? '  ·  EST. ' + track.opened : ''}` },
+      { x: W / 2, y: Hb - 15 * u - (personal ? 3.5 * u : 0), size: 7.2 * u, color: st.text, weight: 'bold', spacing: 0.5 * u, t: track.title.toUpperCase() },
+      { x: W / 2, y: Hb - 8.6 * u - (personal ? 3.5 * u : 0), size: 2 * u, color: st.mute, weight: 'medium', spacing: 0.45 * u, t: meta },
+      ...(personal ? [{ x: W / 2, y: Hb - 6 * u, size: 2.6 * u, color: st.accent === '#121317' ? st.line : st.accent, weight: 'bold', spacing: 0.5 * u, t: personalLine }] : []),
     ],
-    rule: { x1: W / 2 - 6 * u, x2: W / 2 + 6 * u, y: H - 12.4 * u - (personal ? 3.5 * u : 0), w: 0.35 * u, color: st.accent === '#121317' ? st.line : st.accent },
+    rule: { x1: W / 2 - 6 * u, x2: W / 2 + 6 * u, y: Hb - 12.4 * u - (personal ? 3.5 * u : 0), w: 0.35 * u, color: st.accent === '#121317' ? st.line : st.accent },
   };
 }
 
@@ -89,7 +112,7 @@ export function toSVG(track, opts = {}, { fontFamily = "'Barlow Condensed', 'Ari
     : '';
   const texts = L.texts.map((t) => `<text x="${t.x}" y="${t.y}" fill="${t.color}" font-family="${fontFamily}" font-weight="${t.weight === 'bold' ? 700 : 500}" font-size="${t.size.toFixed(2)}" letter-spacing="${t.spacing.toFixed(2)}" text-anchor="middle">${esc(t.t)}</text>`).join('');
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}"${dims} role="img" aria-label="${esc(track.title)} circuit poster">` +
-    `<rect width="${W}" height="${H}" fill="${st.bg}"/>` +
+    (L.noBg ? '' : `<rect width="${W}" height="${H}" fill="${st.bg}"/>`) +
     `<path d="${L.path}" fill="none" stroke="${st.line}" stroke-width="${L.strokeW.toFixed(2)}" stroke-linejoin="round" stroke-linecap="round"/>` + kerb +
     `<circle cx="${L.start[0].toFixed(2)}" cy="${L.start[1].toFixed(2)}" r="${(1.5 * u).toFixed(2)}" fill="${st.accent === '#121317' ? '#121317' : st.accent}"/>` +
     `<line x1="${L.rule.x1}" y1="${L.rule.y}" x2="${L.rule.x2}" y2="${L.rule.y}" stroke="${L.rule.color}" stroke-width="${L.rule.w}"/>` +
@@ -103,7 +126,7 @@ export async function toPDF(track, opts, { PDFLib, fontkit, fonts, bleedMm = 3 }
   const L = layout(track, opts);
   const { W, H, st } = L;
   const MM = 72 / 25.4;
-  const b = bleedMm;
+  const b = L.bleed != null ? L.bleed : bleedMm;
   const doc = await PDFDocument.create();
   doc.registerFontkit(fontkit);
   const fBold = await doc.embedFont(fonts.bold, { subset: true });
@@ -112,7 +135,7 @@ export async function toPDF(track, opts, { PDFLib, fontkit, fonts, bleedMm = 3 }
   const page = doc.addPage([(W + 2 * b) * MM, (H + 2 * b) * MM]);
   const hex = (h) => rgb(parseInt(h.slice(1, 3), 16) / 255, parseInt(h.slice(3, 5), 16) / 255, parseInt(h.slice(5, 7), 16) / 255);
   const PH = (H + 2 * b) * MM;
-  page.drawRectangle({ x: 0, y: 0, width: (W + 2 * b) * MM, height: PH, color: hex(st.bg) });
+  if (!L.noBg) page.drawRectangle({ x: 0, y: 0, width: (W + 2 * b) * MM, height: PH, color: hex(st.bg) });
   // drawSvgPath: origin at given x,y (top-left of svg space), y axis flipped automatically.
   const svgOpts = { x: b * MM, y: PH - b * MM, scale: MM };
   page.drawSvgPath(L.path, { ...svgOpts, borderColor: hex(st.line), borderWidth: L.strokeW, borderLineCap: 1 });
