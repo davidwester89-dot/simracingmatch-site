@@ -1,5 +1,5 @@
 // Track print configurator: live SVG preview, price, then shipping address and checkout via the srm-prints worker.
-import { toSVG, FRAMES, PRODUCTS, priceFor, NEEDS_STATE } from './lib/poster.js';
+import { toSVG, mockSVG, MOCKS, FRAMES, PRODUCTS, priceFor, NEEDS_STATE } from './lib/poster.js';
 
 const form = document.getElementById('pr-form');
 if (form) {
@@ -20,13 +20,20 @@ if (form) {
   const cost = () => priceFor(val('size'), prod() === 'poster' ? val('frame') || 'none' : 'none', prod());
   const box = (id) => document.getElementById(id);
   const eur = (n) => '€' + n.toFixed(2);
+  const h1 = form.querySelector('h1');
+  // Category pages link here with ?product=mug or ?frame=black: preselect that choice.
+  const qs = new URLSearchParams(location.search);
+  const pick = (name, v) => { const el = v && form.querySelector(`input[name="${name}"][value="${CSS.escape(v)}"]`); if (el) el.checked = true; };
+  pick('product', qs.get('product'));
+  pick('frame', qs.get('frame'));
 
   let raf = 0;
   const render = () => {
     cancelAnimationFrame(raf);
     raf = requestAnimationFrame(() => {
       const o = opts();
-      prev.innerHTML = toSVG(track, o);
+      prev.innerHTML = MOCKS[o.size] ? mockSVG(track, o) : toSVG(track, o);
+      if (h1) h1.textContent = `${track.title} circuit ${o.product === 'poster' ? 'poster' : PRODUCTS[o.product].label.toLowerCase()}`;
       if (o.product === 'case') prev.firstElementChild.setAttribute('preserveAspectRatio', 'xMidYMid slice');
       prev.dataset.frame = FRAMES[o.frame] ? o.frame : 'none';
       prev.dataset.product = o.product;

@@ -27,6 +27,8 @@ export const FRAMED_EUR = { '30x40': 69, '50x70': 129, '70x100': 189 };
 // Other products with the same artwork. size = print-file format (FORMATS), style = forced style or null (free choice).
 export const PRODUCTS = {
   poster: { label: 'Poster' },
+  mug: { label: 'Mug', eur: 25, size: 'mug', style: null },
+  bottle: { label: 'Water bottle', eur: 39, size: 'bottle', style: null },
   tote: { label: 'Tote bag', eur: 39, size: 'tote', style: 'night' },
   case: { label: 'Phone case', eur: 35, size: 'case', style: null },
 };
@@ -34,6 +36,10 @@ export const PRODUCTS = {
 export const FORMATS = {
   tote: { w: 300, h: 400, noBg: true, bleed: 0 },
   case: { w: 90, h: 170, top: 52, bottom: 14, bleed: 0 },
+  // Wrap files: background over the full wrap, the poster artwork in one or more panels (mm offsets in the file).
+  // mug: 11 oz, panels sit on both sides so left- and right-handers see the circuit. bottle: 20 oz, front = file centre.
+  mug: { w: 204, h: 100, bleed: 0, panels: [{ x: 17, y: 0, w: 68, h: 100, margin: 8 }, { x: 119, y: 0, w: 68, h: 100, margin: 8 }] },
+  bottle: { w: 212, h: 195, bleed: 0, panels: [{ x: 75, y: 22, w: 62, h: 150, margin: 5 }] },
 };
 const CM = (b, m, label) => [`${b}_${m}`, label];
 export const CASE_MODELS = Object.fromEntries([
@@ -65,11 +71,11 @@ function clean(s, max) {
 }
 
 // Build a resolution-independent layout for a track poster.
-export function layout(track, { size = '50x70', style = 'night', driver = '', laptime = '', car = '' } = {}) {
-  const S = SIZES[size] || FORMATS[size] || SIZES['50x70'];
+export function layout(track, { size = '50x70', style = 'night', driver = '', laptime = '', car = '' } = {}, panel = null) {
+  const S = panel || SIZES[size] || FORMATS[size] || SIZES['50x70'];
   const st = STYLES[style] || STYLES.night;
   const W = S.w, H = S.h, u = W / 100; // u = 1% of width
-  const margin = 12 * u;
+  const margin = (S.margin != null ? S.margin : 12) * u;
   const top = S.top ? S.top + 2 * u : 18 * u;
   const boxW = W - 2 * margin;
   const Hb = H - (S.bottom || 0); // usable bottom edge for text
@@ -103,30 +109,46 @@ export function layout(track, { size = '50x70', style = 'night', driver = '', la
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
+// Panels of a wrap format, or the whole sheet as one panel.
+function panelsOf(opts) {
+  const F = FORMATS[opts.size];
+  return F && F.panels ? F.panels : null;
+}
+
 export function toSVG(track, opts = {}, { fontFamily = "'Barlow Condensed', 'Arial Narrow', sans-serif", pxWidth } = {}) {
-  const L = layout(track, opts);
-  const { W, H, st, u } = L;
+  const panels = panelsOf(opts);
+  const F = panels ? FORMATS[opts.size] : null;
+  const parts = panels ? panels.map((p) => ({ L: layout(track, opts, { ...p, bleed: 0 }), dx: p.x, dy: p.y })) : [{ L: layout(track, opts), dx: 0, dy: 0 }];
+  const { st } = parts[0].L;
+  const W = F ? F.w : parts[0].L.W, H = F ? F.h : parts[0].L.H;
   const dims = pxWidth ? ` width="${pxWidth}" height="${Math.round(pxWidth * H / W)}"` : '';
-  const kerb = st.kerb
-    ? `<path d="${L.path}" fill="none" stroke="${st.kerb}" stroke-width="${(L.strokeW * 0.62).toFixed(2)}" stroke-dasharray="${(1.6 * u).toFixed(2)} ${(1.6 * u).toFixed(2)}" stroke-linejoin="round"/>`
-    : '';
-  const texts = L.texts.map((t) => `<text x="${t.x}" y="${t.y}" fill="${t.color}" font-family="${fontFamily}" font-weight="${t.weight === 'bold' ? 700 : 500}" font-size="${t.size.toFixed(2)}" letter-spacing="${t.spacing.toFixed(2)}" text-anchor="middle">${esc(t.t)}</text>`).join('');
+  const body = parts.map(({ L, dx, dy }) => {
+    const { u } = L;
+    const kerb = st.kerb
+      ? `<path d="${L.path}" fill="none" stroke="${st.kerb}" stroke-width="${(L.strokeW * 0.62).toFixed(2)}" stroke-dasharray="${(1.6 * u).toFixed(2)} ${(1.6 * u).toFixed(2)}" stroke-linejoin="round"/>`
+      : '';
+    const texts = L.texts.map((t) => `<text x="${t.x}" y="${t.y}" fill="${t.color}" font-family="${fontFamily}" font-weight="${t.weight === 'bold' ? 700 : 500}" font-size="${t.size.toFixed(2)}" letter-spacing="${t.spacing.toFixed(2)}" text-anchor="middle">${esc(t.t)}</text>`).join('');
+    return (dx || dy ? `<g transform="translate(${dx} ${dy})">` : '') +
+      `<path d="${L.path}" fill="none" stroke="${st.line}" stroke-width="${L.strokeW.toFixed(2)}" stroke-linejoin="round" stroke-linecap="round"/>` + kerb +
+      `<circle cx="${L.start[0].toFixed(2)}" cy="${L.start[1].toFixed(2)}" r="${(1.5 * u).toFixed(2)}" fill="${st.accent === '#121317' ? '#121317' : st.accent}"/>` +
+      `<line x1="${L.rule.x1}" y1="${L.rule.y}" x2="${L.rule.x2}" y2="${L.rule.y}" stroke="${L.rule.color}" stroke-width="${L.rule.w}"/>` +
+      texts + (dx || dy ? '</g>' : '');
+  }).join('');
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}"${dims} role="img" aria-label="${esc(track.title)} circuit poster">` +
-    (L.noBg ? '' : `<rect width="${W}" height="${H}" fill="${st.bg}"/>`) +
-    `<path d="${L.path}" fill="none" stroke="${st.line}" stroke-width="${L.strokeW.toFixed(2)}" stroke-linejoin="round" stroke-linecap="round"/>` + kerb +
-    `<circle cx="${L.start[0].toFixed(2)}" cy="${L.start[1].toFixed(2)}" r="${(1.5 * u).toFixed(2)}" fill="${st.accent === '#121317' ? '#121317' : st.accent}"/>` +
-    `<line x1="${L.rule.x1}" y1="${L.rule.y}" x2="${L.rule.x2}" y2="${L.rule.y}" stroke="${L.rule.color}" stroke-width="${L.rule.w}"/>` +
-    texts + `</svg>`;
+    (parts[0].L.noBg && !F ? '' : `<rect width="${W}" height="${H}" fill="${st.bg}"/>`) + body + `</svg>`;
 }
 
 // PDF print file via pdf-lib. fonts = { bold: Uint8Array, medium: Uint8Array }
 // bleedMm adds background bleed around the trim size.
 export async function toPDF(track, opts, { PDFLib, fontkit, fonts, bleedMm = 3 }) {
   const { PDFDocument, rgb } = PDFLib;
-  const L = layout(track, opts);
-  const { W, H, st } = L;
+  const panels = panelsOf(opts);
+  const F = panels ? FORMATS[opts.size] : null;
+  const parts = panels ? panels.map((p) => ({ L: layout(track, opts, { ...p, bleed: 0 }), dx: p.x, dy: p.y })) : [{ L: layout(track, opts), dx: 0, dy: 0 }];
+  const { st } = parts[0].L;
+  const W = F ? F.w : parts[0].L.W, H = F ? F.h : parts[0].L.H;
   const MM = 72 / 25.4;
-  const b = L.bleed != null ? L.bleed : bleedMm;
+  const b = F ? (F.bleed || 0) : parts[0].L.bleed != null ? parts[0].L.bleed : bleedMm;
   const doc = await PDFDocument.create();
   doc.registerFontkit(fontkit);
   const fBold = await doc.embedFont(fonts.bold, { subset: true });
@@ -135,27 +157,64 @@ export async function toPDF(track, opts, { PDFLib, fontkit, fonts, bleedMm = 3 }
   const page = doc.addPage([(W + 2 * b) * MM, (H + 2 * b) * MM]);
   const hex = (h) => rgb(parseInt(h.slice(1, 3), 16) / 255, parseInt(h.slice(3, 5), 16) / 255, parseInt(h.slice(5, 7), 16) / 255);
   const PH = (H + 2 * b) * MM;
-  if (!L.noBg) page.drawRectangle({ x: 0, y: 0, width: (W + 2 * b) * MM, height: PH, color: hex(st.bg) });
-  // drawSvgPath: origin at given x,y (top-left of svg space), y axis flipped automatically.
-  const svgOpts = { x: b * MM, y: PH - b * MM, scale: MM };
-  page.drawSvgPath(L.path, { ...svgOpts, borderColor: hex(st.line), borderWidth: L.strokeW, borderLineCap: 1 });
-  if (st.kerb) {
-    page.drawSvgPath(L.path, { ...svgOpts, borderColor: hex(st.kerb), borderWidth: L.strokeW * 0.62, borderDashArray: [1.6 * L.u, 1.6 * L.u] });
-  }
-  page.drawCircle({ x: (b + L.start[0]) * MM, y: PH - (b + L.start[1]) * MM, size: 1.5 * L.u * MM, color: hex(st.accent === '#121317' ? '#121317' : st.accent) });
-  page.drawLine({ start: { x: (b + L.rule.x1) * MM, y: PH - (b + L.rule.y) * MM }, end: { x: (b + L.rule.x2) * MM, y: PH - (b + L.rule.y) * MM }, thickness: L.rule.w * MM, color: hex(L.rule.color) });
-  for (const t of L.texts) {
-    const font = t.weight === 'bold' ? fBold : fMed;
-    const size = t.size * MM;
-    const chars = [...t.t];
-    const spacing = t.spacing * MM;
-    const width = font.widthOfTextAtSize(t.t, size) + spacing * (chars.length - 1);
-    let x = (b + t.x) * MM - width / 2;
-    const y = PH - (b + t.y) * MM;
-    for (const ch of chars) {
-      page.drawText(ch, { x, y, size, font, color: hex(t.color) });
-      x += font.widthOfTextAtSize(ch, size) + spacing;
+  if (!parts[0].L.noBg || F) page.drawRectangle({ x: 0, y: 0, width: (W + 2 * b) * MM, height: PH, color: hex(st.bg) });
+  for (const { L, dx, dy } of parts) {
+    const ox = b + dx, oy = b + dy;
+    // drawSvgPath: origin at given x,y (top-left of svg space), y axis flipped automatically.
+    const svgOpts = { x: ox * MM, y: PH - oy * MM, scale: MM };
+    page.drawSvgPath(L.path, { ...svgOpts, borderColor: hex(st.line), borderWidth: L.strokeW, borderLineCap: 1 });
+    if (st.kerb) {
+      page.drawSvgPath(L.path, { ...svgOpts, borderColor: hex(st.kerb), borderWidth: L.strokeW * 0.62, borderDashArray: [1.6 * L.u, 1.6 * L.u] });
+    }
+    page.drawCircle({ x: (ox + L.start[0]) * MM, y: PH - (oy + L.start[1]) * MM, size: 1.5 * L.u * MM, color: hex(st.accent === '#121317' ? '#121317' : st.accent) });
+    page.drawLine({ start: { x: (ox + L.rule.x1) * MM, y: PH - (oy + L.rule.y) * MM }, end: { x: (ox + L.rule.x2) * MM, y: PH - (oy + L.rule.y) * MM }, thickness: L.rule.w * MM, color: hex(L.rule.color) });
+    for (const t of L.texts) {
+      const font = t.weight === 'bold' ? fBold : fMed;
+      const size = t.size * MM;
+      const chars = [...t.t];
+      const spacing = t.spacing * MM;
+      const width = font.widthOfTextAtSize(t.t, size) + spacing * (chars.length - 1);
+      let x = (ox + t.x) * MM - width / 2;
+      const y = PH - (oy + t.y) * MM;
+      for (const ch of chars) {
+        page.drawText(ch, { x, y, size, font, color: hex(t.color) });
+        x += font.widthOfTextAtSize(ch, size) + spacing;
+      }
     }
   }
   return doc.save();
+}
+
+// Product photo mockups for wrap products: the wrap file is mapped onto the bare product in a keyed photo
+// (green areas made transparent), in photo pixels. mug: cylinder seen from the front (fc = file mm at the centre
+// of the body, Rf = radius in file mm). bottle: near-flat front.
+export const MOCKS = {
+  mug: { vw: 2200, vh: 2050, photo: '/img/prints/mug-photo.webp', y: 225, h: 1695, cx: 1397, R: 667, fc: 49.5, Rf: 35.3 },
+  bottle: { vw: 1200, vh: 2400, photo: '/img/prints/bottle-photo.webp', x: 313, y: 588, w: 575, h: 1697, vb: [75.1, 2.4, 61.9, 190.2] },
+};
+
+let mockN = 0;
+export function mockSVG(track, opts = {}, svgOpts = {}) {
+  const M = MOCKS[opts.size];
+  const F = FORMATS[opts.size];
+  const art = toSVG(track, opts, svgOpts).replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '');
+  const id = `art-${opts.size}-${++mockN}`;
+  let slices = '';
+  if (M.R) {
+    const N = 48, f0 = Math.max(0, M.fc - M.Rf * Math.PI / 2), f1 = Math.min(F.w, M.fc + M.Rf * Math.PI / 2);
+    const X = (f) => M.cx + M.R * Math.sin((f - M.fc) / M.Rf);
+    for (let i = 0; i < N; i++) {
+      const a = f0 + (f1 - f0) * i / N, b = f0 + (f1 - f0) * (i + 1) / N;
+      const xa = X(a), xb = X(b);
+      const k = (xb - xa + 3) / (xb - xa); // 3 px overlap against seams, content extended to match
+      slices += `<svg x="${xa.toFixed(1)}" y="${M.y}" width="${(xb - xa + 3).toFixed(1)}" height="${M.h}" viewBox="${a.toFixed(3)} 0 ${((b - a) * k).toFixed(3)} ${F.h}" preserveAspectRatio="none"><use href="#${id}"/></svg>`;
+    }
+    slices = `<rect x="${M.cx - M.R}" y="${M.y}" width="${2 * M.R}" height="${M.h}" fill="${(STYLES[opts.style] || STYLES.night).bg}"/>` + slices;
+  } else {
+    slices = `<svg x="${M.x}" y="${M.y}" width="${M.w}" height="${M.h}" viewBox="${M.vb.join(' ')}" preserveAspectRatio="none"><use href="#${id}"/></svg>`;
+  }
+  const L = M.R ? M.cx - M.R : M.x, W = M.R ? 2 * M.R : M.w, T = M.y, H = M.h;
+  const shade = `<linearGradient id="sh-${id}" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".38"/><stop offset=".3" stop-color="#000" stop-opacity="0"/><stop offset=".62" stop-color="#fff" stop-opacity=".07"/><stop offset=".85" stop-color="#000" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity=".4"/></linearGradient>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${M.vw} ${M.vh}" role="img" aria-label="${esc(track.title)} circuit ${opts.size}"><defs><g id="${id}">${art}</g>${shade}</defs>` +
+    slices + `<rect x="${L}" y="${T}" width="${W}" height="${H}" fill="url(#sh-${id})"/><image href="${M.photo}" width="${M.vw}" height="${M.vh}"/></svg>`;
 }
