@@ -185,6 +185,45 @@ export default {
         }
         return json({ count: out.length, products: out.filter((p) => /300X400|500X700|700X1000|30X40|50X70|70X100/i.test(p.format || '')) });
       }
+      // Setup helpers (catalog data only, no secrets): list catalogs, search a catalog, look up a product price.
+      if (req.method === 'GET' && url.pathname.startsWith('/gelato/') && url.pathname !== '/gelato/posters') {
+        if (!env.GELATO_KEY) return json({ error: 'no_key' }, 503);
+        const h = { 'x-api-key': env.GELATO_KEY, 'content-type': 'application/json' };
+        const parts = url.pathname.split('/').filter(Boolean);
+        if (parts[1] === 'catalogs') {
+          const r = await fetch('https://product.gelatoapis.com/v3/catalogs' + (parts[2] && /^[a-z0-9-]+$/.test(parts[2]) ? '/' + parts[2] : ''), { headers: h });
+          return json(await r.json(), r.status);
+        }
+        if (parts[1] === 'catalog' && /^[a-z0-9-]+$/.test(parts[2] || '')) {
+          const q = new RegExp(url.searchParams.get('q') || '.', 'i');
+          const out = [];
+          for (let offset = 0; offset < 3000; offset += 100) {
+            const r = await fetch(`https://product.gelatoapis.com/v3/catalogs/${parts[2]}/products:search`, { method: 'POST', headers: h, body: JSON.stringify({ limit: 100, offset, ...(url.searchParams.get('f') ? { attributeFilters: JSON.parse(url.searchParams.get('f')) } : {}) }) });
+            if (!r.ok) return json({ error: 'gelato', status: r.status }, 502);
+            const d = await r.json();
+            for (const p of d.products || []) if (q.test(p.productUid)) out.push(p.productUid);
+            if (!d.products || d.products.length < 100) break;
+          }
+          return json({ count: out.length, products: out.slice(0, 300) });
+        }
+        if (parts[1] === 'price' && parts[2]) {
+          const country = /^[A-Z]{2}$/.test(url.searchParams.get('country') || '') ? url.searchParams.get('country') : 'NL';
+          const r = await fetch(`https://product.gelatoapis.com/v3/products/${encodeURIComponent(parts[2])}/prices?country=${country}&currency=EUR`, { headers: h });
+          return json(await r.json(), r.status);
+        }
+        if (parts[1] === 'quote' && parts[2]) {
+          const country = /^[A-Z]{2}$/.test(url.searchParams.get('country') || '') ? url.searchParams.get('country') : 'NL';
+          const r = await fetch('https://order.gelatoapis.com/v4/orders:quote', { method: 'POST', headers: h, body: JSON.stringify({
+            orderReferenceId: 'quote', customerReferenceId: 'quote', currency: 'EUR', allowMultipleQuotes: false,
+            recipient: { country, firstName: 'A', lastName: 'B', addressLine1: 'Street 1', city: 'City', postCode: '1000', email: 'quote@example.com' },
+            products: [{ itemReferenceId: 'q1', productUid: parts[2], quantity: 1, files: [{ type: 'default', url: 'https://srm-prints.matchteller.workers.dev/print/zandvoort/night/50x70.pdf' }] }],
+          }) });
+          const d = await r.json();
+          const q = (d.quotes || []).map((x) => ({ products: (x.products || []).map((p) => p.price), ship: (x.shipmentMethods || []).map((m) => [m.name, m.price, m.minDeliveryDays, m.maxDeliveryDays]) }));
+          return json(r.ok ? q : d, r.status);
+        }
+        return json({ error: 'route' }, 404);
+      }
       const m = url.pathname.match(/^\/order\/([a-z0-9]{8})$/);
       if (req.method === 'GET' && m) {
         const o = await env.DB.prepare(`SELECT status FROM srm_print_order WHERE id = ?1`).bind(m[1]).first();
