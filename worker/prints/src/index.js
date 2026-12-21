@@ -4,6 +4,7 @@
 //
 // GET  /print/<track>/<style>/<size>.pdf?d=&t=&c=   vector print file (PDF, 3 mm bleed) – Gelato downloads this
 // POST /checkout                                    { track, style, size, driver, laptime, car, address{...}, email }
+//                                                   or GoodFellas merch { product: 'gf-tee'|'gf-crew', size, address{...}, email }
 // POST /mollie/webhook                              id=tr_xxx
 // GET  /order/<id>                                  { status } for the thank-you page (no personal data)
 // cron (every 15 min)                               retries paid orders that did not reach Gelato yet
@@ -14,11 +15,12 @@ import * as PDFLib from 'pdf-lib';
 import fontkit from '@pdf-lib/fontkit';
 import TRACKS from '../../../src/data/tracks.json';
 import { STYLES, SIZES, FRAMES, FORMATS, PRODUCTS, CASE_MODELS, priceFor, COUNTRIES, NEEDS_STATE, toPDF } from '../../../src/lib/poster.js';
+import { GF, MERCH, MERCH_SIZES, MERCH_FILES } from './merch.js';
 import BOLD from '../fonts/BarlowCondensed-Bold.ttf';
 import MEDIUM from '../fonts/BarlowCondensed-Medium.ttf';
 
 const SHOP = 'https://simracingmatch.com';
-const ORIGINS = new Set([SHOP, 'https://www.simracingmatch.com', 'https://davidwester89-dot.github.io']);
+const ORIGINS = new Set([SHOP, 'https://www.simracingmatch.com', 'https://davidwester89-dot.github.io', GF, 'https://goodfellassimracing.nl']);
 const BY_ID = Object.fromEntries(TRACKS.map((t) => [t.id, t]));
 
 const json = (data, status = 200, origin) => new Response(JSON.stringify(data), {
@@ -63,6 +65,7 @@ async function mollie(env, path, body, idem) {
 async function checkout(req, env, origin) {
   let b;
   try { b = await req.json(); } catch { return json({ error: 'bad_json' }, 400, origin); }
+  if (MERCH[b.product]) return merchCheckout(req, env, origin, b);
   const track = BY_ID[str(b.track, 40)];
   const product = PRODUCTS[b.product] ? b.product : 'poster';
   const P = PRODUCTS[product];
@@ -70,55 +73,84 @@ async function checkout(req, env, origin) {
   const size = P.size || (SIZES[b.size] ? b.size : null);
   const frame = product === 'poster' && FRAMES[b.frame] ? b.frame : 'none';
   const model = product === 'case' && CASE_MODELS[b.model] ? b.model : '';
-  const a = b.address || {};
-  const addr = {
-    firstName: str(a.firstName, 40), lastName: str(a.lastName, 40), addressLine1: str(a.addressLine1, 80), addressLine2: str(a.addressLine2, 80),
-    postCode: str(a.postCode, 12), city: str(a.city, 50), state: str(a.state, 30).toUpperCase(), country: str(a.country, 2).toUpperCase(),
-    email: str(b.email, 120).toLowerCase(),
-  };
+  const addr = address(b);
   const missing = [];
   if (!track) missing.push('track');
   if (!style) missing.push('style');
   if (!size) missing.push('size');
   if (product === 'case' && !model) missing.push('model');
-  for (const k of ['firstName', 'lastName', 'addressLine1', 'postCode', 'city']) if (!addr[k]) missing.push(k);
-  if (!COUNTRIES[addr.country]) missing.push('country');
-  if (NEEDS_STATE.has(addr.country) && !addr.state) missing.push('state');
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(addr.email)) missing.push('email');
+  missing.push(...addressMissing(addr));
   if (missing.length) return json({ error: 'missing', fields: missing }, 422, origin);
-
   const p = personal(b);
   const id = newId();
   const eur = priceFor(size, frame, product);
   await env.DB.prepare(`INSERT INTO srm_print_order (id, created, status, track, style, size, frame, driver, laptime, car, eur, address, email, product, model)
     VALUES (?1, ?2, 'open', ?3, ?4, ?5, ?12, ?6, ?7, ?8, ?9, ?10, ?11, ?13, ?14)`)
     .bind(id, new Date().toISOString(), track.id, style, size, p.driver, p.laptime, p.car, eur, JSON.stringify(addr), addr.email, frame, product, model).run();
+  return pay(env, req, origin, id, eur, addr.email, `SimracingMatch ${product === 'poster' ? 'print' : P.label.toLowerCase()} ${track.title}${SIZES[size] ? ' ' + SIZES[size].label : ''}${frame !== 'none' ? ', ' + FRAMES[frame].label.toLowerCase() : ''}${model ? ', ' + CASE_MODELS[model] : ''} #${id}`,
+    `${SHOP}/prints/thank-you/?order=${id}`, `${SHOP}/prints/${track.id}/`);
+}
+
+async function merchCheckout(req, env, origin, b) {
+  const product = b.product;
+  const size = MERCH_SIZES.includes(b.size) ? b.size : null;
+  const addr = address(b);
+  const missing = [...(size ? [] : ['size']), ...addressMissing(addr)];
+  if (missing.length) return json({ error: 'missing', fields: missing }, 422, origin);
+  const id = newId();
+  const eur = MERCH[product].eur;
+  await env.DB.prepare(`INSERT INTO srm_print_order (id, created, status, track, style, size, frame, eur, address, email, product)
+    VALUES (?1, ?2, 'open', 'goodfellas', 'black', ?3, 'none', ?4, ?5, ?6, ?7)`)
+    .bind(id, new Date().toISOString(), size, eur, JSON.stringify(addr), addr.email, product).run();
+  return pay(env, req, origin, id, eur, addr.email, `${MERCH[product].label} ${size} #${id}`, `${GF}/merch-bedankt.html?order=${id}`, `${GF}/merch.html`);
+}
+
+function address(b) {
+  const a = b.address || {};
+  return {
+    firstName: str(a.firstName, 40), lastName: str(a.lastName, 40), addressLine1: str(a.addressLine1, 80), addressLine2: str(a.addressLine2, 80),
+    postCode: str(a.postCode, 12), city: str(a.city, 50), state: str(a.state, 30).toUpperCase(), country: str(a.country, 2).toUpperCase(),
+    email: str(b.email, 120).toLowerCase(),
+  };
+}
+
+function addressMissing(addr) {
+  const missing = [];
+  for (const k of ['firstName', 'lastName', 'addressLine1', 'postCode', 'city']) if (!addr[k]) missing.push(k);
+  if (!COUNTRIES[addr.country]) missing.push('country');
+  if (NEEDS_STATE.has(addr.country) && !addr.state) missing.push('state');
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(addr.email)) missing.push('email');
+  return missing;
+}
+
+async function pay(env, req, origin, id, eur, email, description, redirectUrl, cancelUrl) {
   const self = new URL(req.url).origin;
-  const pay = await mollie(env, 'payments', {
+  const p = await mollie(env, 'payments', {
     amount: { currency: 'EUR', value: eur.toFixed(2) },
-    description: `SimracingMatch ${product === 'poster' ? 'print' : P.label.toLowerCase()} ${track.title}${SIZES[size] ? ' ' + SIZES[size].label : ''}${frame !== 'none' ? ', ' + FRAMES[frame].label.toLowerCase() : ''}${model ? ', ' + CASE_MODELS[model] : ''} #${id}`,
-    redirectUrl: `${SHOP}/prints/thank-you/?order=${id}`,
-    cancelUrl: `${SHOP}/prints/${track.id}/`,
+    description, redirectUrl, cancelUrl,
     webhookUrl: `${self}/mollie/webhook`,
     metadata: { order: id },
-    billingEmail: addr.email,
+    billingEmail: email,
   }, id);
-  await env.DB.prepare(`UPDATE srm_print_order SET mollie_id = ?2 WHERE id = ?1`).bind(id, pay.id).run();
-  return json({ id, url: pay._links.checkout.href }, 200, origin);
+  await env.DB.prepare(`UPDATE srm_print_order SET mollie_id = ?2 WHERE id = ?1`).bind(id, p.id).run();
+  return json({ id, url: p._links.checkout.href }, 200, origin);
 }
 
 async function sendToGelato(env, o, self) {
   if (!env.GELATO_KEY) return { ok: false, reason: 'no_key' };
   const uids = JSON.parse(env.GELATO_UIDS || '{}');
-  const key = o.product === 'case' ? `case:${o.model}` : o.product === 'tote' ? 'tote' : o.frame && o.frame !== 'none' ? `${o.size}:${o.frame}` : o.size;
-  if (!uids[key]) return { ok: false, reason: 'no_uid ' + key };
+  const merch = MERCH[o.product];
+  const key = merch ? o.product : o.product === 'case' ? `case:${o.model}` : o.product === 'tote' ? 'tote' : o.frame && o.frame !== 'none' ? `${o.size}:${o.frame}` : o.size;
+  const productUid = merch ? merch.uid(o.size) : uids[key];
+  if (!productUid) return { ok: false, reason: 'no_uid ' + key };
+  const files = merch ? [{ type: 'default', url: MERCH_FILES.front }, { type: 'back', url: MERCH_FILES.back }] : [{ type: 'default', url: printUrl(self, o) }];
   const addr = JSON.parse(o.address);
   const body = {
     orderType: env.GELATO_MODE === 'order' ? 'order' : 'draft',
     orderReferenceId: o.id,
     customerReferenceId: o.email,
     currency: 'EUR',
-    items: [{ itemReferenceId: o.id + '-1', productUid: uids[key], quantity: 1, files: [{ type: 'default', url: printUrl(self, o) }] }],
+    items: [{ itemReferenceId: o.id + '-1', productUid, quantity: 1, files }],
     shippingAddress: {
       firstName: addr.firstName, lastName: addr.lastName, addressLine1: addr.addressLine1, addressLine2: addr.addressLine2 || undefined,
       city: addr.city, postCode: addr.postCode, state: addr.state || undefined, country: addr.country, email: addr.email,
