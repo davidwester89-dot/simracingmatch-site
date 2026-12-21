@@ -20,6 +20,32 @@ const L = {
 const img = (o) => ({ widths: [1200, 900, 600], width: 1200, height: 800, licenceUrl: L[o.licence], ...o });
 
 export const POST_IMAGES = {
+  'race-track-posters': {
+    hero: img({
+      file: 'posters-hero-three-circuits-on-wall', own: true,
+      alt: 'Three framed race track posters on a wall: Spa Francorchamps in Night style, Suzuka in Kerb style and Zandvoort in Racing Green',
+      caption: 'Spa, Suzuka and Zandvoort in three styles and frames.',
+      author: 'SimracingMatch', licence: 'Own image', site: 'SimracingMatch',
+      source: 'eigen beeld SimracingMatch',
+    }),
+    sections: {
+      'Four styles: which one fits your room?': img({
+      file: 'posters-four-styles-monza', own: true,
+      alt: 'The Monza circuit poster in four styles side by side: Night, Paper, Kerb and Racing Green',
+      caption: 'Monza in Night, Paper, Kerb and Racing Green.',
+      author: 'SimracingMatch', licence: 'Own image', site: 'SimracingMatch',
+      source: 'eigen beeld SimracingMatch',
+    }),
+      'Personalised race track posters: name, lap time and car number': img({
+      file: 'posters-personalised-nurburgring', own: true,
+      alt: 'Framed Nürburgring Grand Prix circuit poster in Paper style with car number, driver name and best lap time printed under the circuit name',
+      caption: 'A personalised Nürburgring poster with car number, name and lap time.',
+      author: 'SimracingMatch', licence: 'Own image', site: 'SimracingMatch',
+      source: 'eigen beeld SimracingMatch',
+    }),
+    },
+    noPhoto: ['Race track posters at a glance', 'What makes a good race track poster?', 'Which circuits are most popular as posters?', 'Which size fits above a sim rig?', 'A track poster as a gift for a sim racer', 'Light-up, LED and printable track posters', 'FAQ'],
+  },
   'ps5-direct-drive-wheels-2026': {
     hero: img({
       file: 'ps5-hero-sim-racing-pedals-close-up',
