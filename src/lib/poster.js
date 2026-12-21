@@ -15,6 +15,16 @@ export const SIZES = {
   '70x100': { w: 700, h: 1000, label: '70 × 100 cm', in: '28 × 40 in', eur: 69 },
 };
 
+// Optional frame (Gelato wooden frame, plexiglass). eur = full price incl. frame, VAT and shipping.
+export const FRAMES = {
+  none: { label: 'No frame' },
+  black: { label: 'Black frame', color: '#141414' },
+  white: { label: 'White frame', color: '#f4f4f2' },
+  oak: { label: 'Oak frame', color: '#c69c6d' },
+};
+export const FRAMED_EUR = { '30x40': 69, '50x70': 129, '70x100': 189 };
+export const priceFor = (size, frame) => (frame && frame !== 'none' && FRAMES[frame] ? FRAMED_EUR[size] : (SIZES[size] || {}).eur);
+
 // Countries we ship to (Gelato prints locally in most of these). Prices include shipping.
 export const COUNTRIES = {
   AT: 'Austria', BE: 'Belgium', BG: 'Bulgaria', HR: 'Croatia', CY: 'Cyprus', CZ: 'Czechia', DK: 'Denmark', EE: 'Estonia', FI: 'Finland', FR: 'France',

@@ -2,10 +2,10 @@
 // Checkout runs on the srm-prints worker (worker/prints): Mollie payment → Gelato order, no manual step.
 import { readFileSync } from 'node:fs';
 import { SITE, esc, ORG, fmtDate } from './layout.mjs';
-import { STYLES, SIZES, COUNTRIES, NEEDS_STATE, toSVG } from './lib/poster.js';
+import { STYLES, SIZES, FRAMES, FRAMED_EUR, COUNTRIES, NEEDS_STATE, toSVG } from './lib/poster.js';
 import { NOTES } from './data/track-notes.mjs';
 
-export const PRINTS_DATE = '2026-12-19';
+export const PRINTS_DATE = '2026-12-21';
 export const PRINTS_API = 'https://srm-prints.matchteller.workers.dev';
 // false until the srm-prints worker has its Mollie and Gelato keys: the page shows the preview, but no checkout.
 export const SHOP_OPEN = false;
@@ -22,7 +22,7 @@ const SHIP_FAQ = [
   ['How long does delivery take?', 'Each poster is printed to order at a print partner close to you, usually within 2 to 4 working days, and then shipped. In most of Europe, the UK and North America it arrives within about a week.'],
   ['Is shipping included?', `Yes. The price you see is the price you pay, including VAT and shipping to the ${Object.keys(COUNTRIES).length} countries we deliver to.`],
   ['What paper do you print on?', 'Thick matte poster paper (around 200 gsm) with a soft, non-reflective finish. It is printed in high resolution from a vector file, so lines and text stay razor sharp at every size.'],
-  ['Does the poster come framed?', 'No, you get the print only. All sizes are standard frame sizes (30 × 40, 50 × 70 and 70 × 100 cm), so a frame from any home store fits.'],
+  ['Can I order it framed?', `Yes. Choose a black, white or oak wooden frame with a shatterproof plexiglass front and it arrives ready to hang: ${Object.entries(FRAMED_EUR).map(([k, v]) => `${SIZES[k].label} ${eur(v)}`).join(', ')}, including shipping. Without a frame you get the print only, in a standard frame size.`],
   ['Can I add my name and lap time?', 'Yes, for free. Add your driver name, your personal best lap time and your car number, and they are printed under the circuit name. Personalised posters are made just for you, so they cannot be returned unless they arrive damaged.'],
   ['What if my poster arrives damaged?', `Email <a href="mailto:${SITE.email}">${SITE.email}</a> with a photo within 14 days and we send a new one at no cost.`],
 ];
@@ -54,7 +54,7 @@ export const printsHub = () => {
 <h2 id="circuits">All circuits</h2>
 <div class="pr-grid">${TRACKS.map((t) => thumb(t)).join('')}</div>
 <h2>Four styles, three sizes</h2>
-<p>Every circuit comes in four styles: <strong>Night</strong> (white line on near-black), <strong>Paper</strong> (black on warm white), <strong>Kerb</strong> (red-and-white kerb line) and <strong>Racing Green</strong> (cream on deep green). Sizes are ${Object.values(SIZES).map((s) => `${s.label} (${eur(s.eur)})`).join(', ')}, all including shipping.</p>
+<p>Every circuit comes in four styles: <strong>Night</strong> (white line on near-black), <strong>Paper</strong> (black on warm white), <strong>Kerb</strong> (red-and-white kerb line) and <strong>Racing Green</strong> (cream on deep green). Sizes are ${Object.values(SIZES).map((s) => `${s.label} (${eur(s.eur)})`).join(', ')}, all including shipping. Every size is also available ready to hang in a black, white or oak frame, from ${eur(FRAMED_EUR['30x40'])}.</p>
 <h2>Made for sim racers</h2>
 <p>Most of these tracks are the ones you lap every week in your sim. Put the circuit where you set your best time above your rig, with your driver name and lap time printed under it. It also makes an easy gift: see our <a href="/blog/gifts-for-sim-racers/">gift guide for sim racers</a>.</p>
 ${faqHtml(faq)}${UPD}`,
@@ -63,7 +63,8 @@ ${faqHtml(faq)}${UPD}`,
 
 // ---------- product pages ----------
 const optStyle = (t) => Object.entries(STYLES).map(([k, s], i) => `<label class="pr-sw"><input type="radio" name="style" value="${k}"${i === 0 ? ' checked' : ''}><span class="pr-sw-c" style="background:${s.bg};border-color:${s.line}"><i style="background:${s.line}"></i></span><span>${s.label}</span></label>`).join('');
-const optSize = () => Object.entries(SIZES).map(([k, s], i) => `<label class="pr-sz"><input type="radio" name="size" value="${k}"${i === 1 ? ' checked' : ''}><span><b>${s.label}</b><small>${s.in}</small></span><span class="pr-sz-p">${eur(s.eur)}</span></label>`).join('');
+const optSize = () => Object.entries(SIZES).map(([k, s], i) => `<label class="pr-sz" data-size="${k}"><input type="radio" name="size" value="${k}"${i === 1 ? ' checked' : ''}><span><b>${s.label}</b><small>${s.in}</small></span><span class="pr-sz-p">${eur(s.eur)}</span></label>`).join('');
+const optFrame = () => Object.entries(FRAMES).map(([k, f], i) => `<label class="pr-sw pr-fr"><input type="radio" name="frame" value="${k}"${i === 0 ? ' checked' : ''}><span class="pr-sw-c pr-fr-${k}"${f.color ? ` style="border-color:${f.color}"` : ''}><i></i></span><span>${f.label}</span></label>`).join('');
 const countryOpts = () => `<option value="">Choose…</option>` + Object.entries(COUNTRIES).sort((a, b) => a[1].localeCompare(b[1])).map(([c, n]) => `<option value="${c}">${esc(n)}</option>`).join('');
 
 const productPage = (t, i) => {
@@ -86,12 +87,12 @@ const productPage = (t, i) => {
   return {
     path, title: `${t.title} circuit poster, personalised`, h1: `${t.title} circuit poster`, crumb: t.title, parents: [['/prints/', 'Track prints']],
     og: `prints/${t.id}`, lastmod: PRINTS_DATE, ogType: 'product',
-    description: `Minimalist ${t.title} race track poster (${km(t)}). Four styles, three sizes, your name and lap time free. From ${eur(FROM)} incl. shipping.`,
+    description: `Minimalist ${t.title} race track poster (${km(t)}). Four styles, three sizes, optional frame, free name and lap time. From ${eur(FROM)} incl. shipping.`,
     scripts: ['/js/prints.js'],
     schema: [
       { '@context': 'https://schema.org', '@type': 'Product', name: `${t.title} circuit poster`, sku: `srm-print-${t.id}`, brand: { '@type': 'Brand', name: SITE.name },
         image: Object.keys(STYLES).map((s) => SITE.domain + img(t, s)), description: `Minimalist poster of the ${t.title} circuit in ${t.country}, printed on matte paper. Optional driver name and lap time.`,
-        offers: { '@type': 'AggregateOffer', priceCurrency: 'EUR', lowPrice: FROM.toFixed(2), highPrice: Math.max(...Object.values(SIZES).map((s) => s.eur)).toFixed(2), offerCount: Object.keys(SIZES).length, availability: 'https://schema.org/InStock',
+        offers: { '@type': 'AggregateOffer', priceCurrency: 'EUR', lowPrice: FROM.toFixed(2), highPrice: Math.max(...Object.values(FRAMED_EUR)).toFixed(2), offerCount: Object.keys(SIZES).length * Object.keys(FRAMES).length, availability: 'https://schema.org/InStock',
           shippingDetails: { '@type': 'OfferShippingDetails', shippingRate: { '@type': 'MonetaryAmount', value: '0', currency: 'EUR' } } } },
       faqSchema(faq),
     ],
@@ -102,6 +103,7 @@ const productPage = (t, i) => {
 <p class="pr-price"><b id="pr-price">${eur(SIZES['50x70'].eur)}</b> <span class="muted">incl. VAT and shipping</span></p>
 <fieldset class="pr-fs"><legend>Style</legend><div class="pr-sws">${optStyle(t)}</div></fieldset>
 <fieldset class="pr-fs"><legend>Size</legend><div class="pr-szs">${optSize()}</div></fieldset>
+<fieldset class="pr-fs"><legend>Frame</legend><div class="pr-sws pr-frs">${optFrame()}</div></fieldset>
 <fieldset class="pr-fs"><legend>Make it yours <span class="muted">(optional, free)</span></legend>
 <div class="pr-pers"><label>Driver name<input name="driver" maxlength="28" autocomplete="nickname" placeholder="Your name"></label>
 <label>Lap time<input name="laptime" maxlength="12" inputmode="decimal" placeholder="2:17.432"></label>
