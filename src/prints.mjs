@@ -40,14 +40,14 @@ export const printsHub = () => {
     ...SHIP_FAQ,
   ];
   return {
-    path, title: 'Racing circuit posters, personalised | SimracingMatch', h1: 'Track prints', crumb: 'Track prints', og: 'prints', lastmod: PRINTS_DATE,
+    path, title: 'Racing circuit posters, personalised | SimracingMatch', h1: 'Shop', crumb: 'Shop', og: 'prints', lastmod: PRINTS_DATE,
     description: `Minimalist race track posters of ${TRACKS.length} circuits. Add your name and lap time for free. From ${eur(FROM)}, shipping included.`,
     schema: [
-      { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Track prints', url: SITE.domain + path, publisher: ORG,
+      { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'SimracingMatch shop', url: SITE.domain + path, publisher: ORG,
         mainEntity: { '@type': 'ItemList', itemListElement: TRACKS.map((t, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE.domain}/prints/${t.id}/`, name: `${t.title} circuit poster` })) } },
       faqSchema(faq),
     ],
-    body: `${FONT_CSS}<section class="pr-hero"><div><p class="pr-kicker">SimracingMatch prints</p><h1>Your favourite circuit, on your wall</h1>
+    body: `${FONT_CSS}<section class="pr-hero"><div><p class="pr-kicker">SimracingMatch shop</p><h1>Your favourite circuit, on your wall</h1>
 <p class="lead">Minimalist posters of ${TRACKS.length} racing circuits, drawn from real track data. Add your driver name and personal best lap for free. Printed near you and shipped to your door.</p>
 <p class="pr-usp"><span>From ${eur(FROM)}</span><span>Shipping included</span><span>Name + lap time free</span></p>
 <p><a class="btn lg" href="#circuits" data-cta="prints_hero">Choose your circuit</a></p></div>
@@ -88,7 +88,7 @@ const productPage = (t, i) => {
   const svg = toSVG(t, { size: '50x70', style: 'night' });
   const data = JSON.stringify({ id: t.id, title: t.title, country: t.country, opened: t.opened, length_m: t.length_m, lat: t.lat, lon: t.lon, w: t.w, h: t.h, pts: t.pts }).replace(/</g, '\\u003c');
   return {
-    path, title: `${t.title} circuit poster, personalised`, h1: `${t.title} circuit poster`, crumb: t.title, parents: [['/prints/', 'Track prints']],
+    path, title: `${t.title} circuit poster, personalised`, h1: `${t.title} circuit poster`, crumb: t.title, parents: [['/prints/', 'Shop']],
     og: `prints/${t.id}`, lastmod: PRINTS_DATE, ogType: 'product',
     description: `Minimalist ${t.title} race track poster (${km(t)}). Four styles, three sizes, optional frame, free name and lap time. From ${eur(FROM)} incl. shipping.`,
     scripts: ['/js/prints.js'],
@@ -148,7 +148,7 @@ ${UPD}</section>`,
 };
 
 export const printsThanks = {
-  path: '/prints/thank-you/', title: 'Thank you for your order | SimracingMatch', h1: 'Thank you', crumb: 'Thank you', parents: [['/prints/', 'Track prints']], noindex: true, og: 'prints',
+  path: '/prints/thank-you/', title: 'Thank you for your order | SimracingMatch', h1: 'Thank you', crumb: 'Thank you', parents: [['/prints/', 'Shop']], noindex: true, og: 'prints',
   description: 'Order status for your SimracingMatch print.',
   scripts: ['/js/prints-thanks.js'],
   body: `<article class="prose pr-thanks" data-api="${PRINTS_API}"><h1>Thank you!</h1><p class="lead" id="pr-status">Checking your payment…</p>
@@ -158,7 +158,7 @@ export const printsThanks = {
 };
 
 export const printsTerms = {
-  path: '/prints/terms/', title: 'Shop terms for track prints | SimracingMatch', h1: 'Shop terms', crumb: 'Shop terms', parents: [['/prints/', 'Track prints']], og: 'prints', lastmod: PRINTS_DATE,
+  path: '/prints/terms/', title: 'Shop terms for track prints | SimracingMatch', h1: 'Shop terms', crumb: 'Shop terms', parents: [['/prints/', 'Shop']], og: 'prints', lastmod: PRINTS_DATE,
   description: 'Terms for ordering SimracingMatch track prints and GoodFellas merch: prices, delivery, withdrawal, damage and contact.',
   body: `<article class="prose"><h1>Shop terms</h1>
 <p class="muted">Updated <time datetime="${PRINTS_DATE}">${fmtDate(PRINTS_DATE)}</time></p>

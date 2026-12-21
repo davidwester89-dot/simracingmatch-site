@@ -185,7 +185,7 @@ const FOTO = /[\\/]img[\\/](blog|rig)[\\/]/; // rig: productfoto's rig-configura
 // XXL SEO/AEO-ronde 17-12-2026: robots.txt (AI-crawlers), nieuw llms.txt, FAQPage-schema in blogposts met zichtbare FAQ (alleen <head>).
 // Track prints 19-12: nieuwe shopbestanden en de sitebrede nav-/footerlink + CSP-bron tellen niet mee.
 const PRINTS_1912 = (f) => /^dist[\\/](prints[\\/]|img[\\/]prints[\\/]|og[\\/]prints|fonts[\\/](barlow|LICENSE-Barlow)|js[\\/](prints|lib[\\/]poster))/.test(f);
-const zonderPrints = (s) => s.replace('<li><a href="/prints/">Track prints</a></li>', '').replaceAll('<a href="/prints/">Track prints</a>', '').replaceAll('<a href="/prints/" aria-current="page">Track prints</a>', '').replace(' https://srm-prints.matchteller.workers.dev', '').replace(/\n<url><loc>https:\/\/simracingmatch\.com\/prints\/[^\n]*<\/url>/g, '');
+const zonderPrints = (s) => s.replace('<li><a href="/prints/">Track prints</a></li>', '').replaceAll('<a href="/prints/">Track prints</a>', '').replaceAll('<a href="/prints/" aria-current="page">Track prints</a>', '').replace('<li><a href="/prints/">Shop</a></li>', '').replaceAll('<a href="/prints/">Shop</a>', '').replaceAll('<a href="/prints/" aria-current="page">Shop</a>', '').replace(' https://srm-prints.matchteller.workers.dev', '').replace(/\n<url><loc>https:\/\/simracingmatch\.com\/prints\/[^\n]*<\/url>/g, '');
 // SEO-ronde 20-12 (Dave): alle blogposts + blogindex, wheel-bases (hub nieuw), home, sitemap: eigen bodywijziging, vastgepind in l7/seo/wheelbases-tests.
 const SEO_2012 = (f) => /^dist[\\/](blog|wheel-bases)[\\/]/.test(f) || f === join('dist', 'index.html') || f === join('dist', 'sitemap.xml');
 const AEO_1712 = (f) => f === join('dist', 'robots.txt') || f === join('dist', 'llms.txt');
