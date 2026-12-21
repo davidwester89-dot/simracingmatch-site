@@ -8,12 +8,12 @@
 // GET  /order/<id>                                  { status } for the thank-you page (no personal data)
 // cron (every 15 min)                               retries paid orders that did not reach Gelato yet
 //
-// Secrets: MOLLIE_KEY, GELATO_KEY. Vars: GELATO_UIDS (JSON size→productUid), GELATO_MODE ('order' | 'draft').
+// Secrets: MOLLIE_KEY, GELATO_KEY. Vars: GELATO_UIDS (JSON size or size:frame → productUid), GELATO_MODE ('order' | 'draft').
 // Binding: DB (D1 klikteller, table srm_print_order).
 import * as PDFLib from 'pdf-lib';
 import fontkit from '@pdf-lib/fontkit';
 import TRACKS from '../../../src/data/tracks.json';
-import { STYLES, SIZES, COUNTRIES, NEEDS_STATE, toPDF } from '../../../src/lib/poster.js';
+import { STYLES, SIZES, FRAMES, priceFor, COUNTRIES, NEEDS_STATE, toPDF } from '../../../src/lib/poster.js';
 import BOLD from '../fonts/BarlowCondensed-Bold.ttf';
 import MEDIUM from '../fonts/BarlowCondensed-Medium.ttf';
 
@@ -66,6 +66,7 @@ async function checkout(req, env, origin) {
   const track = BY_ID[str(b.track, 40)];
   const style = STYLES[b.style] ? b.style : null;
   const size = SIZES[b.size] ? b.size : null;
+  const frame = FRAMES[b.frame] ? b.frame : 'none';
   const a = b.address || {};
   const addr = {
     firstName: str(a.firstName, 40), lastName: str(a.lastName, 40), addressLine1: str(a.addressLine1, 80), addressLine2: str(a.addressLine2, 80),
@@ -84,14 +85,14 @@ async function checkout(req, env, origin) {
 
   const p = personal(b);
   const id = newId();
-  const eur = SIZES[size].eur;
-  await env.DB.prepare(`INSERT INTO srm_print_order (id, created, status, track, style, size, driver, laptime, car, eur, address, email)
-    VALUES (?1, ?2, 'open', ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11)`)
-    .bind(id, new Date().toISOString(), track.id, style, size, p.driver, p.laptime, p.car, eur, JSON.stringify(addr), addr.email).run();
+  const eur = priceFor(size, frame);
+  await env.DB.prepare(`INSERT INTO srm_print_order (id, created, status, track, style, size, frame, driver, laptime, car, eur, address, email)
+    VALUES (?1, ?2, 'open', ?3, ?4, ?5, ?12, ?6, ?7, ?8, ?9, ?10, ?11)`)
+    .bind(id, new Date().toISOString(), track.id, style, size, p.driver, p.laptime, p.car, eur, JSON.stringify(addr), addr.email, frame).run();
   const self = new URL(req.url).origin;
   const pay = await mollie(env, 'payments', {
     amount: { currency: 'EUR', value: eur.toFixed(2) },
-    description: `SimracingMatch print ${track.title} ${SIZES[size].label} #${id}`,
+    description: `SimracingMatch print ${track.title} ${SIZES[size].label}${frame !== 'none' ? ', ' + FRAMES[frame].label.toLowerCase() : ''} #${id}`,
     redirectUrl: `${SHOP}/prints/thank-you/?order=${id}`,
     cancelUrl: `${SHOP}/prints/${track.id}/`,
     webhookUrl: `${self}/mollie/webhook`,
@@ -105,14 +106,15 @@ async function checkout(req, env, origin) {
 async function sendToGelato(env, o, self) {
   if (!env.GELATO_KEY) return { ok: false, reason: 'no_key' };
   const uids = JSON.parse(env.GELATO_UIDS || '{}');
-  if (!uids[o.size]) return { ok: false, reason: 'no_uid' };
+  const key = o.frame && o.frame !== 'none' ? `${o.size}:${o.frame}` : o.size;
+  if (!uids[key]) return { ok: false, reason: 'no_uid ' + key };
   const addr = JSON.parse(o.address);
   const body = {
     orderType: env.GELATO_MODE === 'order' ? 'order' : 'draft',
     orderReferenceId: o.id,
     customerReferenceId: o.email,
     currency: 'EUR',
-    items: [{ itemReferenceId: o.id + '-1', productUid: uids[o.size], quantity: 1, files: [{ type: 'default', url: printUrl(self, o) }] }],
+    items: [{ itemReferenceId: o.id + '-1', productUid: uids[key], quantity: 1, files: [{ type: 'default', url: printUrl(self, o) }] }],
     shippingAddress: {
       firstName: addr.firstName, lastName: addr.lastName, addressLine1: addr.addressLine1, addressLine2: addr.addressLine2 || undefined,
       city: addr.city, postCode: addr.postCode, state: addr.state || undefined, country: addr.country, email: addr.email,

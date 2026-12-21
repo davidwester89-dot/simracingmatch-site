@@ -436,3 +436,10 @@ html[data-theme] .hero h1 em{font-style:normal;color:inherit}
 .pr-grid-4{grid-template-columns:repeat(2,1fr)}
 @media(min-width:900px){.pr-grid-4{grid-template-columns:repeat(4,1fr)}}
 .pr-soon{background:var(--bg2);border:1.5px dashed var(--line);border-radius:var(--r-sm);padding:12px 14px;margin:4px 0 0}
+/* Track prints: frame choice (21-12) */
+.pr-frs .pr-sw-c{background:#f3efe6;border-width:6px}
+.pr-fr-none{border:2px dashed var(--muted)!important}
+.pr-prev svg{transition:box-shadow .2s}
+.pr-prev[data-frame=black] svg{box-shadow:0 0 0 12px #141414,0 10px 30px rgba(0,0,0,.35)}
+.pr-prev[data-frame=white] svg{box-shadow:0 0 0 12px #f4f4f2,0 10px 30px rgba(0,0,0,.25)}
+.pr-prev[data-frame=oak] svg{box-shadow:0 0 0 12px #c69c6d,0 10px 30px rgba(0,0,0,.3)}
