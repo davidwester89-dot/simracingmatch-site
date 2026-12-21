@@ -4,7 +4,7 @@
 //
 // GET  /print/<track>/<style>/<size>.pdf?d=&t=&c=   vector print file (PDF, 3 mm bleed) – Gelato downloads this
 // POST /checkout                                    { track, style, size, driver, laptime, car, address{...}, email }
-//                                                   or GoodFellas merch { product: 'gf-tee'|'gf-crew', size, address{...}, email }
+//                                                   or GoodFellas merch { product: 'gf-tee'|'gf-crew', size, address{...}, email } / { product: 'gf-case', model, ... }
 // POST /mollie/webhook                              id=tr_xxx
 // GET  /order/<id>                                  { status } for the thank-you page (no personal data)
 // cron (every 15 min)                               retries paid orders that did not reach Gelato yet
@@ -93,16 +93,18 @@ async function checkout(req, env, origin) {
 
 async function merchCheckout(req, env, origin, b) {
   const product = b.product;
-  const size = MERCH_SIZES.includes(b.size) ? b.size : null;
+  const phone = MERCH[product].phone;
+  const model = phone && CASE_MODELS[b.model] ? b.model : '';
+  const size = phone ? 'case' : MERCH_SIZES.includes(b.size) ? b.size : null;
   const addr = address(b);
-  const missing = [...(size ? [] : ['size']), ...addressMissing(addr)];
+  const missing = [...(phone ? (model ? [] : ['model']) : size ? [] : ['size']), ...addressMissing(addr)];
   if (missing.length) return json({ error: 'missing', fields: missing }, 422, origin);
   const id = newId();
   const eur = MERCH[product].eur;
-  await env.DB.prepare(`INSERT INTO srm_print_order (id, created, status, track, style, size, frame, eur, address, email, product)
-    VALUES (?1, ?2, 'open', 'goodfellas', 'black', ?3, 'none', ?4, ?5, ?6, ?7)`)
-    .bind(id, new Date().toISOString(), size, eur, JSON.stringify(addr), addr.email, product).run();
-  return pay(env, req, origin, id, eur, addr.email, `${MERCH[product].label} ${size} #${id}`, `${GF}/merch-bedankt.html?order=${id}`, `${GF}/merch.html`);
+  await env.DB.prepare(`INSERT INTO srm_print_order (id, created, status, track, style, size, frame, eur, address, email, product, model)
+    VALUES (?1, ?2, 'open', 'goodfellas', 'black', ?3, 'none', ?4, ?5, ?6, ?7, ?8)`)
+    .bind(id, new Date().toISOString(), size, eur, JSON.stringify(addr), addr.email, product, model).run();
+  return pay(env, req, origin, id, eur, addr.email, `${MERCH[product].label} ${phone ? CASE_MODELS[model] : size} #${id}`, `${GF}/merch-bedankt.html?order=${id}`, `${GF}/merch.html`);
 }
 
 function address(b) {
@@ -140,10 +142,10 @@ async function sendToGelato(env, o, self) {
   if (!env.GELATO_KEY) return { ok: false, reason: 'no_key' };
   const uids = JSON.parse(env.GELATO_UIDS || '{}');
   const merch = MERCH[o.product];
-  const key = merch ? o.product : o.product === 'case' ? `case:${o.model}` : o.product === 'tote' ? 'tote' : o.frame && o.frame !== 'none' ? `${o.size}:${o.frame}` : o.size;
-  const productUid = merch ? merch.uid(o.size) : uids[key];
+  const key = merch ? (merch.phone ? `case:${o.model}` : o.product) : o.product === 'case' ? `case:${o.model}` : o.product === 'tote' ? 'tote' : o.frame && o.frame !== 'none' ? `${o.size}:${o.frame}` : o.size;
+  const productUid = merch && !merch.phone ? merch.uid(o.size) : uids[key];
   if (!productUid) return { ok: false, reason: 'no_uid ' + key };
-  const files = merch ? [{ type: 'default', url: MERCH_FILES.front }, { type: 'back', url: MERCH_FILES.back }] : [{ type: 'default', url: printUrl(self, o) }];
+  const files = merch ? (merch.phone ? [{ type: 'default', url: MERCH_FILES.case }] : [{ type: 'default', url: MERCH_FILES.front }, { type: 'back', url: MERCH_FILES.back }]) : [{ type: 'default', url: printUrl(self, o) }];
   const addr = JSON.parse(o.address);
   const body = {
     orderType: env.GELATO_MODE === 'order' ? 'order' : 'draft',
