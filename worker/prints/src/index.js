@@ -213,6 +213,10 @@ export default {
           const r = await fetch(`https://product.gelatoapis.com/v3/products/${encodeURIComponent(parts[2])}/prices?country=${country}&currency=EUR`, { headers: h });
           return json(await r.json(), r.status);
         }
+        if (parts[1] === 'product' && parts[2]) {
+          const r = await fetch(`https://product.gelatoapis.com/v3/products/${encodeURIComponent(parts[2])}`, { headers: h });
+          return json(await r.json(), r.status);
+        }
         if (parts[1] === 'quote' && parts[2]) {
           const country = /^[A-Z]{2}$/.test(url.searchParams.get('country') || '') ? url.searchParams.get('country') : 'NL';
           const r = await fetch('https://order.gelatoapis.com/v4/orders:quote', { method: 'POST', headers: h, body: JSON.stringify({
