@@ -3,7 +3,7 @@ slug: sim-lab-p1x-pro-vs-ultimate
 title: "Sim-Lab P1X Pro vs Ultimate: what the extra €110 buys"
 description: "Sim-Lab P1X Pro (€789) or P1X Ultimate (€899)? Same footprint, mounts and compatibility; the Ultimate adds fully slotted profiles and straight uprights."
 datePublished: 2026-11-11
-dateModified: 2026-12-20
+dateModified: 2026-12-21
 updatedLine: true
 keyword: sim lab p1x pro vs ultimate
 ---

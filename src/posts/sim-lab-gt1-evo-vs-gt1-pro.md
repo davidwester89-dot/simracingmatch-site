@@ -3,7 +3,7 @@ slug: sim-lab-gt1-evo-vs-gt1-pro
 title: "Sim-Lab GT1 Evo vs GT1 Pro: €379 or €649 cockpit?"
 description: "Sim-Lab GT1 Evo or GT1 Pro? Price, frame, wheel mounts, size and torque limit compared, plus when the P1X Pro is worth the extra money."
 datePublished: 2026-12-03
-dateModified: 2026-12-20
+dateModified: 2026-12-21
 keyword: sim lab gt1 evo vs gt1 pro
 ---
 
