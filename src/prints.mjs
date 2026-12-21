@@ -51,7 +51,7 @@ export const printsHub = () => {
 <p class="lead">Minimalist posters of ${TRACKS.length} racing circuits, drawn from real track data. Add your driver name and personal best lap for free. Printed near you and shipped to your door.</p>
 <p class="pr-usp"><span>From ${eur(FROM)}</span><span>Shipping included</span><span>Name + lap time free</span></p>
 <p><a class="btn lg" href="#circuits" data-cta="prints_hero">Choose your circuit</a></p></div>
-<img class="pr-hero-img" src="/img/prints/hero.webp" alt="Three circuit posters in different styles" width="640" height="448"></section>
+<img class="pr-hero-img" src="/img/prints/hero.webp" alt="Three framed circuit posters on a wall: Spa-Francorchamps, Suzuka and Zandvoort" width="640" height="448"></section>
 <h2 id="circuits">All circuits</h2>
 <div class="pr-grid">${TRACKS.map((t) => thumb(t)).join('')}</div>
 <h2>Four styles, three sizes</h2>

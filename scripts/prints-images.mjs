@@ -1,7 +1,7 @@
 // Generates the shop images for /prints/ (run locally, output is committed; needs Playwright):
 //   src/assets/img/prints/<id>-<style>.png  600×840 poster previews
 //   src/assets/og/prints/<id>.png           1200×630 social image (poster on a wall)
-//   src/assets/og/prints.png, src/assets/img/prints/hero.png
+//   (hub hero.webp + og/prints.png = sfeerfoto van Dave 21-12, niet meer gegenereerd)
 // Usage: node scripts/prints-images.mjs [trackId ...]
 import { createRequire } from 'node:module';
 import { execSync } from 'node:child_process';
@@ -34,13 +34,6 @@ for (const t of TRACKS) {
   for (const s of Object.keys(STYLES)) await shot(toSVG(t, { style: s, size: '50x70' }, { pxWidth: 600 }), 600, 840, `src/assets/img/prints/${t.id}-${s}.png`);
   await shot(wall(framed(toSVG(t, { style: 'night' }), 780, 40, 300), 1200, 630, t.title.toUpperCase()), 1200, 630, `src/assets/og/prints/${t.id}.png`);
   console.log(t.id);
-}
-if (!only.length) {
-  const pick = (id) => TRACKS.find((t) => t.id === id);
-
-  await shot(wall(framed(toSVG(pick('silverstone'), { style: 'paper' }), 780, 40, 300), 1200, 630, 'YOUR CIRCUIT ON YOUR WALL'), 1200, 630, 'src/assets/og/prints.png');
-  const hero = framed(toSVG(pick('spa-francorchamps'), { style: 'night' }), 40, 50, 180) + framed(toSVG(pick('suzuka'), { style: 'kerb' }), 230, 30, 190) + framed(toSVG(pick('zandvoort'), { style: 'racing' }), 430, 50, 180);
-  await shot(wall(hero, 640, 448), 640, 448, 'src/assets/img/prints/hero.png');
 }
 await b.close();
 // After a run: convert src/assets/img/prints/*.png to .webp (quality 88), e.g. with Pillow, and delete the PNGs.
