@@ -451,7 +451,9 @@ html[data-theme] .hero h1 em{font-style:normal;color:inherit}
 .pr-pt input:checked+span{border-color:var(--brand);background:var(--bg2)}
 .pr-pt input:focus-visible+span{outline:3px solid var(--focus)}
 .pr-model{width:100%;min-height:48px;padding:10px 12px;border-radius:var(--r-sm);border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
-.pr-prev[data-product=tote]{position:relative;padding-top:110px}
-.pr-prev[data-product=tote]::before{content:'';position:absolute;top:28px;left:50%;width:30%;height:120px;transform:translateX(-50%);border:12px solid #1b1b1f;border-bottom:0;border-radius:90px 90px 0 0}
-.pr-prev[data-product=tote] svg{width:min(62%,300px);background:#1b1b1f;padding:8% 9% 11%;border-radius:4px 4px 8px 8px;box-shadow:0 14px 40px rgba(0,0,0,.4);box-sizing:content-box;position:relative}
-.pr-prev[data-product=case] svg{width:min(52%,220px);border-radius:28px;box-shadow:0 0 0 3px #222,0 14px 40px rgba(0,0,0,.4)}
+.pr-prev[data-product=tote],.pr-prev[data-product=case]{position:relative;display:block;padding:0;background:#fff center/100% 100% no-repeat;overflow:hidden}
+.pr-prev[data-product=tote]{aspect-ratio:1547/2280;max-width:440px;margin:0 auto;background-image:url(/img/prints/tote-photo.webp)}
+.pr-prev[data-product=tote] svg{position:absolute;left:32.97%;top:41.8%;width:37.88%;height:34.25%;box-shadow:none}
+.pr-prev[data-product=case]{aspect-ratio:740/1000;max-width:420px;margin:0 auto}
+.pr-prev[data-product=case]::after{content:'';position:absolute;inset:0;background:url(/img/prints/case-photo.webp) center/100% 100% no-repeat;pointer-events:none}
+.pr-prev[data-product=case] svg{position:absolute;left:21%;top:6.8%;width:57.6%;height:86.3%;box-shadow:none;border-radius:0}

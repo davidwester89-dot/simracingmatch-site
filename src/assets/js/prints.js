@@ -27,6 +27,7 @@ if (form) {
     raf = requestAnimationFrame(() => {
       const o = opts();
       prev.innerHTML = toSVG(track, o);
+      if (o.product === 'case') prev.firstElementChild.setAttribute('preserveAspectRatio', 'xMidYMid slice');
       prev.dataset.frame = FRAMES[o.frame] ? o.frame : 'none';
       prev.dataset.product = o.product;
       box('pr-size').hidden = box('pr-frame').hidden = o.product !== 'poster';
