@@ -3,7 +3,7 @@ slug: load-cell-pedals
 title: "Load cell pedals 2027: are they worth it? 12 sets compared"
 description: "Are load cell pedals worth it? 12 sets from €149.99 compared: Fanatec, Logitech G, Moza, Thrustmaster, Sim-Lab and Asetek, by brake force and price."
 datePublished: 2026-11-05
-dateModified: 2026-12-20
+dateModified: 2026-12-22
 updatedLine: true
 keyword: load cell pedals
 ---
@@ -95,6 +95,10 @@ The makers point to one gain: consistency. You learn to brake by pressure, which
 ### What are the cheapest load cell pedals?
 
 In our table: the Logitech G RS Pedals (€149.99), the Moza SRP2 (€159.00) and the Fanatec CSL Pedals LC (€179.90). Own Thrustmaster Raceline pedals? The Raceline LC Upgrade kit adds a load cell brake for €139.99.
+
+### How do I find load cell pedals that work with my setup?
+
+Start with your platform. On PC, any set in our table that connects over USB works next to your wheel base, whatever the brand, as long as the game supports a second controller. On PS5 or Xbox, buy pedals from the same brand as your wheel base, because they connect through that base. Then check your mount: a load cell brake needs a cockpit, wheel stand or wall brace.
 
 ### Can I add a load cell to the pedals I already have?
 
