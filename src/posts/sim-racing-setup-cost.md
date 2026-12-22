@@ -3,7 +3,7 @@ slug: sim-racing-setup-cost
 title: "Sim racing setup cost 2027: €359, €800 or €2,973 builds"
 description: "What does a sim racing setup cost? About €359 budget, €800 mid-range or €2,973 high-end: wheel base, pedals and cockpit per tier, and what to buy first."
 datePublished: 2026-11-26
-dateModified: 2026-12-20
+dateModified: 2026-12-22
 updatedLine: true
 keyword: sim racing setup cost
 ---
@@ -84,6 +84,10 @@ Not sure which base fits your platform and budget? Our match on the [home page](
 ### How much does a sim racing setup cost?
 
 About €359 for a budget set with wheel, pedals and a wheel stand, about €800 for a direct drive set in an aluminium cockpit, and about €2,973 for a high-end rig with a strong base, formula wheel, load cell pedals and a P1X Pro cockpit. A screen is not included.
+
+### How much does a racing simulator setup cost for a beginner?
+
+Plan on €359 to €800 without a screen. The low end is a PXN V10 Pro bundle on a foldable wheel stand. The high end is a 6 Nm direct drive bundle in a Sim-Lab GT1 Evo cockpit, which you can keep when you upgrade the base or pedals later.
 
 ### What is the cheapest way to start sim racing?
 

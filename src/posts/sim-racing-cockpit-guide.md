@@ -3,7 +3,7 @@ slug: sim-racing-cockpit-guide
 title: "Best sim racing cockpit 2027: budget pick and how to choose"
 description: "The best sim racing cockpit for your budget: profile or tube frame, flex under direct drive, with or without seat. Bare profile rigs from €379 to €899."
 datePublished: 2026-11-19
-dateModified: 2026-12-21
+dateModified: 2026-12-22
 updatedLine: true
 keyword: sim racing cockpit
 ---
@@ -88,6 +88,10 @@ Not for a belt or entry wheel: a desk or wheel stand works. With a direct drive 
 ### How much does a sim racing cockpit cost?
 
 Sim-Lab's bare aluminium profile cockpits run from €379.00 (GT1 Evo) to €899.00 (P1X Ultimate) on its EU store. A monitor mount and a seat cost extra.
+
+### What is the best sim racing cockpit for beginners?
+
+If you start with a desk clamp wheel, begin with a wheel stand or your desk. If you already know you want direct drive, the Sim-Lab GT1 Evo (€379.00 bare) is the entry point in this guide: its frame is rated for a 40 Nm base, so it leaves plenty of room for a stronger wheel base later. Use a seat you already own to keep the cost down.
 
 ### What is the best budget sim racing cockpit?
 

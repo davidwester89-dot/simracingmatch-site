@@ -28,4 +28,6 @@ export const AUTEUR_TEST = new Set(['/blog/best-direct-drive-wheel-base-under-50
 export const TAAL20_TEST = new Set(['/wheel-bases/compare/', '/wheel-bases/moza-vs-fanatec/']);
 // SEO-ronde 20-12 (Dave): alle blogposts (gerelateerde gidsen + FAQ/titels), alle wheel-base-pagina's (hub-kruimel/FAQ), home (hublink).
 export const SEO20_TEST = (pad) => pad === '/' || /^\/blog\/[^/]+\/$/.test(pad) || pad.startsWith('/wheel-bases/');
-export const next0612Datum = (pad, vorige) => pad === '/wheel-bases/' ? '2026-12-21' /* taalronde 21-12 */ : SEO20_TEST(pad) ? '2026-12-20' : TAAL20_TEST.has(pad) ? '2026-12-20' : TOPKNOP_TEST.has(pad) ? '2026-12-08' /* partnerknop bovenaan 8-12 */ : NEXT_PADEN.has(pad) || AUTEUR_TEST.has(pad) ? '2026-12-06' : _n6(pad, vorige);
+// AEO 22-12: FAQ-antwoord op een vraag uit GSC (bodywijziging).
+export const AEO22_TEST = new Set(['/blog/ps5-direct-drive-wheels-2026/', '/blog/sim-racing-setup-cost/', '/blog/sim-racing-cockpit-guide/', '/blog/load-cell-pedals/']);
+export const next0612Datum = (pad, vorige) => AEO22_TEST.has(pad) ? '2026-12-22' : pad === '/wheel-bases/' ? '2026-12-21' /* taalronde 21-12 */ : SEO20_TEST(pad) ? '2026-12-20' : TAAL20_TEST.has(pad) ? '2026-12-20' : TOPKNOP_TEST.has(pad) ? '2026-12-08' /* partnerknop bovenaan 8-12 */ : NEXT_PADEN.has(pad) || AUTEUR_TEST.has(pad) ? '2026-12-06' : _n6(pad, vorige);
