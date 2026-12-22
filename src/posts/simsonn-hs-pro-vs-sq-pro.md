@@ -3,7 +3,7 @@ slug: simsonn-hs-pro-vs-sq-pro
 title: "Simsonn HS Pro vs SQ Pro: which sim racing shifter?"
 description: "Simsonn HS Pro or SQ Pro? One shifter does H-pattern and sequential, the other is sequential only. Prices, specs, the HB Pro handbrake and a cheaper pick."
 datePublished: 2026-12-05
-dateModified: 2026-12-20
+dateModified: 2026-12-22
 keyword: sim racing shifter
 updatedLine: true
 ---
@@ -61,7 +61,7 @@ It also has RGB light strips and programmable buttons, and it accepts Simsonn's 
 
 A handbrake is the other half of a rally or drift setup. The HB Pro reads a pressure sensor instead of a simple position, so you can modulate how hard you pull, just like the hydraulic handbrakes in real rally cars. A damper and spring give a two-stage feel, and the included elastomers let you set it from soft to firm.
 
-You can mount it vertically or horizontally, choose from several handle angles and connect it straight to the PC with USB-C. Simsonn Manager software handles the settings, and the HB Pro also takes the optional VAM module for lock-up feedback.
+You can mount it vertically or horizontally, choose from several handle angles and connect it straight to the PC with USB-C. Simsonn Manager software handles the settings, and the HB Pro also takes the optional VAM module for lock-up feedback. How it compares with the Moza and Thrustmaster handbrakes is in our [best sim racing handbrake guide](/blog/best-sim-racing-handbrake/).
 
 {{knop:See the HB Pro Handbrake;https://www.simsonn.com/products/newest-simsonn-hb-pro-racing-simulator-handbrake?ref=SIMRACINGMATCH}}{{ptag}}
 
