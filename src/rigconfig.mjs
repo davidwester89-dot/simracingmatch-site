@@ -227,7 +227,7 @@ export const rigConfigurator = {
   scripts: ['/js/rig-config.js'],
   description: 'Build your sim racing rig: pick a wheel base, wheel, pedals, cockpit and extras, see the total price and go straight to each part in the official store.',
   schema: [
-    { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Sim racing rig configurator', url: SITE.domain + RIG_PATH, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' }, dateModified: RIG_UPD },
+    { '@context': 'https://schema.org', '@type': 'WebPage', name: 'Sim racing rig configurator', url: SITE.domain + RIG_PATH, isAccessibleForFree: true, dateModified: RIG_UPD },
     faqSchema,
   ],
   hreflangNl: '',
