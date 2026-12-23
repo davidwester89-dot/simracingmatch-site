@@ -5,10 +5,10 @@ import { SITE, esc, ORG, fmtDate } from './layout.mjs';
 import { STYLES, SIZES, FRAMES, FRAMED_EUR, PRODUCTS, CASE_MODELS, COUNTRIES, NEEDS_STATE, toSVG } from './lib/poster.js';
 import { NOTES } from './data/track-notes.mjs';
 
-export const PRINTS_DATE = '2026-12-21';
+export const PRINTS_DATE = '2026-12-23';
 export const PRINTS_API = 'https://srm-prints.matchteller.workers.dev';
 // false until the srm-prints worker has its Mollie and Gelato keys: the page shows the preview, but no checkout.
-export const SHOP_OPEN = false;
+export const SHOP_OPEN = true;
 const TRACKS = JSON.parse(readFileSync(new URL('./data/tracks.json', import.meta.url), 'utf8'));
 const FROM = Math.min(...Object.values(SIZES).map((s) => s.eur));
 const UPD = `<p class="muted pr-upd">Updated <time datetime="${PRINTS_DATE}">${fmtDate(PRINTS_DATE)}</time></p>`;
