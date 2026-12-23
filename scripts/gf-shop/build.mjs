@@ -11,7 +11,7 @@ import { NOTES } from '../../src/data/track-notes.mjs';
 const SRM = fileURLToPath(new URL('../../', import.meta.url));
 const GF = process.argv[2] || join(SRM, '../goodfellas-site');
 const DATE = '2026-12-21';
-const OPEN = false; // true zodra Mollie live staat (zelfde moment als SHOP_OPEN in src/prints.mjs)
+const OPEN = true; // true zodra Mollie live staat (zelfde moment als SHOP_OPEN in src/prints.mjs)
 const API = 'https://srm-prints.matchteller.workers.dev';
 const DOM = 'https://www.goodfellassimracing.nl';
 const TRACKS = JSON.parse(readFileSync(join(SRM, 'src/data/tracks.json'), 'utf8'));
