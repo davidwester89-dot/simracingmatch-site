@@ -10,7 +10,8 @@ import { NOTES } from '../../src/data/track-notes.mjs';
 
 const SRM = fileURLToPath(new URL('../../', import.meta.url));
 const GF = process.argv[2] || join(SRM, '../goodfellas-site');
-const DATE = '2026-12-21';
+const DATE = '2026-12-23'; // laatst bijgewerkt (23-12: bestellen open)
+const PUB = '2026-12-21';
 const OPEN = true; // true zodra Mollie live staat (zelfde moment als SHOP_OPEN in src/prints.mjs)
 const API = 'https://srm-prints.matchteller.workers.dev';
 const DOM = 'https://www.goodfellassimracing.nl';
@@ -174,7 +175,7 @@ ${crumbs.map(([h, n]) => h ? `        <li><a href="${h}">${esc(n)}</a></li>` : `
       </ol>
     </nav>`;
   const graph = [
-    { '@type': 'WebPage', '@id': url, url, name: p.title, description: p.description, inLanguage: lang, ...(p.noindex ? {} : { datePublished: DATE, dateModified: DATE }) },
+    { '@type': 'WebPage', '@id': url, url, name: p.title, description: p.description, inLanguage: lang, ...(p.noindex ? {} : { datePublished: PUB, dateModified: DATE }) },
     { '@type': 'BreadcrumbList', itemListElement: crumbs.map(([h, n], i) => ({ '@type': 'ListItem', position: i + 1, name: n, ...(h ? { item: DOM + h } : {}) })) },
     ...(p.schema || []),
   ];
