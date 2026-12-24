@@ -3,7 +3,7 @@ slug: sim-racing-setup-cost
 title: "Sim racing setup cost 2027: €359, €800 or €2,973 builds"
 description: "What does a sim racing setup cost? About €359 budget, €800 mid-range or €2,973 high-end: wheel base, pedals and cockpit per tier, and what to buy first."
 datePublished: 2026-11-26
-dateModified: 2026-12-22
+dateModified: 2026-12-24
 updatedLine: true
 keyword: sim racing setup cost
 ---
@@ -34,7 +34,7 @@ Three examples from brand stores:
 - **[PXN VD6 Bundle](https://pxnsimracing.sjv.io/7X6qgd?u=https%3A%2F%2Feu.e-pxn.com%2Fproducts%2Fpxn-vd6-w-as-bundle-for-pc-new):** €419.00. A 6 Nm direct drive base (7 Nm peak), a 280 mm wheel and a 2-pedal set with Hall sensors, for PC.
 - **Asetek Initium:** €354.87 for the base (5.5 Nm, PC) and €151.50 for the Initium Steering Wheel (PC). Asetek shows prices excl. VAT; we add 21% Dutch VAT (our sum).
 
-How much torque you need is in [how much torque do you need?](/wheel-bases/how-much-torque/). Gear, belt or direct drive? See [direct drive vs belt](/wheel-bases/direct-drive-vs-belt/). On PS5, check the platform first: our [PS5 direct drive article](/blog/ps5-direct-drive-wheels-2026/) covers that.
+For the right amount of torque, see [how much torque do you need?](/wheel-bases/how-much-torque/). Gear, belt or direct drive? See [direct drive vs belt](/wheel-bases/direct-drive-vs-belt/). On PS5, check the platform first: our [PS5 direct drive article](/blog/ps5-direct-drive-wheels-2026/) covers that.
 
 ## Pedals
 
