@@ -39,7 +39,7 @@ const L = {
         intro: `De lijst is van massief hout met plexiglas aan de voorkant, dus er breekt niets in de post. Hij komt ophangklaar binnen; je hebt alleen een spijker nodig. Maten: ${Object.entries(FRAMED_EUR).map(([k, v]) => `${SIZES[k].label} (€ ${v})`).join(', ')}, inclusief verzending.` },
       { slug: 'mokken', tile: 'mug', name: 'Mokken', one: 'mok', q: '?product=mug', from: PRODUCTS.mug.eur,
         lead: 'Keramische mok van 325 ml, zwart van binnen, rondom bedrukt met jouw circuit in een van de vier stijlen.',
-        intro: 'Het circuit staat aan beide kanten, dus links- en rechtshandig zie je de baan terwijl je drinkt. De print kan in de vaatwasser en de magnetron. Zet je naam en rondetijd erop en niemand anders op kantoor pakt nog jouw mok.' },
+        intro: 'Het circuit staat aan beide kanten, dus of je nu links- of rechtshandig bent, je ziet de baan terwijl je drinkt. De print kan in de vaatwasser en de magnetron. Zet je naam en rondetijd erop en niemand anders op kantoor pakt nog jouw mok.' },
       { slug: 'drinkflessen', tile: 'bottle', name: 'Drinkflessen', one: 'drinkfles', q: '?product=bottle', from: PRODUCTS.bottle.eur,
         lead: 'Dubbelwandige RVS-fles van 591 ml die je drinken urenlang koud houdt, rondom bedrukt met jouw circuit.',
         intro: 'Een lange stint in de sim maakt dorstig. Deze geïsoleerde fles houdt je water koud tijdens een hele endurance-race en past naast je wheelbase. De print is uv-gehard en krasbestendig. Kies een stijl en zet je naam en rondetijd erop, gratis.' },

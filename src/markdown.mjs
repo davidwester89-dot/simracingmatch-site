@@ -63,6 +63,12 @@ export function renderMarkdown(md, { afterH2, matchLive = MATCH_LIVE } = {}) {
       out.push(`<ul>${items.join('')}</ul>`);
       continue;
     }
+    if (/^\d+\. /.test(line)) {
+      const items = [];
+      while (i < lines.length && /^\d+\. /.test(lines[i])) { items.push(`<li>${inline(lines[i].replace(/^\d+\. /, ''))}</li>`); i++; }
+      out.push(`<ol>${items.join('')}</ol>`);
+      continue;
+    }
     const para = [];
     while (i < lines.length && lines[i].trim() && !/^#{1,3} /.test(lines[i]) && !/^[-*] /.test(lines[i]) && !lines[i].startsWith('|')) { para.push(lines[i]); i++; }
     const text = para.join(' ');
