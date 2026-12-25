@@ -89,7 +89,7 @@ const CLUSTERS = [
   ['sim-lab-p1x-pro-vs-ultimate', 'sim-lab-gt1-evo-vs-gt1-pro', 'sim-lab-cockpit-comparison', 'sim-racing-cockpit-guide', 'sim-racing-setup-cost'],
   ['load-cell-pedals', 'asetek-la-prima-vs-forte-vs-invicta', 'simsonn-hs-pro-vs-sq-pro', 'sim-racing-button-box', 'razer-headset-sim-racing', 'teufel-speakers-sim-racing'],
 ];
-const EXTRA = { 'gifts-for-sim-racers': ['race-track-posters', 'sim-racing-setup-cost', 'best-direct-drive-wheel-base-under-500'], 'race-track-posters': ['gifts-for-sim-racers', 'sim-racing-cockpit-guide', 'sim-racing-setup-cost'], 'best-sim-racing-gloves': ['load-cell-pedals', 'sim-racing-cockpit-guide', 'gifts-for-sim-racers'], 'best-sim-racing-handbrake': ['simsonn-hs-pro-vs-sq-pro', 'sim-racing-cockpit-guide', 'load-cell-pedals'], 'best-triple-monitor-stand-sim-racing': ['sim-lab-cockpit-comparison', 'sim-racing-cockpit-guide', 'sim-lab-gt1-evo-vs-gt1-pro'] };
+const EXTRA = { 'gifts-for-sim-racers': ['race-track-posters', 'sim-racing-setup-cost', 'best-direct-drive-wheel-base-under-500'], 'race-track-posters': ['gifts-for-sim-racers', 'sim-racing-cockpit-guide', 'sim-racing-setup-cost'], 'best-sim-racing-gloves': ['load-cell-pedals', 'sim-racing-cockpit-guide', 'gifts-for-sim-racers'], 'best-sim-racing-handbrake': ['simsonn-hs-pro-vs-sq-pro', 'sim-racing-cockpit-guide', 'load-cell-pedals'], 'best-triple-monitor-stand-sim-racing': ['sim-lab-cockpit-comparison', 'sim-racing-cockpit-guide', 'sim-lab-gt1-evo-vs-gt1-pro'], 'best-sim-racing-seat': ['sim-racing-cockpit-guide', 'sim-lab-cockpit-comparison', 'best-triple-monitor-stand-sim-racing'] };
 function related(slug, posts) {
   const bySlug = Object.fromEntries(posts.map((p) => [p.slug, p]));
   const c = CLUSTERS.find((x) => x.includes(slug)) || [];

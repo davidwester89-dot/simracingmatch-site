@@ -3,7 +3,7 @@ slug: sim-racing-cockpit-guide
 title: "Best sim racing cockpit 2027: budget pick and how to choose"
 description: "The best sim racing cockpit for your budget: profile or tube frame, flex under direct drive, with or without seat. Bare profile rigs from €379 to €899."
 datePublished: 2026-11-19
-dateModified: 2026-12-22
+dateModified: 2026-12-25
 updatedLine: true
 keyword: sim racing cockpit
 ---
@@ -38,7 +38,7 @@ So on paper, all four take a 40 Nm base. The difference is in the frame around i
 
 A rig is more than the frame. Check three parts before you order.
 
-- **Seat.** On all Sim-Lab cockpits the seat is optional. You can add bucket seat brackets and a seat slider. A slider lets you move the seat for different drivers without loosening the frame.
+- **Seat.** On all Sim-Lab cockpits the seat is optional. You can add bucket seat brackets and a seat slider. A slider lets you move the seat for different drivers without loosening the frame. Which seat to pick, reclining or bucket, is in our [best sim racing seat guide](/blog/best-sim-racing-seat/).
 - **Monitor mount.** Sim-Lab sells an integrated single or triple monitor mount per cockpit. A mount on the rig moves with the rig, so your screen distance stays the same every session. That matters for your field of view.
 - **Pedal plate.** Load cell pedals measure force, so you push hard on the brake. The pedal deck must not flex under that force. The GT1 Evo has a pedal tray with adjustable height and angle. For the brake itself, see our guide to [load cell pedals](/blog/load-cell-pedals/).
 
