@@ -17,7 +17,7 @@ test('footer: partner disclosure on every page', () => {
     const h = readFileSync(f, 'utf8');
     if (!h.includes('<footer')) continue;
     const footer = h.slice(h.indexOf('<footer'), h.indexOf('</footer>'));
-    assert.ok(footer.includes(`<p class="fine">© 2026 SimracingMatch. ${FOOTER_NOOT}</p>`), f);
+    assert.ok(footer.includes(`<p class="fine">© 2026 SimracingMatch. ${FOOTER_NOOT} Website: <a href="https://toolmatch.nl/en/work/simracingmatch/">ToolMatch.nl</a>.</p>`), f);
     assert.ok(!footer.includes(NOOT_HTML), `${f}: footer is no partner block`);
   }
 });
