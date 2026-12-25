@@ -8,12 +8,12 @@ export const NETWORK = [
   { naam: 'WarmtepompenMatch', logo: 'Warmtepompen<b>Match</b>.nl', url: 'https://warmtepompenmatch.nl/', wat: 'Choose heat pumps' },
   { naam: 'ThuisaccuMatch', logo: 'Thuisaccu<b>Match</b>.nl', url: 'https://thuisaccumatch.nl/', wat: 'Choose home batteries' },
   { naam: 'KassaMatch', logo: 'Kassa<b>Match</b>.nl', url: 'https://kassamatch.nl/', wat: 'Choose POS systems' },
-  { naam: 'ToolMatch', logo: 'Tool<b>Match</b>.nl', url: 'https://toolmatch.nl/', wat: 'Choose AI tools' },
+  { naam: 'AI Tool Match', logo: 'AITool<b>Match</b>.nl', url: 'https://aitoolmatch.nl/', wat: 'Choose AI tools' },
   { naam: 'SimracingMatch', logo: 'Simracing<span class="wm-match">match</span>.com', url: 'https://simracingmatch.com/', wat: 'Choose sim setup' },
 ];
 // Audit 6-12-2026: alleen verwante zustersites (energie onderling, ondernemen onderling) plus één link naar Matchcheck,
 // zodat de footer geen sitebreed linknetwerk vormt. Een site zonder verwante zus toont alleen de Matchcheck-link.
-export const GROEPEN = [['verduurzaammatch.nl', 'warmtepompenmatch.nl', 'thuisaccumatch.nl'], ['boekhoudmatch.nl', 'shopmatch.nl', 'kassamatch.nl', 'toolmatch.nl'], ['simracingmatch.com']];
+export const GROEPEN = [['verduurzaammatch.nl', 'warmtepompenmatch.nl', 'thuisaccumatch.nl'], ['boekhoudmatch.nl', 'shopmatch.nl', 'kassamatch.nl', 'aitoolmatch.nl'], ['simracingmatch.com']];
 export const MATCHCHECK = { naam: 'Matchcheck', logo: 'Part of <b>Matchcheck</b>', url: 'https://matchcheck.nl/', wat: 'Dutch comparison sites' };
 const groepVan = (self) => GROEPEN.find((g) => g.some((d) => d.includes(self) || self.includes(d))) || [];
 export const networkFor = (self) => [...NETWORK.filter((s) => !s.url.includes(self) && groepVan(self).some((d) => s.url.includes(d))), MATCHCHECK];
