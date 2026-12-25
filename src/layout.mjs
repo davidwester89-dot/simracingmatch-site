@@ -152,7 +152,7 @@ ${reportError(url)}
 <div><p class="fh">Legal</p><ul><li><a href="/privacy/">Privacy &amp; cookies</a></li>${GA_ID ? '<li><a href="/privacy/#cookies" data-consent-open>Cookie settings</a></li>' : ''}<li><a href="/disclaimer/">Disclaimer</a></li></ul></div>
 </div>
 ${networkFooter()}
-<p class="fine">© 2026 ${SITE.name}. ${FOOTER_NOOT}</p>
+<p class="fine">© 2026 ${SITE.name}. ${FOOTER_NOOT} Website: <a href="https://toolmatch.nl/en/work/simracingmatch/">ToolMatch.nl</a>.</p>
 </div></footer>
 ${boot ? '</div>' : ''}
 ${['/js/menu.js', ...(GA_ID ? ['/js/consent.js'] : []), ...(p.scripts || [])].map((s) => `<script type="module" src="${s}"></script>`).join('\n')}
