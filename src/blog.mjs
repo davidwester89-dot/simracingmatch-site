@@ -60,7 +60,7 @@ export function blogIndexPage(posts) {
   // Hub date: follows the hub's own body only (bodyOnlyHubs, l7.config). The cards show datePublished, so the newest
   // datePublished sets the visible Updated line and the sitemap lastmod; a later update of a post does not lift /blog/ (techronde 19-11).
   // HUB_BODY: last change of the hub's own body (a card's read time changed: gift guide + track prints 19-12).
-  const HUB_BODY = '2026-12-20'; // SEO-ronde 20-12: kaarttitels/-meta en leestijden van de posts gewijzigd (was 19-12)
+  const HUB_BODY = '2026-12-26'; // kaart race-track-posters (42 circuits) 26-12; SEO-ronde 20-12: kaarttitels/-meta en leestijden van de posts gewijzigd (was 19-12)
   const newest = [...posts.map((p) => p.datePublished), ...(posts.length ? [HUB_BODY] : [])].sort().at(-1);
   const updated = newest ? `<p class="muted">Updated <time datetime="${newest}">${fmtDate(newest)}</time></p>` : '';
   const list = posts.length

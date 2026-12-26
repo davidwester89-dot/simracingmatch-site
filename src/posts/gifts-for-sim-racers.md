@@ -3,7 +3,7 @@ slug: gifts-for-sim-racers
 title: "Gifts for sim racers 2026: the best picks by budget"
 description: "Christmas gifts for sim racers in four budgets: headsets, shifters and button boxes under €150, a wheel set under €300, direct drive and rigs above."
 datePublished: 2026-12-05
-dateModified: 2026-12-21
+dateModified: 2026-12-26
 keyword: gifts for sim racers
 updatedLine: true
 ---
@@ -56,7 +56,7 @@ A shifter is the gift most wheel sets leave out. The **Simsonn HS Pro** switches
 
 ### A poster of their favourite circuit
 
-Our own [track prints](/prints/) are minimalist posters of 39 circuits, from [Spa-Francorchamps](/prints/spa-francorchamps/) and [Suzuka](/prints/suzuka/) to [Zandvoort](/prints/zandvoort/) and [Monza](/prints/monza/). You can add their driver name, personal best lap time and car number for free. Prices are €34, €49 and €69 for 30 × 40, 50 × 70 and 70 × 100 cm, including shipping. It works for every sim racer, whatever platform they race on. Each poster is printed to order, so allow about a week for delivery.
+Our own [track prints](/prints/) are minimalist posters of 42 circuits, from [Spa-Francorchamps](/prints/spa-francorchamps/) and [Suzuka](/prints/suzuka/) to [Zandvoort](/prints/zandvoort/) and [Monza](/prints/monza/). You can add their driver name, personal best lap time and car number for free. Prices are €34, €49 and €69 for 30 × 40, 50 × 70 and 70 × 100 cm, including shipping. It works for every sim racer, whatever platform they race on. Each poster is printed to order, so allow about a week for delivery.
 
 The **Slim Racer** gives 12 real buttons for ignition, pit limiter, lights and wipers. The **A10 wheel stand** is steel, foldable and turns a sofa into a cockpit.
 
