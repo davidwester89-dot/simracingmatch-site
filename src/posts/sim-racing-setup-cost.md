@@ -3,7 +3,7 @@ slug: sim-racing-setup-cost
 title: "Sim racing setup cost 2027: €359, €800 or €2,973 builds"
 description: "What does a sim racing setup cost? About €359 budget, €800 mid-range or €2,973 high-end: wheel base, pedals and cockpit per tier, and what to buy first."
 datePublished: 2026-11-26
-dateModified: 2026-12-24
+dateModified: 2026-12-26
 updatedLine: true
 keyword: sim racing setup cost
 ---

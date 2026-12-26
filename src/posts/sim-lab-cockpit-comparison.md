@@ -1,9 +1,9 @@
 ---
 slug: sim-lab-cockpit-comparison
-title: "Sim-Lab cockpits compared: GT1 Evo, GT1 Pro, P1X (2026)"
+title: "Sim-Lab cockpits 2027: GT1 Evo, GT1 Pro and P1X compared"
 description: "Which Sim-Lab cockpit should you buy? GT1 Evo, GT1 Pro, P1X Pro and P1X Ultimate side by side: price from €379, frame, wheel mounts and who each one fits."
 datePublished: 2026-12-13
-dateModified: 2026-12-22
+dateModified: 2026-12-26
 updatedLine: true
 keyword: sim-lab cockpit comparison
 ---
