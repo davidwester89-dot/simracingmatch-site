@@ -1,13 +1,14 @@
 ---
 slug: race-track-posters
-title: "Race track posters: 39 circuits, personalised for free"
-description: "Race track posters of 39 circuits, from Spa and Suzuka to Zandvoort. Four styles, three sizes, name and lap time free. From €34, shipping included."
+title: "Race track posters: 42 circuits, personalised for free"
+description: "Race track posters of 42 circuits, from Spa and Suzuka to the Nordschleife. Four styles, three sizes, name and lap time free. From €34, shipping included."
 datePublished: 2026-12-21
+dateModified: 2026-12-26
 keyword: race track posters
 updatedLine: true
 ---
 
-A good race track poster shows the real layout of a circuit, clean enough to read from across the room. Our [track prints](/prints/) do exactly that for 39 circuits, from Spa-Francorchamps to Suzuka. You pick one of four styles and three sizes, and you can add your driver name and best lap for free. Prices start at €34, shipping included.
+A good race track poster shows the real layout of a circuit, clean enough to read from across the room. Our [track prints](/prints/) do exactly that for 42 circuits, from Spa-Francorchamps to Suzuka and the Nürburgring Nordschleife. You pick one of four styles and three sizes, and you can add your driver name and best lap for free. Prices start at €34, shipping included.
 
 Below we explain what makes a track poster look good on a wall, which circuits people pick most, which size fits above a sim rig, and how the personalisation works.
 
@@ -15,7 +16,7 @@ Below we explain what makes a track poster look good on a wall, which circuits p
 
 | | What you get |
 |---|---|
-| Circuits | 39, from [Monaco](/prints/monaco/) (3.337 km) to [Spa-Francorchamps](/prints/spa-francorchamps/) (7.004 km) |
+| Circuits | 42, from [Monaco](/prints/monaco/) (3.337 km) to the [Nordschleife](/prints/nordschleife/) (20.832 km) |
 | Styles | Night, Paper, Kerb and Racing Green |
 | Sizes | 30 × 40 cm (€34), 50 × 70 cm (€49), 70 × 100 cm (€69) |
 | Framed | Black, white or oak wooden frame: €69, €129 or €189 |
@@ -40,18 +41,21 @@ The circuits people pick are the ones with a story, and usually the ones they la
 
 | Circuit | Lap length | Why people choose it |
 |---|---|---|
-| [Spa-Francorchamps](/prints/spa-francorchamps/) | 7.004 km | Eau Rouge and Raidillon, the longest track in our range |
+| [Spa-Francorchamps](/prints/spa-francorchamps/) | 7.004 km | Eau Rouge and Raidillon, the longest Grand Prix circuit in our range |
 | [Suzuka](/prints/suzuka/) | 5.807 km | The figure-of-eight with the bridge, 130R and the Esses |
 | [Monza](/prints/monza/) | 5.793 km | The temple of speed, long straights and Parabolica |
 | [Silverstone](/prints/silverstone/) | 5.891 km | Maggotts, Becketts and Chapel at full speed |
 | [Monaco](/prints/monaco/) | 3.337 km | The shortest and most famous street circuit |
 | [Zandvoort](/prints/zandvoort/) | 4.259 km | Banked corners in the dunes |
 | [Nürburgring](/prints/nurburgring/) | 5.148 km | The Grand Prix circuit in the Eifel |
+| [Nordschleife](/prints/nordschleife/) | 20.832 km | The Karussell, Flugplatz and more than 70 corners through the Eifel forest |
 | [Interlagos](/prints/interlagos/) | 4.309 km | Senna S and a lap that runs anti-clockwise |
 
-A note on the Nürburgring: our poster shows the modern Grand Prix circuit, not the 20 km Nordschleife.
+A note on the Nürburgring: there are two posters. The [Nürburgring](/prints/nurburgring/) print shows the modern Grand Prix circuit, and the [Nordschleife](/prints/nordschleife/) print shows the almost 21 km long North Loop.
 
-If you race the American calendar, there are also [Austin](/prints/austin/), [Miami](/prints/miami/), [Las Vegas](/prints/las-vegas/), [Watkins Glen](/prints/watkins-glen/) and [Indianapolis](/prints/indianapolis/). The full list of 39 is on the [track prints page](/prints/).
+Endurance fans will also find [Sebring](/prints/sebring/) in Florida (6.019 km) and [Bathurst](/prints/bathurst/), the Mount Panorama road circuit in Australia (6.213 km).
+
+If you race the American calendar, there are also [Austin](/prints/austin/), [Miami](/prints/miami/), [Las Vegas](/prints/las-vegas/), [Watkins Glen](/prints/watkins-glen/) and [Indianapolis](/prints/indianapolis/). The full list of 42 is on the [track prints page](/prints/).
 
 ## Four styles: which one fits your room?
 
