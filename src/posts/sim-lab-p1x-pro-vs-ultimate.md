@@ -3,24 +3,30 @@ slug: sim-lab-p1x-pro-vs-ultimate
 title: "Sim-Lab P1X Pro vs Ultimate: what the extra €110 buys"
 description: "Sim-Lab P1X Pro (€789) or P1X Ultimate (€899)? Same footprint, mounts and compatibility; the Ultimate adds fully slotted profiles and straight uprights."
 datePublished: 2026-11-11
-dateModified: 2026-12-21
+dateModified: 2026-12-26
 updatedLine: true
 keyword: sim lab p1x pro vs ultimate
 ---
 
-Sim-Lab sells two aluminium profile cockpits under the P1X name: the P1X Pro and the newer P1X Ultimate. They share the same footprint, the same wheel mounts and the same compatibility lists. The difference is in the frame and about €110. Every spec and price below comes from Sim-Lab's own EU store, read on 9 November with Dutch prices in euros, taxes included.
+Sim-Lab sells two aluminium profile cockpits under the P1X name: the P1X Pro and the newer P1X Ultimate. They share the same footprint, the same wheel mounts and the same compatibility lists. The difference is in the frame and about €110.
+
+**Short answer:** buy the P1X Pro (€789) if you want the rig itself. Pay €110 more for the P1X Ultimate (€899) if you plan to bolt on a dashboard or button box, because Sim-Lab added slotted profiles and straight uprights to make that simpler.
+
+Every spec and price below comes from Sim-Lab's own EU store, read on 9 November with Dutch prices in euros, taxes included.
 
 ## Quick comparison table
 
-- **Price, cockpit only:** P1X Pro €789.00 · P1X Ultimate €899.00
-- **With Integrated Vario™ Single monitor mount:** Pro €979.00 · Ultimate €1,088.00
-- **With Integrated Vario™ Triple monitor mount:** Pro €1,089.00 · Ultimate €1,198.00
-- **Dimensions (L x W x H):** both "1350 mm x 580 mm (widest point 680mm) x 770 mm"
-- **Wheel mounting:** both "Front mount, Wheeldeck, or Fanatec DD mount", at the same price
-- **Profiles:** Pro "heavy-duty profiles with an enhanced structure" · Ultimate "fully slotted profiles", "four slots on each side"
-- **Uprights:** Ultimate "brings back the iconic straight uprights"
-- **Warranty:** both "3-year warranty"
-- **Colour:** both black
+| What | P1X Pro{{ptag}} | P1X Ultimate{{ptag}} |
+| --- | --- | --- |
+| Price, cockpit only | €789.00 | €899.00 |
+| With Vario Single monitor mount | €979.00 | €1,088.00 |
+| With Vario Triple monitor mount | €1,089.00 | €1,198.00 |
+| Size (L x W x H) | 1350 x 580 x 770 mm, 680 mm at the widest point | 1350 x 580 x 770 mm, 680 mm at the widest point |
+| Wheel mount, same price | Front mount, wheel deck or Fanatec DD mount | Front mount, wheel deck or Fanatec DD mount |
+| Frame | Heavy-duty profiles with bespoke sandwich plates | Fully slotted profiles, four slots on each side, straight uprights |
+| Warranty | 3 years | 3 years |
+| Colour | Black | Black |
+| At Sim-Lab | {{knop:View model;https://sim-lab.eu/en-nl/products/p1x-pro-sim-racing-cockpit?ref=SINRACINGMATCH}} | {{knop:View model;https://sim-lab.eu/en-nl/products/p1x-ultimate-simracing-cockpit?ref=SINRACINGMATCH}} |
 
 Prices change. See today's price for the [P1X Pro](https://sim-lab.eu/en-nl/products/p1x-pro-sim-racing-cockpit?ref=SINRACINGMATCH) and the [P1X Ultimate](https://sim-lab.eu/en-nl/products/p1x-ultimate-simracing-cockpit?ref=SINRACINGMATCH) on Sim-Lab's EU store.
 
@@ -90,7 +96,7 @@ The frame and €110. Both have the same footprint, wheel mounts, compatibility 
 
 ### What are the dimensions of the P1X Pro and P1X Ultimate?
 
-Sim-Lab lists the same size for both: 1350 mm long, 580 mm wide (680 mm at the widest point) and 770 mm high.
+Sim-Lab lists the same size for both: 1350 mm long, 580 mm wide (680 mm at the widest point) and 770 mm high. Sim-Lab does not publish a weight for either cockpit.
 
 ### Which wheel bases fit the Sim-Lab P1X?
 

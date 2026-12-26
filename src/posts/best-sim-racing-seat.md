@@ -3,7 +3,7 @@ slug: best-sim-racing-seat
 title: "Best sim racing seat 2027: reclining or bucket, from €329"
 description: "The best sim racing seat for your rig: Sim-Lab SR1 Cup, SR1 Trophy, S1 Sport GT and S1 Enduro GT compared with Next Level Racing ES2 and ES1 Hypercool."
 datePublished: 2026-12-25
-dateModified: 2026-12-25
+dateModified: 2026-12-26
 keyword: best sim racing seat
 updatedLine: true
 ---

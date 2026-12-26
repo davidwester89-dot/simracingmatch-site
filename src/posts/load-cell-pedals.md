@@ -3,7 +3,7 @@ slug: load-cell-pedals
 title: "Load cell pedals 2027: are they worth it? 12 sets compared"
 description: "Are load cell pedals worth it? 12 sets from €149.99 compared: Fanatec, Logitech G, Moza, Thrustmaster, Sim-Lab and Asetek, by brake force and price."
 datePublished: 2026-11-05
-dateModified: 2026-12-22
+dateModified: 2026-12-26
 updatedLine: true
 keyword: load cell pedals
 ---
@@ -33,11 +33,12 @@ No manufacturer publishes a lap time gain you can check, so we don't give one.
 
 ## Load cell pedal sets compared
 
-Sets with a load cell brake from brands we already compare, alphabetical. "Brake force" is the manufacturer's own figure and wording.
+Sets with a load cell brake from brands we already compare: our partners first, then alphabetical by brand. "Brake force" is the manufacturer's own figure and wording.
 
 | Set | Brand | Max brake force (maker's figure) | Platform | Price |
 | --- | --- | --- | --- | --- |
-| Racing Forte (brake + throttle) | Asetek | "Max Brake Force: 180 kg at pedal plate" | PC, via "Single USB connection to PC" | €487.05 incl. VAT (€402.52 excl. VAT) |
+| Racing Forte (brake + throttle){{ptag}} {{knop:View model;https://www.asetek.com/simsports/product/forte-sim-racing-pedals-brake-throttle/?aff=SIMRACINGMATCH}} | Asetek | "Max Brake Force: 180 kg at pedal plate" | PC, via "Single USB connection to PC" | €487.05 incl. VAT (€402.52 excl. VAT) |
+| XP1{{ptag}} {{knop:View model;https://sim-lab.eu/en-nl/products/pedal-set-xp1-loadcell-sim-racing?ref=SINRACINGMATCH}} | Sim-Lab | "200 kg loadcell design, delivering up to 100 kg of brake pedal pressure" | No console support listed | €399.00 throttle + brake, €549.00 with clutch |
 | CSL Pedals LC (3 pedals) | Fanatec | Load cell sensitivity "approx. 10 kg minimum"; no maximum given | PC via USB or a Fanatec base; consoles through a Fanatec base | €179.90 |
 | CSL Elite Pedals V2 (3 pedals) | Fanatec | "Up to 90 kg measured foot force on pedal plate" | PC; PS4/PS5 via a PlayStation-licensed Fanatec base | €299.95 |
 | ClubSport Pedals V3 (3 pedals) | Fanatec | "custom made 90 kg load cell sensor" | PC via USB; not on consoles via direct USB | €329.95 |
@@ -46,11 +47,23 @@ Sets with a load cell brake from brands we already compare, alphabetical. "Brake
 | PRO Racing Pedals (3 pedals) | Logitech G | "100kg Load Cell" | PC; consoles via a compatible Logitech G wheel | €369.99 |
 | SRP2 (brake + throttle) | Moza | "Load Cell Range: 0–100 kg" | PC; no PS5 listed | €159.00 |
 | CRP2 (brake + throttle) | Moza | "Load Cell Sensor Range: 0–200kg" | "PC and Xbox systems" | €449.00 |
-| [XP1](https://sim-lab.eu/en-nl/products/pedal-set-xp1-loadcell-sim-racing?ref=SINRACINGMATCH) | Sim-Lab | "200 kg loadcell design, delivering up to 100 kg of brake pedal pressure" | No console support listed | €399.00 throttle + brake, €549.00 with clutch |
 | Raceline Pedals III LC (3 pedals) | Thrustmaster | "a capacity of 220 lb / 100 kg" | PS5 with Thrustmaster Force Feedback bases | €219.99 |
 | Raceline LC Upgrade | Thrustmaster | Same load cell brake, as a kit for Raceline Pedals LTE (€89.99) or Raceline Pedals III (€129.99) | PS5 with Thrustmaster Force Feedback bases | €139.99, out of stock on 6 November |
 
 Every figure links back to the maker's page in the sources below. Need to know what your wheel base supports first? The [wheel base comparison](/wheel-bases/compare/) lists platforms for six brands.
+
+## Fanatec load cell pedals: which one?
+
+Fanatec has four sets with a load cell brake:
+
+- **CSL Pedals LC (€179.90):** the cheapest way in, with three pedals.
+- **CSL Elite Pedals V2 (€299.95):** up to 90 kg on the pedal plate, and the set to pick for PS4 or PS5 on a PlayStation-licensed Fanatec base.
+- **ClubSport Pedals V3 (€329.95):** also a 90 kg sensor. Over USB they work on PC only.
+- **Podium Pedals Sport (€599.95):** calibrated for 150 kg, with two pedals.
+
+## Moza load cell pedals: SRP2 or CRP2?
+
+Both are brake and throttle sets. The SRP2 (€159.00) reads up to 100 kg and is for PC. The CRP2 (€449.00) reads up to 200 kg, and Moza lists it for PC and Xbox. For a first rig the SRP2 is the logical start: it costs €290 less, and pedals on the floor will not hold more than about 30 kg anyway unless you secure them. Neither is listed for PS5. Torn between the two brands? See [Moza vs Fanatec](/wheel-bases/moza-vs-fanatec/).
 
 ## Which pedals work with your wheel base and console?
 
