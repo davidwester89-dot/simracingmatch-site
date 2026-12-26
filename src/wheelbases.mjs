@@ -36,6 +36,8 @@ export const TAAL20_DATE = '2026-12-20'; // next-step box (rig configurator, gif
 /** SEO round 20-12 (Dave 20-12): hub /wheel-bases/, FAQ on compare and direct drive vs belt, Moza PS5 launch (10-12) in the text, titles 2027. L7. */
 export const SEO20_DATE = '2026-12-20';
 export const TAAL21_DATE = '2026-12-21'; // hub: 'In our table those are A, B and C' (was 'that is A, B, C')
+/** Night run 26-12: Moza vs Fanatec answers 'fanatec wheel on moza base' and 'is moza or fanatec better' (GSC pos 6-10, no answer on the page). L7. */
+export const MIX26_DATE = '2026-12-26';
 /** Moza PS5 line-up, on sale 10-12-2026 (mozaracing.com news, read 20-12). Not in BASES until the next full price check of the EU store. */
 export const MOZA_PS5 = { r16s: 699, r16sNm: 18, r16sSim: 799, r5s: 499, r5sNm: 6, date: '10 December 2026', url: 'https://mozaracing.com/blogs/news/moza-playstation-officially-licensed-direct-drive-lineup' };
 export const PTAG = '<span class="ptag">Partner<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 10.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
@@ -392,11 +394,13 @@ export const wbMozaFanatec = page({
   keyword: 'moza vs fanatec',
   description: 'Moza or Fanatec? Their direct drive wheel bases side by side: torque, price, PS5, Xbox and PC support, and the wheels and pedals that work with each.',
   scripts: ['/js/wb-filter.js'],
-  published: MVF_DATE, updated: SEO20_DATE, checked: MVF_CHECKED, updatedLine: true,
+  published: MVF_DATE, updated: MIX26_DATE, checked: MVF_CHECKED, updatedLine: true,
   faq: [
     ['Which Moza or Fanatec wheel bases work on PS5?', `In this table, only Fanatec’s ClubSport DD+ (18 Nm, ${mfEur(byModel('ClubSport DD+ (18 Nm)'))}) and Gran Turismo DD Pro (8 Nm, ${mfEur(byModel('Gran Turismo DD Pro Wheel Base (8 Nm)'))}) list PlayStation. The Moza bases here are for PC; the R16 Ultra also works on Xbox with the Moza ESX wheel. Moza’s separate PS5 base, the R16S Ultra (€${MOZA_PS5.r16s}), went on sale on ${MOZA_PS5.date}.`],
     ['Is Moza cheaper than Fanatec?', `Per Nm, Moza’s three Ultra bases are the lowest in this table: ${mfPerNm(byModel('R16 Ultra'))} to ${mfPerNm(byModel('R25 Ultra'))}. Fanatec’s bases run from ${mfPerNm(byModel('ClubSport DD (15 Nm)'))} to ${mfPerNm(byModel('CSL DD (5 Nm)'))} per Nm. The makers state torque differently, so compare the wording too.`],
     ['What is the strongest Moza and Fanatec base?', `Both top out at 25 Nm: the Moza R25 Ultra (sustained, ${mfEur(byModel('R25 Ultra'))}) and the Fanatec Podium DD (holding torque, 33 Nm peak overshoot, ${mfEur(byModel('Podium DD (25 Nm)'))}).`],
+    ['Do Fanatec wheels work with Moza bases?', 'Only partly, and only on PC. With a Moza quick release adapter and a Fanatec Podium Hub you can mount a Fanatec wheel on a Moza base and feel the force feedback, but the buttons, screen and rev lights do not work. Moza does not vouch for third-party adapters.'],
+    ['Can you use a Moza wheel on a Fanatec base?', 'Yes, on PC, if the Moza wheel has its own data port, such as the FSR or KS. You also need a Fanatec hub with a QR2 adapter, and the wheel connects to the PC by USB. Fanatec allows this but cannot guarantee trouble-free operation.'],
   ],
   next: [['/rig-configurator/', 'Build your rig in the configurator'], ['/blog/best-direct-drive-wheel-base-under-500/', 'Best direct drive base under €500'], ['/blog/gifts-for-sim-racers/', 'Gift ideas for sim racers']],
   body: `<p class="lead">Moza’s direct drive bases run from 9 Nm (R9 V3, ${mfEur(byModel('R9 V3'))}) to 25 Nm (R25 Ultra, ${mfEur(byModel('R25 Ultra'))}); Fanatec’s from 5 Nm (CSL DD, ${mfEur(byModel('CSL DD (5 Nm)'))}) to 25 Nm (Podium DD, ${mfEur(byModel('Podium DD (25 Nm)'))}). On PS5 only Fanatec has licensed bases in this table. Per Nm, Moza’s Ultra bases cost least. Which fits depends on your platform and budget.</p>
@@ -428,8 +432,19 @@ ${compareTable(MF)}
 <li><strong>Moza:</strong> the R16 Ultra has “dedicated ports for compatible MOZA pedals, shifters, dashboards, handbrakes, and emergency stop switches”, so you can “Connect peripherals directly to the wheelbase without extra USB hubs or separate PC connections”. On the R9 V3, Moza says its Pit House software and app “allow one-click setup and fine-tuning of wheel, pedals, and other peripherals”.</li>
 </ul>
 <p>Already own a wheel or pedals from one of the two brands? Then the compatibility lists above matter more than a few euros per Nm. Thinking about a stronger brake? Our guide to <a href="/blog/load-cell-pedals/">load cell pedals</a> compares the sets from both brands, and from others, by brake force, platform and price.</p>
-<h2>Which fits you</h2>
-<p>Sorted by platform and regular price, using only the figures above:</p>
+<h2>Can you mix Moza and Fanatec?</h2>
+<p>Pedals are easy to mix, steering wheels are not. The two brands use different quick releases, and the buttons and screen on a wheel normally talk only to a base of the same brand. This is what works on PC:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table: mixing Moza and Fanatec"><table>
+<thead><tr><th scope="col">Combination</th><th scope="col">Does it work?</th><th scope="col">What you need</th></tr></thead>
+<tbody>
+<tr><td><strong>Fanatec wheel on a Moza base</strong></td><td>Partly: force feedback yes; buttons, screen and rev lights no</td><td>Moza quick release adapter and a Fanatec Podium Hub</td></tr>
+<tr><td><strong>Moza wheel on a Fanatec base</strong></td><td>Yes, if the wheel has a data port (FSR, KS, Vision GS)</td><td>Fanatec hub with QR2 adapter, Moza Universal Hub and a USB cable to the PC</td></tr>
+<tr><td><strong>Fanatec pedals with a Moza base</strong></td><td>Yes</td><td>A separate USB cable from the pedals to the PC</td></tr>
+<tr><td><strong>Moza pedals with a Fanatec base</strong></td><td>Yes</td><td>A separate USB cable from the pedals to the PC</td></tr>
+</tbody></table></div>
+<p>Neither brand promises that a mixed set works. Moza says that “Often, devices from different vendors are not compatible with each other” and makes no promises about third-party adapters. Fanatec limits support to wheels “that connect to a Windows PC through their own USB interface”. On Xbox you cannot combine the two brands. If you already own a Fanatec wheel you like, a Fanatec base is the simpler upgrade, and the same goes for Moza.</p>
+<h2>Is Moza or Fanatec better for you?</h2>
+<p>Neither is better for everyone. Moza costs less per Nm on PC; Fanatec has more bases that work on PlayStation and Xbox. Sorted by platform and regular price, using only the figures above:</p>
 <ul>
 <li><strong>PlayStation:</strong> of these two brands, only the Fanatec Gran Turismo DD Pro (${mfEur(byModel('Gran Turismo DD Pro Wheel Base (8 Nm)'))}, 8 Nm) and ClubSport DD+ (${mfEur(byModel('ClubSport DD+ (18 Nm)'))}, 18 Nm) are in this table for PS5. Moza’s R16S Ultra (€${MOZA_PS5.r16s}, 18 N·m peak) is the new Moza option since ${MOZA_PS5.date}.</li>
 <li><strong>Xbox:</strong> a Fanatec CSL DD, ClubSport DD or Podium DD with a Fanatec Xbox-licensed wheel, or the Moza R16 Ultra (${mfEur(byModel('R16 Ultra'))}) with the Moza ESX wheel.</li>
@@ -441,6 +456,9 @@ ${compareTable(MF)}
 ${cluster('/wheel-bases/moza-vs-fanatec/')}
 ${sources([...mf('Moza'), ...mf('Fanatec')].map((b) => [`${b.brand}: ${b.model}`, b.url]).concat([
   ['Moza Racing: PS5 racing wheels at TGS 2026', 'https://eu.mozaracing.com/blogs/news/moza-tgs-2026'],
+  ['Moza support: wheel base FAQs', 'https://support.mozaracing.com/support/solutions/articles/70000627811-wheel-base-faqs'],
+  ['Fanatec support: third-party steering wheels', 'https://help.fanatec.com/hc/en-us/articles/43787854674961-How-to-use-a-third-party-steering-wheel-with-Fanatec-wheel-bases'],
+  ['Sim Racing Setup: using Moza and Fanatec together', 'https://simracingsetup.com/product-guides/fanatec-moza-compatibility/'],
   ['Fanatec: NM for sim racing – what is best?', 'https://www.fanatec.com/eu/en/explorer/products/racing-wheels-wheel-bases/nm-for-sim-racing-what-is-best/'],
 ]))}`,
 });
@@ -470,7 +488,7 @@ export const wbHub = (() => {
     crumb: 'Wheel bases',
     keyword: 'sim racing wheel bases',
     description: `Sim racing wheel bases from Moza, Fanatec, Simucube, Asetek, Logitech G and Thrustmaster: ${BASES.length} direct drive bases by torque, platform and price.`,
-    published: SEO20_DATE, updated: TAAL21_DATE,
+    published: SEO20_DATE, updated: MIX26_DATE,
     faq: HUB_FAQ,
     next: [['/wheel-bases/compare/', `Compare all ${BASES.length} wheel bases`], ['/rig-configurator/', 'Build your rig in the configurator'], ['/blog/best-direct-drive-wheel-base-under-500/', 'Best direct drive base under €500']],
     body: `<p class="lead">A wheel base is the motor your steering wheel clicks onto, and it decides how strong and detailed your force feedback feels. We compare ${BASES.length} direct drive wheel bases from six brands, from ${eur(cheapest().price)} to ${eur(Math.max(...BASES.map((b) => b.price)))} and from ${Math.min(...BASES.map((b) => b.nm))} to ${strongest().nm} Nm, using only the makers’ own product pages.</p>
