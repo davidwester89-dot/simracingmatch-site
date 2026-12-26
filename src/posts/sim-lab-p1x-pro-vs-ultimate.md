@@ -10,7 +10,7 @@ keyword: sim lab p1x pro vs ultimate
 
 Sim-Lab sells two aluminium profile cockpits under the P1X name: the P1X Pro and the newer P1X Ultimate. They share the same footprint, the same wheel mounts and the same compatibility lists. The difference is in the frame and about €110.
 
-**Short answer:** buy the P1X Pro (€789) if you want the rig itself. Pay €110 more for the P1X Ultimate (€899) if you plan to bolt on a dashboard, button box or shifter, because Sim-Lab added slotted profiles and straight uprights to make that simpler.
+**Short answer:** buy the P1X Pro (€789) if you want the rig itself. Pay €110 more for the P1X Ultimate (€899) if you plan to bolt on a dashboard or button box, because Sim-Lab added slotted profiles and straight uprights to make that simpler.
 
 Every spec and price below comes from Sim-Lab's own EU store, read on 9 November with Dutch prices in euros, taxes included.
 
