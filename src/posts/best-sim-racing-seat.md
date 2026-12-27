@@ -3,7 +3,7 @@ slug: best-sim-racing-seat
 title: "Best sim racing seat 2027: reclining or bucket, from €329"
 description: "The best sim racing seat for your rig: Sim-Lab SR1 Cup, SR1 Trophy, S1 Sport GT and S1 Enduro GT compared with Next Level Racing ES2 and ES1 Hypercool."
 datePublished: 2026-12-25
-dateModified: 2026-12-26
+dateModified: 2026-12-27
 keyword: best sim racing seat
 updatedLine: true
 ---
@@ -25,7 +25,7 @@ The best sim racing seat for most drivers is the Sim-Lab SR1 Cup (€329). It re
 
 This is the first choice to make.
 
-- **Reclining seat.** You can set the backrest angle, so one seat works for a GT position and a more laid-back position. The Sim-Lab SR1 seats recline 50° with a side lever. Handy if more people use the rig, or if you switch between GT and formula cars.
+- **Reclining seat.** You can set the backrest angle, so one seat works for a GT position and a more laid-back position. The Sim-Lab SR1 seats recline 50° with a side lever. Handy if several people use the rig, or if you switch between GT and formula cars.
 - **Bucket seat.** A fixed shell that holds your hips and torso in place, like a real race car. The Sim-Lab S1 seats put you in an upright GT position. A bucket feels more like the real thing, but you pick one position and stay there.
 
 Driving with a load cell brake? Then the seat has to hold you when you push hard. Both types do that on a solid cockpit, but a bucket gives more support from the sides.
@@ -44,7 +44,7 @@ Do you still need a cockpit? The [Sim-Lab cockpit comparison](/blog/sim-lab-cock
 - **Most drivers:** [Sim-Lab SR1 Cup](https://sim-lab.eu/en-nl/products/sr1-cup-reclining-sim-racing-seat?ref=SINRACINGMATCH){{ptag}} at €329. Reclining, easy to get in and out, and ready to mount with the slider in the box.
 - **More side support, same price:** [Sim-Lab SR1 Trophy](https://sim-lab.eu/en-nl/products/sr1-trophy-reclining-sim-racing-seat?ref=SINRACINGMATCH){{ptag}} at €329.
 - **Long GT races and endurance:** [Sim-Lab S1 Enduro GT](https://sim-lab.eu/en-nl/products/s1-enduro-gt-sim-racing-bucket-seat?ref=SINRACINGMATCH){{ptag}} at €449. A true GT position and room for a harness.
-- **Bucket feel with an open top:** [Sim-Lab S1 Sport GT](https://sim-lab.eu/en-nl/products/s1-sport-gt-sim-racing-bucket-seat?ref=SINRACINGMATCH){{ptag}} at €449. Lighter, quicker to get in and out.
+- **Bucket feel with an open top:** [Sim-Lab S1 Sport GT](https://sim-lab.eu/en-nl/products/s1-sport-gt-sim-racing-bucket-seat?ref=SINRACINGMATCH){{ptag}} at €449. Lighter, and quicker to get in and out of.
 - **Fibreglass shell or built-in cooling:** [Next Level Racing ES2](https://nextlevelracing.com/en-int/products/es2-sim-racing-seat/) (US$399) or [ES1 Hypercool](https://nextlevelracing.com/en-int/products/es1-hypercool-sim-racing-seat/) (US$599), which blows air through the seat.
 
 Not sure how much to spend on the rest of your rig? See [sim racing setup cost](/blog/sim-racing-setup-cost/), or let the match on the [home page](/#setup-match) suggest a full setup in five questions.
@@ -57,7 +57,7 @@ For most drivers, the Sim-Lab SR1 Cup (€329). It reclines 50°, has an open to
 
 ### Do I need a seat slider?
 
-It helps if more people use your rig, because you can move the seat 23 cm forward or back. The Sim-Lab SR1 seats come with one. For the S1 bucket seats it costs €39.95 extra.
+It helps if several people use your rig, because you can move the seat 23 cm forward or back. The Sim-Lab SR1 seats come with one. For the S1 bucket seats it costs €39.95 extra.
 
 ### Can I use an office chair or a car seat?
 

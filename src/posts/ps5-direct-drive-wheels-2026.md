@@ -3,7 +3,7 @@ slug: ps5-direct-drive-wheels-2026
 title: "PS5 direct drive wheel 2027: 8 compared by price and torque"
 description: "Which direct drive wheel works on PS5? 8 licensed bases and sets from €399.99 compared by torque, price and what is in the box."
 datePublished: 2026-10-19
-dateModified: 2026-12-26
+dateModified: 2026-12-27
 keyword: ps5 direct drive wheel
 updatedLine: true
 ---
@@ -29,7 +29,7 @@ Sorted by price. Only the sets include a steering wheel and pedals; for a base o
 | Thrustmaster T-GT III | 5 Nm constant, up to 10 Nm overshoot | Base, wheel and load cell pedals | €699.99 |
 | Fanatec ClubSport DD+ | 18 Nm holding | Base only | €799.95 |
 
-**Quick pick:** want one box and start racing? The Moza R5S Pro is the lowest-priced complete set here. Want the most torque for your money? The Moza R16S Ultra gives 18 Nm for €699. The Fanatec Gran Turismo DD Pro also comes as a 5 Nm bundle with wheel, two pedals and a table clamp for €649.95.
+**Quick pick:** want everything in one box? The Moza R5S Pro is the lowest-priced complete set here. Want the most torque for your money? The Moza R16S Ultra gives 18 Nm for €699. The Fanatec Gran Turismo DD Pro also comes as a 5 Nm bundle with wheel, two pedals and a table clamp for €649.95.
 
 ## Why PS5 sim racers had fewer direct drive options
 

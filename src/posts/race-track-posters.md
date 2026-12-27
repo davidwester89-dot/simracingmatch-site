@@ -3,7 +3,7 @@ slug: race-track-posters
 title: "Race track posters: 42 circuits, personalised for free"
 description: "Race track posters of 42 circuits, from Spa and Suzuka to the Nordschleife. Four styles, three sizes, name and lap time free. From €34, shipping included."
 datePublished: 2026-12-21
-dateModified: 2026-12-26
+dateModified: 2026-12-27
 keyword: race track posters
 updatedLine: true
 ---
@@ -51,7 +51,7 @@ The circuits people pick are the ones with a story, and usually the ones they la
 | [Nordschleife](/prints/nordschleife/) | 20.832 km | The Karussell, Flugplatz and more than 70 corners through the Eifel forest |
 | [Interlagos](/prints/interlagos/) | 4.309 km | Senna S and a lap that runs anti-clockwise |
 
-A note on the Nürburgring: there are two posters. The [Nürburgring](/prints/nurburgring/) print shows the modern Grand Prix circuit, and the [Nordschleife](/prints/nordschleife/) print shows the almost 21 km long North Loop.
+A note on the Nürburgring: there are two posters. The [Nürburgring](/prints/nurburgring/) print shows the modern Grand Prix circuit, and the [Nordschleife](/prints/nordschleife/) print shows the North Loop, almost 21 km long.
 
 Endurance fans will also find [Sebring](/prints/sebring/) in Florida (6.019 km) and [Bathurst](/prints/bathurst/), the Mount Panorama road circuit in Australia (6.213 km).
 
