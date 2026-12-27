@@ -3,7 +3,7 @@ slug: load-cell-pedals
 title: "Load cell pedals 2027: are they worth it? 12 sets compared"
 description: "Are load cell pedals worth it? 12 sets from €149.99 compared: Fanatec, Logitech G, Moza, Thrustmaster, Sim-Lab and Asetek, by brake force and price."
 datePublished: 2026-11-05
-dateModified: 2026-12-26
+dateModified: 2026-12-27
 updatedLine: true
 keyword: load cell pedals
 ---
@@ -63,7 +63,7 @@ Fanatec has four sets with a load cell brake:
 
 ## Moza load cell pedals: SRP2 or CRP2?
 
-Both are brake and throttle sets. The SRP2 (€159.00) reads up to 100 kg and is for PC. The CRP2 (€449.00) reads up to 200 kg, and Moza lists it for PC and Xbox. For a first rig the SRP2 is the logical start: it costs €290 less, and pedals on the floor will not hold more than about 30 kg anyway unless you secure them. Neither is listed for PS5. Torn between the two brands? See [Moza vs Fanatec](/wheel-bases/moza-vs-fanatec/).
+Both are brake and throttle sets. The SRP2 (€159.00) reads up to 100 kg and is for PC. The CRP2 (€449.00) reads up to 200 kg, and Moza lists it for PC and Xbox. For a first rig the SRP2 is the logical starting point: it costs €290 less, and pedals on the floor will not hold more than about 30 kg anyway unless you secure them. Neither is listed for PS5. Torn between the two brands? See [Moza vs Fanatec](/wheel-bases/moza-vs-fanatec/).
 
 ## Which pedals work with your wheel base and console?
 
