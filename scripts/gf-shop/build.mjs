@@ -12,6 +12,7 @@ const SRM = fileURLToPath(new URL('../../', import.meta.url));
 const GF = process.argv[2] || join(SRM, '../goodfellas-site');
 const DATE = '2026-12-23'; // laatst bijgewerkt (23-12: bestellen open)
 const PUB = '2026-12-21';
+const CSS_V = '2026-12-27'; // bump when shop.css changes
 const OPEN = true; // true zodra Mollie live staat (zelfde moment als SHOP_OPEN in src/prints.mjs)
 const API = 'https://srm-prints.matchteller.workers.dev';
 const DOM = 'https://www.goodfellassimracing.nl';
@@ -120,7 +121,8 @@ function shell(lang) {
   const header = s.slice(s.indexOf('</head>'), s.indexOf('<main id="main">'));
   const me = s.indexOf('</main>'), sj = s.indexOf('<script src="/script.js');
   const footer = s.slice(me + '</main>'.length, s.indexOf('\n', sj) + 1).replace(/(<a [^>]*?) aria-current="page"/g, '$1');
-  return (SHELLS[lang] = { pre, header, footer });
+  const css = s.match(/[ \t]*(?:<link rel="preload"[^>]*as="font"[^>]*>\s*)?<link rel="stylesheet" href="\/style\.css[^>]*>/)[0]; // same style.css version (and font preload) as the page we copy from
+  return (SHELLS[lang] = { pre, header, footer, css });
 }
 
 function page(lang, p) {
@@ -143,7 +145,7 @@ ${nlUrl && enUrl ? `  <link rel="alternate" hreflang="nl" href="${nlUrl}">
   <link rel="alternate" hreflang="x-default" href="${nlUrl}">
 ` : ''}
   <meta name="robots" content="${p.noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1'}">
-  <meta name="theme-color" content="#0d0f12">
+  <meta name="theme-color" content="#ffffff">
 
   <meta property="og:type" content="${p.ogType || 'website'}">
   <meta property="og:site_name" content="Goodfellas Simracing">
@@ -165,8 +167,8 @@ ${nlUrl && enUrl ? `  <link rel="alternate" hreflang="nl" href="${nlUrl}">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
   <link rel="manifest" href="/site.webmanifest">
 
-  <link rel="stylesheet" href="/style.css?v=20261204gear">
-  <link rel="stylesheet" href="/shop/shop.css?v=${DATE}">
+${S.css}
+  <link rel="stylesheet" href="/shop/shop.css?v=${CSS_V}">
 `;
   const crumbs = [[X.home, 'Home'], ...(p.parents || []), [null, p.crumb]];
   const crumbHtml = `<nav class="container breadcrumb" aria-label="${X.crumbs}">
