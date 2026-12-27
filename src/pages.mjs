@@ -1,4 +1,4 @@
-import { SITE, esc, ORG, GA_ID, ICONS, SVG, fmtDate, MATCH_LIVE, MATCH_CTA } from './layout.mjs';
+import { SITE, esc, ORG, GA_ID, ICONS, fmtDate, MATCH_CTA } from './layout.mjs';
 import { AUTEUR } from './auteurs.mjs';
 import { PRIVACY_UPDATED, PRIVACY_UPDATED_ISO, cookieTable, partnerNetwork, legalBasis, transfers, retention, rights } from './privacy-gdpr.mjs';
 import { CONSENT_KEY } from './lib/consent.js';
@@ -6,6 +6,7 @@ import { PARTNERLINKS, B_PARTNERLINKS, PRODUCTLINKS, mozaEuProductExit, knop } f
 import { loadPosts, blogIndexPage, blogPostPages } from './blog.mjs';
 import { rigConfigurator } from './rigconfig.mjs';
 import { printsPages } from './prints.mjs';
+import { TORQUE_HTML, RIG_HTML, SHOP_HTML } from './home-blocks.mjs';
 import { wheelBasePages, MVF_DATE, BASES, WB_LOGOS, WB_CHECKED, MATCH_DATE, HOME_DATE, DR_DATE, PTAG, sortedBases, perNm } from './wheelbases.mjs';
 export { MATCH_DATE };
 /** Quiz data. `url` stays the editorial manufacturer page. `exit` is a neutral manufacturer href only; match-logic.js never reads it. */
@@ -35,25 +36,50 @@ const homeFaq = [
 // ---- Home in the BoekhoudMatch order (2-12-2026): question 1, best pick per situation (partners first), table, how we work ----
 const eurH = (n) => '€' + n.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const BUDGETS = [['u300', 'Under €300'], ['300-700', 'Up to €700'], ['700-1500', 'Up to €1,500'], ['o1500', 'Over €1,500']];
-const Q1 = `<div class="qwrap"><div class="hero-q"><p class="hero-q-step">Question 1 of 5</p><p class="hero-q-title" id="hq">Budget for the wheel base</p><div class="hero-q-opts" role="group" aria-labelledby="hq">${BUDGETS.map(([v, l]) => `<a class="choice" href="/#setup-match" data-pre="budget=${v}" data-cta="home_q1" data-quiz="start"><span class="choice-lbl">${l}</span></a>`).join('')}</div></div></div>`;
+const BMAX = { u300: 300, '300-700': 700, '700-1500': 1500, o1500: Infinity }; // same limits as match-logic.js
+const nBases = (v) => BASES.filter((b) => b.price != null && b.price <= BMAX[v]).length;
+const Q1 = `<section class="sec"><div class="hero-q"><p class="hero-q-step">Question 1 of 5</p><h2 class="hero-q-title" id="hq">Budget for the wheel base</h2><div class="hero-q-opts" role="group" aria-labelledby="hq">${BUDGETS.map(([v, l]) => `<a class="choice" href="/#setup-match" data-pre="budget=${v}" data-cta="home_q1" data-quiz="start"><span class="choice-lbl">${l}</span><span class="choice-n">${nBases(v) === 1 ? '1 wheel base' : `${nBases(v)} wheel bases`}</span></a>`).join('')}</div>
+<ul class="trustbar">
+<li>${ICONS.source}<span>Manufacturer data only, with check dates</span></li>
+<li>${ICONS.shield}<span>Match never paid for · partner links disclosed</span></li>
+<li>${ICONS.free}<span>Free, no account</span></li>
+</ul></div></section>`;
 const PICK_PTS = (pts) => `<ul class="pick-pts">${pts.map((x) => `<li>${x}</li>`).join('')}</ul>`;
 const bestePer = sortedBases();
-const PICKS_HTML = `<section class="picks-sec" aria-labelledby="h-picks">
-<h2 id="h-picks">Best pick per situation</h2>
-<p class="muted">Not sure which one fits? Take the 5-question match.</p>
+const pickImg = (f, alt) => `<div class="pick-img"><img src="/img/home/${f}.webp" width="900" height="702" alt="${alt}" loading="lazy" decoding="async"></div>`;
+const PICKS_HTML = `<section class="picks-sec sec full soft" aria-labelledby="h-picks">
+<div class="sec-h"><h2 id="h-picks">Best pick per situation</h2>
+<p>Not sure which one fits? Take the 5-question match.</p></div>
 <div class="picks">
-<article class="pick"><p class="pick-badge">All in one box</p><h3 class="pick-name">PXN V10 Pro Bundle${PTAG}</h3><p class="pick-price"><b>€259.00</b> on PXN’s EU store</p>${PICK_PTS(['3.2 Nm dual-motor direct drive base', 'Wheel and magnetic pedals in the box', 'PC, PS4, Xbox One and Series X|S'])}<div class="pick-act">${knop(PRODUCTLINKS.pxnV10ProBundle, 'home_pick', { partner: true, label: 'Visit PXN', vendor: 'pxn' })}</div></article>
-<article class="pick"><p class="pick-badge">Direct drive cockpit</p><h3 class="pick-name">Sim-Lab P1X Pro${PTAG}</h3><p class="pick-price"><b>€789.00</b> bare cockpit</p>${PICK_PTS(['Aluminium profile frame', 'Wheel deck or front mount', 'Same footprint as the P1X Ultimate, €110 less'])}<div class="pick-act">${knop(PRODUCTLINKS.simlabP1xPro, 'home_pick', { partner: true, label: 'Visit Sim-Lab', vendor: 'simlab' })}</div></article>
-<article class="pick"><p class="pick-badge">Step up to direct drive</p><h3 class="pick-name">Asetek Racing Initium DD10${PTAG}</h3><p class="pick-price"><b>€507.39</b> regular price</p>${PICK_PTS(['10 Nm, or 14 Nm with the Boost Kit', 'PC, and Xbox with an Asetek Xbox wheel', 'From the Danish maker Asetek'])}<div class="pick-act">${knop(PRODUCTLINKS.asetekDd10, 'home_pick', { partner: true, label: 'Visit Asetek', vendor: 'asetek' })}</div></article>
-<article class="pick pick-q"><p class="pick-badge">Not sure yet?</p><h3 class="pick-name">The setup match</h3><p class="pick-price"><b>5 questions</b></p>${PICK_PTS(['Budget and platform', 'Space and mount', 'Torque to aim for'])}<div class="pick-act"><a class="btn" href="/#setup-match" data-cta="home_pick" data-quiz="start">Find your setup</a></div></article>
+<article class="pick"><p class="pick-badge">All in one box</p><h3 class="pick-name">PXN V10 Pro Bundle${PTAG}</h3><p class="pick-price"><b>€259.00</b> on PXN’s EU store</p>${PICK_PTS(['3.2 Nm dual-motor direct drive base', 'Wheel and magnetic pedals in the box', 'PC, PS4, Xbox One and Series X|S'])}<div class="pick-act">${knop(PRODUCTLINKS.pxnV10ProBundle, 'home_pick', { partner: true, label: 'Visit PXN', vendor: 'pxn' })}</div>${pickImg('pxn-v10', 'PXN V10 Pro Bundle: wheel base with round wheel and a three-pedal set')}</article>
+<article class="pick"><p class="pick-badge">Direct drive cockpit</p><h3 class="pick-name">Sim-Lab P1X Pro${PTAG}</h3><p class="pick-price"><b>€789.00</b> bare cockpit</p>${PICK_PTS(['Aluminium profile frame', 'Wheel deck or front mount', 'Same footprint as the P1X Ultimate, €110 less'])}<div class="pick-act">${knop(PRODUCTLINKS.simlabP1xPro, 'home_pick', { partner: true, label: 'Visit Sim-Lab', vendor: 'simlab' })}</div>${pickImg('p1x-pro', 'Sim-Lab P1X Pro aluminium cockpit with a blue bucket seat')}</article>
+<article class="pick"><p class="pick-badge">Step up to direct drive</p><h3 class="pick-name">Asetek Racing Initium DD10${PTAG}</h3><p class="pick-price"><b>€507.39</b> regular price</p>${PICK_PTS(['10 Nm, or 14 Nm with the Boost Kit', 'PC, and Xbox with an Asetek Xbox wheel', 'From the Danish maker Asetek'])}<div class="pick-act">${knop(PRODUCTLINKS.asetekDd10, 'home_pick', { partner: true, label: 'Visit Asetek', vendor: 'asetek' })}</div>${pickImg('dd10', 'Asetek Racing DD10 direct drive wheel base')}</article>
+<article class="pick pick-q"><p class="pick-badge">Not sure yet?</p><h3 class="pick-name">The setup match</h3><p class="pick-price"><b>5 questions</b></p>${PICK_PTS(['Budget and platform', 'Space and mount', 'Torque to aim for'])}<div class="pick-act"><a class="btn lg" href="/#setup-match" data-cta="home_pick" data-quiz="start">Find your setup</a></div></article>
 </div>
 </section>`;
-const OV_HTML = `<section class="ov-sec">
-<h2>Wheel bases at a glance</h2>
-<p class="muted">The eight lowest prices per Nm from our comparison of six brands: Moza, Fanatec, Logitech G, Asetek, Simucube and Thrustmaster. Regular EU prices, checked ${fmtDate(WB_CHECKED)}.</p>
-<div class="table-wrap ov-wrap"><table class="ov-t"><thead><tr><th scope="col">Wheel base</th><th scope="col">Torque</th><th scope="col">Platforms</th><th scope="col">Price</th><th scope="col">Per Nm</th></tr></thead><tbody>${bestePer.slice(0, 8).map((b) => `<tr><th scope="row"><strong>${esc(b.brand)}</strong> ${esc(b.model)}</th><td data-l="Torque">${b.nm} Nm</td><td data-l="Platforms">${b.platforms.join(', ')}</td><td data-l="Price">${eurH(b.price)}</td><td data-l="Per Nm">${eurH(Math.round(perNm(b) * 100) / 100)}</td></tr>`).join('')}</tbody></table></div>
-<p><a class="btn ghost" href="/wheel-bases/compare/" data-cta="home_table">All ${BASES.length} wheel bases, with platform filter</a></p>
+const OV_HTML = `<section class="ov-sec sec" aria-labelledby="h-ov">
+<div class="sec-h"><h2 id="h-ov">Wheel bases at a glance</h2>
+<p>The eight lowest prices per Nm from our comparison of six brands: Moza, Fanatec, Logitech G, Asetek, Simucube and Thrustmaster. Regular EU prices, checked ${fmtDate(WB_CHECKED)}.</p></div>
+<div class="table-wrap ov-wrap"><table class="ov-t"><thead><tr><th scope="col">Wheel base</th><th scope="col">Torque</th><th scope="col">Platforms</th><th scope="col">Price</th><th scope="col">Per Nm</th></tr></thead><tbody>${bestePer.slice(0, 8).map((b) => `<tr><th scope="row"><strong>${esc(b.brand)}</strong> ${esc(b.model)}</th><td data-l="Torque"><span class="nm" style="--w:${Math.round(b.nm * 3)}"><i></i>${b.nm} Nm</span></td><td data-l="Platforms">${b.platforms.join(', ')}</td><td data-l="Price">${eurH(b.price)}</td><td data-l="Per Nm">${eurH(Math.round(perNm(b) * 100) / 100)}</td></tr>`).join('')}</tbody></table></div>
+<p class="more-a"><a class="btn ghost" href="/wheel-bases/compare/" data-cta="home_table">All ${BASES.length} wheel bases, with platform filter</a></p>
 </section>`;
+
+// Guide cards: [url, link text, line, image (rig product photo, or a wide blog photo with 'c:')]
+const GUIDES = [
+  ['/wheel-bases/', 'Sim racing wheel bases', 'All six brands at a glance: torque, price range and platforms.', 'rig/asetek-initium'],
+  ['/wheel-bases/compare/', 'Compare direct drive wheel bases', 'Torque, platforms, EU price and price per Nm for six brands.', 'rig/pxn-vd10'],
+  ['/wheel-bases/direct-drive-vs-belt/', 'Direct drive vs belt driven wheels', 'How gear, belt and direct drive differ.', 'rig/pxn-wcs'],
+  ['/wheel-bases/how-much-torque/', 'How much torque do you need?', 'What makers advise, and what your mount must hold.', 'rig/asetek-forte-formula'],
+  ['/rig-configurator/', 'Sim racing rig configurator', 'Pick base, wheel, pedals and rig, and see the total.', 'rig/simlab-gt1pro'],
+  ['/blog/best-direct-drive-wheel-base-under-500/', 'Best direct drive base under €500', 'PXN and Asetek bases that fit a first budget.', 'rig/pxn-vd6'],
+  ['/blog/gifts-for-sim-racers/', 'Gift ideas for sim racers', 'Ideas per budget, from rims to cockpits.', 'c:blog/posters-hero-three-circuits-on-wall-600'],
+  ['/wheel-bases/moza-vs-fanatec/', 'Moza vs Fanatec', 'Both brands’ direct drive bases: torque, price and platforms.', 'c:blog/ps5-moza-ps5-lineup-press-600'],
+  ['/blog/sim-lab-p1x-pro-vs-ultimate/', 'Sim-Lab P1X Pro vs P1X Ultimate', 'Which aluminium cockpit to buy, and what the €110 difference gets you.', 'c:blog/sim-lab-p1x-pro-cockpit-600'],
+  ['/blog/sim-lab-gt1-evo-vs-gt1-pro/', 'Sim-Lab GT1 Evo vs GT1 Pro', 'Two entry cockpits side by side: frame, mounts and price.', 'rig/simlab-gt1evo'],
+];
+const guideImg = (f) => (f.startsWith('c:') ? `<img class="cover" src="/img/${f.slice(2)}.webp" width="600" height="400" alt="" loading="lazy" decoding="async">` : `<img src="/img/${f}.webp" width="320" height="320" alt="" loading="lazy" decoding="async">`);
+const GUIDES_HTML = `<section aria-labelledby="h-guides"><div class="sec-h"><h2 id="h-guides">Wheel base guides</h2></div>
+<ul class="wb-links">${GUIDES.map(([h, t, l, i]) => `<li><a href="${h}" data-cta="home_wb">${t}</a><span class="muted"> ${l}</span>${guideImg(i)}</li>`).join('')}</ul></section>`;
 
 export const home = {
   path: '/',
@@ -62,24 +88,24 @@ export const home = {
   h1: 'Find the sim racing setup that fits you',
   og: 'home',
   lastmod: HOME_DATE,
-  scripts: ['/js/match.js', '/js/q1.js'],
+  scripts: ['/js/match.js', '/js/q1.js', '/js/home.js'],
+  preload: '<link rel="preload" as="image" href="/img/home/hero-1400.webp" imagesrcset="/img/home/hero-800.webp 800w, /img/home/hero-1400.webp 1400w, /img/home/hero-2000.webp 2000w" imagesizes="(max-width:699px) 138vw, min(1200px, 100vw)" fetchpriority="high">',
   description: 'Match a sim racing wheel, pedals and rig to your budget, platform and space. Manufacturer data only. Partner links disclosed — they never change the match.',
   schema: [{ '@context': 'https://schema.org', '@type': 'WebPage', url: SITE.domain + '/', dateModified: HOME_DATE }, faqSchema(homeFaq)],
   // hreflangNl left empty until /nl/ exists
   hreflangNl: '',
-  body: `<a class="xmas-strip" href="/blog/gifts-for-sim-racers/" data-tot="2026-12-25" data-cta="xmas_home" style="display:block;background:var(--brand);color:#fff;text-align:center;font-weight:700;padding:12px 16px;margin:12px 0 0;border-radius:12px;text-decoration:none;line-height:1.35">🎄 Gifts for sim racers: the best picks by budget <span aria-hidden="true">→</span></a>
-<section class="hero">
-<div>
+  body: `<section class="hero full">
+<div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 <p class="hero-brand">Simracing<span class="wm-match">match</span>.com</p>
 <h1>Find the sim racing setup that <em>fits you</em></h1>
-<p class="lead">Answer five short questions. Get setups that match your platform, budget and space — ranked by fit, never by commission.</p>
+<p class="lead">Answer five short questions. Get setups that match your platform, budget and space, ranked by fit and never by commission.</p>
 <div class="actions">
-${MATCH_LIVE ? `<a class="btn lg" href="/#setup-match" data-cta="home_hero" data-quiz="start">Find your setup</a>
-<a class="btn ghost" href="/wheel-bases/compare/" data-cta="home_hero_compare">Compare wheel bases</a>` : `<a class="btn lg" href="/blog/" data-cta="home_hero_blog">Read the blog</a>
-<a class="btn ghost" href="/#setup-match" data-cta="home_hero" data-quiz="start">Preview the 5 questions <span aria-hidden="true">↓</span></a>`}
+<a class="btn lg" href="/#setup-match" data-cta="home_hero" data-quiz="start">Find your setup</a>
+<a class="btn ghost lg" href="/wheel-bases/compare/" data-cta="home_hero_compare">Compare wheel bases</a>
 </div>
-</div>
-<div class="hero-art">
+<div class="hero-pic"><img src="/img/home/hero-1400.webp" srcset="/img/home/hero-800.webp 800w, /img/home/hero-1400.webp 1400w, /img/home/hero-2000.webp 2000w" sizes="(max-width:699px) 138vw, min(1200px, 100vw)" width="1500" height="1000" alt="Sim racer in a Sim-Lab P1X Pro cockpit, racing on a curved screen" fetchpriority="high" decoding="async"><span class="hero-dim"></span></div>
+</section>
+
 <div class="hero-a brands" data-block="hero-brands">
 <h2 class="brands-h">Brands in our guides</h2>
 <ul class="brand-grid">
@@ -91,36 +117,20 @@ ${MATCH_LIVE ? `<a class="btn lg" href="/#setup-match" data-cta="home_hero" data
 <li><a href="/#setup-match" data-cta="hero_brand" data-brand="gt-omega"><img src="/brands/gt-omega.svg" width="179" height="28" alt="GT Omega" decoding="async" fetchpriority="low"></a></li>
 </ul>
 </div>
-<div class="hero-b" aria-hidden="true"><svg class="telem" viewBox="0 0 360 240" focusable="false">
-<defs><linearGradient id="tf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF6200" stop-opacity=".28"/><stop offset="1" stop-color="#FF6200" stop-opacity="0"/></linearGradient></defs>
-<g class="telem-grid"><line x1="0" y1="40" x2="360" y2="40"/><line x1="0" y1="80" x2="360" y2="80"/><line x1="0" y1="120" x2="360" y2="120"/><line x1="0" y1="160" x2="360" y2="160"/><line x1="0" y1="200" x2="360" y2="200"/><line x1="40" y1="0" x2="40" y2="240"/><line x1="80" y1="0" x2="80" y2="240"/><line x1="120" y1="0" x2="120" y2="240"/><line x1="160" y1="0" x2="160" y2="240"/><line x1="200" y1="0" x2="200" y2="240"/><line x1="240" y1="0" x2="240" y2="240"/><line x1="280" y1="0" x2="280" y2="240"/><line x1="320" y1="0" x2="320" y2="240"/></g>
-<g class="sector"><line x1="120" y1="36" x2="120" y2="226"/><line x1="240" y1="36" x2="240" y2="226"/></g>
-<text class="tag" x="60" y="232" text-anchor="middle">S1</text><text class="tag" x="180" y="232" text-anchor="middle">S2</text><text class="tag" x="300" y="232" text-anchor="middle">S3</text>
-<path class="telem-fill" d="M12 176 L42 168 L66 172 L92 128 L118 138 L146 96 L172 108 L200 74 L228 90 L256 56 L284 62 L312 40 L348 46 L348 226 L12 226 Z"/>
-<path class="telem-brake" pathLength="1" d="M12 214 L42 214 L66 196 L92 214 L118 202 L146 214 L172 198 L200 214 L228 204 L256 214 L284 208 L312 214 L348 214"/>
-<path class="telem-line" pathLength="1" d="M12 176 L42 168 L66 172 L92 128 L118 138 L146 96 L172 108 L200 74 L228 90 L256 56 L284 62 L312 40 L348 46"/>
-<circle class="telem-dot" cx="348" cy="46" r="5"/>
-<text class="hud" x="18" y="24">PIT WALL · THROTTLE TRACE</text>
-<g class="legend"><rect x="250" y="15" width="10" height="3" fill="#FF6200"/><text class="tag" x="264" y="20">THR</text><rect x="300" y="15" width="10" height="3" fill="#e8edf4"/><text class="tag" x="314" y="20">BRK</text></g>
-</svg></div>
-</div>
-</section>
 
 ${Q1}
 
-<ul class="trustbar">
-<li>${ICONS.source}<span>Manufacturer data only, with check dates</span></li>
-<li>${ICONS.shield}<span>Match never paid for · partner links disclosed</span></li>
-<li>${ICONS.free}<span>Free, no account</span></li>
-</ul>
-
 ${PICKS_HTML}
+
+${TORQUE_HTML}
+
+${RIG_HTML}
 
 ${OV_HTML}
 
-<section id="setup-match" class="band">
-<h2>The setup match: 5 questions</h2>
-<p class="muted">Answer five questions and see which direct drive wheel bases from our <a href="/wheel-bases/compare/">comparison table</a> fit you. Free, no account, and your answers stay in your browser.</p>
+<section id="setup-match" class="band full">
+<div class="sec-h"><h2>The setup match: 5 questions</h2>
+<p>Answer five questions and see which direct drive wheel bases from our <a href="/wheel-bases/compare/">comparison table</a> fit you. Free, no account, and your answers stay in your browser.</p></div>
 <form id="match-form" class="match" hidden>
 <div class="qgrid">
 ${q(1, 'budget', 'Budget for the wheel base', [['u300', 'Under €300'], ['300-700', 'Up to €700'], ['700-1500', 'Up to €1,500'], ['o1500', 'Over €1,500']])}
@@ -129,7 +139,7 @@ ${q(3, 'space', 'Space and mount', [['desk', 'Desk clamp'], ['stand', 'Wheel sta
 ${q(4, 'experience', 'Experience', [['beginner', 'Beginner / casual'], ['upgrader', 'Serious upgrader']])}
 ${q(5, 'style', 'Driving style', [['casual', 'Casual (GT, F1, Forza)'], ['competitive', 'Competitive (iRacing, ACC)']])}
 </div>
-<p class="actions"><button type="submit" class="btn" data-quiz="submit">Show my matches</button></p>
+<p class="actions"><button type="submit" class="btn lg" data-quiz="submit">Show my matches</button></p>
 </form>
 <noscript><p>The match needs JavaScript. You can use the <a href="/wheel-bases/compare/">comparison table</a> instead.</p></noscript>
 <div id="match-results" class="match-results" tabindex="-1" aria-live="polite"></div>
@@ -138,7 +148,9 @@ ${q(5, 'style', 'Driving style', [['casual', 'Casual (GT, F1, Forza)'], ['compet
 <script type="application/json" id="match-data">${matchJson()}</script>
 </section>
 
-<section class="method-band">
+${SHOP_HTML}
+
+<section class="method-band sec">
 <h2>How it works</h2>
 <ol class="steps">
 <li><strong>Answer 5 questions</strong><span class="muted"> Budget, platform, space, experience and driving style.</span></li>
@@ -153,24 +165,11 @@ ${q(5, 'style', 'Driving style', [['casual', 'Casual (GT, F1, Forza)'], ['compet
 </ol>
 </section>
 
-<h2>Wheel base guides</h2>
-<ul class="wb-links">
-<li><a href="/wheel-bases/" data-cta="home_wb">Sim racing wheel bases</a><span class="muted"> All six brands at a glance: torque, price range and platforms.</span></li>
-<li><a href="/wheel-bases/compare/" data-cta="home_wb">Compare direct drive wheel bases</a><span class="muted"> Torque, platforms, EU price and price per Nm for six brands.</span></li>
-<li><a href="/wheel-bases/direct-drive-vs-belt/" data-cta="home_wb">Direct drive vs belt driven wheels</a><span class="muted"> How gear, belt and direct drive differ.</span></li>
-<li><a href="/wheel-bases/how-much-torque/" data-cta="home_wb">How much torque do you need?</a><span class="muted"> What makers advise, and what your mount must hold.</span></li>
-<li><a href="/rig-configurator/" data-cta="home_wb">Sim racing rig configurator</a><span class="muted"> Pick base, wheel, pedals and rig, and see the total.</span></li>
-<li><a href="/blog/best-direct-drive-wheel-base-under-500/" data-cta="home_wb">Best direct drive base under €500</a><span class="muted"> PXN and Asetek bases that fit a first budget.</span></li>
-<li><a href="/blog/gifts-for-sim-racers/" data-cta="home_wb">Gift ideas for sim racers</a><span class="muted"> Ideas per budget, from rims to cockpits.</span></li>
-<li><a href="/wheel-bases/moza-vs-fanatec/" data-cta="home_wb">Moza vs Fanatec</a><span class="muted"> Both brands’ direct drive bases: torque, price and platforms.</span></li>
-<li><a href="/blog/sim-lab-p1x-pro-vs-ultimate/" data-cta="home_wb">Sim-Lab P1X Pro vs P1X Ultimate</a><span class="muted"> Which aluminium cockpit to buy, and what the €110 difference gets you.</span></li>
-<li><a href="/blog/sim-lab-gt1-evo-vs-gt1-pro/" data-cta="home_wb">Sim-Lab GT1 Evo vs GT1 Pro</a><span class="muted"> Two entry cockpits side by side: frame, mounts and price.</span></li>
-</ul>
-<p class="muted">Updated <time datetime="${HOME_DATE}">${fmtDate(HOME_DATE)}</time></p>
+${GUIDES_HTML}
 
-${faqHtml(homeFaq)}
-<section class="cta-band"><div><h2>Ready to choose?</h2><p>Answer five questions and see which wheel bases fit your platform, budget and space.</p></div><a class="btn lg" href="/#setup-match" data-cta="home_band" data-quiz="start">Find your setup</a></section>
-<p class="author">By ${AUTEUR} · Questions? <a href="mailto:${SITE.email}">${SITE.email}</a></p>`,
+<section class="faq sec">${faqHtml(homeFaq)}
+<p class="muted">Updated <time datetime="${HOME_DATE}">${fmtDate(HOME_DATE)}</time> · By ${AUTEUR} · Questions? <a href="mailto:${SITE.email}">${SITE.email}</a></p></section>
+<section class="cta-band full soft"><div><h2>Ready to choose?</h2><p>Answer five questions and see which wheel bases fit your platform, budget and space.</p></div><a class="btn lg" href="/#setup-match" data-cta="home_band" data-quiz="start">Find your setup</a></section>`,
 };
 
 export const privacy = {

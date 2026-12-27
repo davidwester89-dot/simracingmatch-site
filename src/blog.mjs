@@ -7,6 +7,20 @@ import { renderMarkdown } from './markdown.mjs';
 import { POST_IMAGES, figure } from './post-images.mjs';
 import { amazonBlok } from './lib/partnerlinks.js';
 
+// Card photo on /blog/: the post's own hero, else a product photo from the rig configurator (transparent cut-out).
+const CARD_PIC = {
+  'asetek-la-prima-vs-forte-vs-invicta': 'asetek-invicta-pedals', 'best-direct-drive-wheel-base-under-500': 'asetek-initium', 'best-sim-racing-gloves': 'pxn-wds',
+  'best-sim-racing-handbrake': 'simsonn-hbpro', 'best-sim-racing-seat': 'simlab-s1enduro', 'pxn-v10-pro-review': 'pxn-v10', 'razer-headset-sim-racing': 'razer-bsv3',
+  'sim-lab-gt1-evo-vs-gt1-pro': 'simlab-gt1evo', 'sim-racing-button-box': 'apex-rdxl', 'sim-racing-setup-cost': 'asetek-initium-bundle', 'simsonn-hs-pro-vs-sq-pro': 'simsonn-hspro', 'teufel-speakers-sim-racing': 'teufel-c25-21',
+  'best-triple-monitor-stand-sim-racing': 'simlab-p1xpro', 'sim-lab-cockpit-comparison': 'simlab-gt1pro', 'sim-racing-cockpit-guide': 'simlab-gt1evo',
+};
+const cardPic = (slug, n) => {
+  const h = POST_IMAGES[slug]?.hero, f = CARD_PIC[slug] ? '' : h ? `blog/${h.file}-${n ? 600 : 900}` : slug === 'gifts-for-sim-racers' ? 'prints/hero' : `blog/ps5-moza-ps5-lineup-press-${n ? 600 : 900}`, load = n < 3 ? '' : ' loading="lazy"';
+  if (f) return `<span class="card-pic"><img src="/img/${f}.webp" width="${f.startsWith('prints') ? 1280 : n ? 600 : 900}" height="${f.startsWith('prints') ? 896 : n ? 400 : 600}" alt=""${load} decoding="async"></span>`;
+  const c = CARD_PIC[slug];
+  return `<span class="card-pic"><img class="cut" src="/img/rig/${c}.webp" width="320" height="320" alt=""${load} decoding="async"></span>`;
+};
+
 /** Reading time from the real word count (≈220 words per minute). */
 // FAQPage-schema uit de zichtbare "## FAQ"-sectie van een post (### vraag + antwoord). AEO, 17-12-2026.
 function faqFromMd(md) {
@@ -60,11 +74,11 @@ export function blogIndexPage(posts) {
   // Hub date: follows the hub's own body only (bodyOnlyHubs, l7.config). The cards show datePublished, so the newest
   // datePublished sets the visible Updated line and the sitemap lastmod; a later update of a post does not lift /blog/ (techronde 19-11).
   // HUB_BODY: last change of the hub's own body (a card's read time changed: gift guide + track prints 19-12).
-  const HUB_BODY = '2026-12-26'; // kaart race-track-posters (42 circuits) 26-12; SEO-ronde 20-12: kaarttitels/-meta en leestijden van de posts gewijzigd (was 19-12)
+  const HUB_BODY = '2026-12-27'; // 27-12: photo on every card; kaart race-track-posters (42 circuits) 26-12; SEO-ronde 20-12: kaarttitels/-meta en leestijden van de posts gewijzigd (was 19-12)
   const newest = [...posts.map((p) => p.datePublished), ...(posts.length ? [HUB_BODY] : [])].sort().at(-1);
   const updated = newest ? `<p class="muted">Updated <time datetime="${newest}">${fmtDate(newest)}</time></p>` : '';
   const list = posts.length
-    ? `<ul class="blog-list">${posts.map((p) => `<li><a class="card" href="/blog/${p.slug}/"><p class="meta"><time datetime="${p.datePublished}">${fmtDate(p.datePublished)}</time> · ${readMin(p.body)} min read</p><h2>${esc(p.title)}</h2><p class="muted">${esc(p.description)}</p><span class="more">Read article <span aria-hidden="true">→</span></span></a></li>`).join('')}</ul>`
+    ? `<ul class="blog-list">${posts.map((p, n) => `<li><a class="card" href="/blog/${p.slug}/">${cardPic(p.slug, n)}<div class="card-tx"><p class="meta"><time datetime="${p.datePublished}">${fmtDate(p.datePublished)}</time> · ${readMin(p.body)} min read</p><h2>${esc(p.title)}</h2><p class="muted">${esc(p.description)}</p><span class="more">Read article <span aria-hidden="true">→</span></span></div></a></li>`).join('')}</ul>`
     : `<p class="muted">No posts yet. Check back soon — or <a href="/#setup-match" data-cta="blog_empty_match" data-quiz="start">${MATCH_CTA}</a>.</p>`;
   return {
     path: '/blog/',
@@ -79,7 +93,7 @@ export function blogIndexPage(posts) {
     hreflangNl: '',
     // Keep index out of sitemap until there is at least one post (thin otherwise).
     noindex: posts.length === 0,
-    body: `<article class="prose"><h1>Blog</h1><p class="lead">Practical guides for choosing sim racing gear. Specs and prices from manufacturers, with check dates.</p><p class="post-cta"><a href="/rig-configurator/" class="btn" data-cta="next_step">Build your rig in the configurator</a><a href="/blog/gifts-for-sim-racers/" data-cta="next_step">Gift ideas for sim racers</a><a href="/blog/best-direct-drive-wheel-base-under-500/" data-cta="next_step">Best direct drive base under €500</a></p><p>Here you find buying guides per platform, such as which direct drive wheel bases work on PS5, and news on new wheel bases, wheels and pedals with their prices and launch dates. Every post links to the manufacturer pages it is based on. Not sure where to start? <a href="/#setup-match" data-cta="blog_intro_match" data-quiz="start">${MATCH_CTA}</a>.</p>${list}${updated}</article>`,
+    body: `<article class="prose blog-hub"><h1>Blog</h1><p class="lead">Practical guides for choosing sim racing gear. Specs and prices from manufacturers, with check dates.</p><p class="post-cta"><a href="/rig-configurator/" class="btn" data-cta="next_step">Build your rig in the configurator</a><a href="/blog/gifts-for-sim-racers/" data-cta="next_step">Gift ideas for sim racers</a><a href="/blog/best-direct-drive-wheel-base-under-500/" data-cta="next_step">Best direct drive base under €500</a></p><p>Here you find buying guides per platform, such as which direct drive wheel bases work on PS5, and news on new wheel bases, wheels and pedals with their prices and launch dates. Every post links to the manufacturer pages it is based on. Not sure where to start? <a href="/#setup-match" data-cta="blog_intro_match" data-quiz="start">${MATCH_CTA}</a>.</p>${list}${updated}</article>`,
   };
 }
 

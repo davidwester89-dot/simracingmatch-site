@@ -21,8 +21,7 @@ test('hreflang: en + x-default; nl omitted when empty', () => {
 });
 
 test('build (production theme A): pages, sitemap, CNAME, English, tracking hooks', () => {
-  execSync('node build.mjs', { env: { ...process.env, BASE: '', PREVIEW: '', GO_LIVE: '1', THEME: 'A' } });
-  assert.equal(readFileSync('dist/theme.txt', 'utf8').trim(), 'A');
+  execSync('node build.mjs', { env: { ...process.env, BASE: '', PREVIEW: '', GO_LIVE: '1' } });
   const html = walk('dist').filter((f) => f.endsWith('.html') && !/\/google[0-9a-f]+\.html$/.test(f));
   // home, privacy, disclaimer, contact, blog (noindex), 404
   assert.ok(html.length >= 5, `pages ${html.length}`);
@@ -31,7 +30,6 @@ test('build (production theme A): pages, sitemap, CNAME, English, tracking hooks
   assert.equal(readFileSync('dist/CNAME', 'utf8').trim(), 'simracingmatch.com');
   const home = readFileSync('dist/index.html', 'utf8');
   assert.match(home, /lang="en"/);
-  assert.match(home, /data-theme="A"/);
   assert.match(home, /hreflang="en"/);
   assert.match(home, /hreflang="x-default"/);
   assert.ok(!home.includes('hreflang="nl"'));
@@ -154,14 +152,12 @@ test('build (production theme A): pages, sitemap, CNAME, English, tracking hooks
   }
 });
 
-test('build theme B + preview', () => {
-  execSync('node build.mjs', { env: { ...process.env, BASE: '/simracingmatch-site', GO_LIVE: '', THEME: 'B' } });
+test('preview build: noindex, no CNAME', () => {
+  execSync('node build.mjs', { env: { ...process.env, BASE: '/simracingmatch-site', GO_LIVE: '' } });
   const s = readFileSync('dist/index.html', 'utf8');
-  assert.match(s, /data-theme="B"/);
   assert.match(s, /noindex/);
-  assert.match(s, /PIT WALL/);
   assert.ok(!existsSync('dist/CNAME'));
-  execSync('node build.mjs', { env: { ...process.env, BASE: '', GO_LIVE: '1', THEME: 'A' } });
+  execSync('node build.mjs', { env: { ...process.env, BASE: '', GO_LIVE: '1' } });
 });
 
 test('analytics: quiz_start + quiz_complete stub + vendor_click', () => {
@@ -171,13 +167,13 @@ test('analytics: quiz_start + quiz_complete stub + vendor_click', () => {
   assert.match(c, /track\('vendor_click'/);
   assert.match(c, /sm:quiz/);
   assert.match(readFileSync('src/lib/consent.js', 'utf8'), /'srm-consent'/);
-  execSync('node build.mjs', { env: { ...process.env, BASE: '', GO_LIVE: '1', GA_ID: 'G-TEST1234', THEME: 'A' } });
+  execSync('node build.mjs', { env: { ...process.env, BASE: '', GO_LIVE: '1', GA_ID: 'G-TEST1234' } });
   assert.match(readFileSync('dist/index.html', 'utf8'), /data-ga="G-TEST1234"/);
   assert.match(readFileSync('dist/privacy/index.html', 'utf8'), /_ga/);
 });
 
 test('blog posts: title <=60, meta <=155, one H1, BlogPosting, sitemap, index, links', () => {
-  execSync('node build.mjs', { env: { ...process.env, BASE: '', GO_LIVE: '1', THEME: 'A' } });
+  execSync('node build.mjs', { env: { ...process.env, BASE: '', GO_LIVE: '1' } });
   const sm = readFileSync('dist/sitemap.xml', 'utf8');
   const index = readFileSync('dist/blog/index.html', 'utf8');
   assert.ok(!index.includes('noindex'), 'blog index indexable');
@@ -204,10 +200,10 @@ test('blog posts: title <=60, meta <=155, one H1, BlogPosting, sitemap, index, l
     assert.ok(!/href="https:\/\/simracingmatch\.com/.test(s.replace(/<link[^>]+>/g, '')), `${slug}: absolute internal link`);
     assert.match(s, /<p class="post-cta"><a href="\/#setup-match" class="btn" data-cta="blog_match" data-quiz="start">Find your setup<\/a><a href="\/blog\/">[^<]+<\/a>/);
   }
-  execSync('node build.mjs', { env: { ...process.env, BASE: '/simracingmatch-site', GO_LIVE: '', THEME: 'B' } });
+  execSync('node build.mjs', { env: { ...process.env, BASE: '/simracingmatch-site', GO_LIVE: '' } });
   const pv = readFileSync('dist/blog/ps5-direct-drive-wheels-2026/index.html', 'utf8');
   assert.match(pv, /href="\/simracingmatch-site\/blog\/simracing-expo-2026-announcements\/"/);
   assert.match(pv, /href="\/simracingmatch-site\/#setup-match"/);
   assert.ok(!pv.includes('/simracingmatch-site/simracingmatch-site/'));
-  execSync('node build.mjs', { env: { ...process.env, BASE: '', GO_LIVE: '1', THEME: 'A' } });
+  execSync('node build.mjs', { env: { ...process.env, BASE: '', GO_LIVE: '1' } });
 });

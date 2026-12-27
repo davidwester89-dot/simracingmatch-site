@@ -13,7 +13,7 @@ const SELF = fileURLToPath(import.meta.url);
 const ANSWERS = { budget: '300-700', platform: 'pc', space: 'desk', experience: 'beginner', style: 'casual' };
 
 if (!process.env.QUIZ_SCENARIO) before(() => {
-  execSync('node build.mjs', { cwd: ROOT, stdio: 'ignore', env: { ...process.env, BASE: '', PREVIEW: '', GO_LIVE: '1', THEME: 'A' } });
+  execSync('node build.mjs', { cwd: ROOT, stdio: 'ignore', env: { ...process.env, BASE: '', PREVIEW: '', GO_LIVE: '1' } });
 });
 
 if (!process.env.QUIZ_SCENARIO) test('built match.js and consent.js carry quiz_start; CTA path stays', () => {

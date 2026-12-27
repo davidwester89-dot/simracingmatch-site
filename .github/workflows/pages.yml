@@ -16,7 +16,6 @@ concurrency:
 env:
   BASE: ''
   GO_LIVE: '1'
-  THEME: A
 jobs:
   build:
     runs-on: ubuntu-latest

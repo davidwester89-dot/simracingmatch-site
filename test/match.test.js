@@ -30,7 +30,7 @@ test('match logic and data never use partner links', () => {
     const s = readFileSync(f, 'utf8');
     assert.ok(!/partnerlinks|sponsored|[?&]ref=/.test(s), f);
   }
-  execSync('node build.mjs', { stdio: 'ignore', env: { ...process.env, BASE: '', PREVIEW: '', GO_LIVE: '1', THEME: 'A' } });
+  execSync('node build.mjs', { stdio: 'ignore', env: { ...process.env, BASE: '', PREVIEW: '', GO_LIVE: '1' } });
   const home = readFileSync('dist/index.html', 'utf8');
   const json = JSON.parse(home.match(/<script type="application\/json" id="match-data">([^<]+)<\/script>/)[1]);
   assert.equal(json.bases.length, BASES.length);

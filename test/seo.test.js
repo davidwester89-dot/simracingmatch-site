@@ -8,7 +8,7 @@ const walk = (d) => readdirSync(d).flatMap((f) => { const p = join(d, f); return
 const unesc = (s) => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
 
 test('on-page SEO: unique titles, meta 70-155, one H1, canonical, hreflang', () => {
-  execSync('node build.mjs', { env: { ...process.env, BASE: '', PREVIEW: '', GO_LIVE: '1', GA_ID: '', THEME: 'A' } });
+  execSync('node build.mjs', { env: { ...process.env, BASE: '', PREVIEW: '', GO_LIVE: '1', GA_ID: '' } });
   const files = walk('dist').filter((f) => f.endsWith('.html') && !f.endsWith('404.html') && !/\/google[0-9a-f]+\.html$/.test(f) && !f.includes('/blog/'));
   const titles = new Map(); const descs = new Map();
   for (const f of files) {

@@ -179,7 +179,7 @@ const zonderCrop = (s) => s.replace(/<\/a>, cropped<\/li>/g, '</a></li>');
 const zonderCredit = (s) => s.replace(/ <span class="credit">[\s\S]*?<\/span><\/figcaption>/g, '</figcaption>');
 // Dave 1-12-2026: CC-foto's vervangen door fabrikantfoto's en 'Photo credits' weg; foto's zelf vallen buiten deze B-vergelijking.
 const zonderFoto = (s) => s.replace(/<figure class="post-fig[\s\S]*?<\/figure>/g, '‹fig›').replace(/<h2 class="src-h">Photo credits<\/h2><ul class="credits">[\s\S]*?<\/ul>/g, '');
-const FOTO = /[\\/]img[\\/](blog|rig)[\\/]/; // rig: productfoto's rig-configurator 6-12
+const FOTO = /[\\/]img[\\/](blog|rig|home)[\\/]|[\\/]js[\\/]home\.js$|[\\/]og[\\/]home\.png$/; // rig: productfoto's rig-configurator 6-12; home: nieuw ontwerp 27-12
 // Partners eerst (Dave 2-12): drie pagina's met bodywijziging overslaan; overal de nieuwe CSS (.ptag/.stores) en de footerzin
 // terugzetten, en in de sitemap de lastmod van die drie pagina's gelijk aan de basis.
 // XXL SEO/AEO-ronde 17-12-2026: robots.txt (AI-crawlers), nieuw llms.txt, FAQPage-schema in blogposts met zichtbare FAQ (alleen <head>).
@@ -206,6 +206,8 @@ const zonderDesign = (f, s, basis) => {
 const ORG_AUTEUR = '{"@type":"Organization","name":"SimracingMatch Editorial","url":"https://simracingmatch.com/","parentOrganization":{"@id":"https://simracingmatch.com/#org"}}';
 const oudeAuteur = (s, f = '') => (f.includes('simracing-expo-2026-announcements') ? s.replace(/2026-12-06/g, '2026-11-18').replace(/6 December 2026/g, '18 November 2026') : s).replace(/\{"@type":"Person","name":"(?:Daan Willems|Rick Postma|Jesse van Dam)"\}/g, ORG_AUTEUR).replace(/By (?:Daan Willems|Rick Postma|Jesse van Dam)/g, 'By SimracingMatch Editorial');
 const AUTEUR_DIST = new Set(['/blog/best-direct-drive-wheel-base-under-500/', '/blog/moza-ford-mustang-gtd-wheel/', '/blog/pxn-v10-pro-review/', '/blog/razer-headset-sim-racing/', '/blog/sim-lab-gt1-evo-vs-gt1-pro/', '/blog/sim-racing-button-box/', '/blog/simsonn-hs-pro-vs-sq-pro/', '/blog/teufel-speakers-sim-racing/', '/wheel-bases/direct-drive-vs-belt/'].map((p) => join('dist', p, 'index.html')));
+// Nieuw ontwerp 27-12 (Dave): kop, menu, css en opmaak zijn op alle pagina's anders; vergeleken worden titel, omschrijving, schema en de inhoud van <main>.
+const zonderOntwerp = (f, s) => (f.endsWith('.html') ? [(s.match(/<title>[^<]*/) || [''])[0], (s.match(/<meta name="description"[^>]*>/) || [''])[0], ...(s.match(/<script type="application\/ld\+json">[^<]*/g) || []), s.slice(s.indexOf('<main'), s.indexOf('</main>')).replace(/<style[\s\S]*?<\/style>/g, '')].join('\n') : s);
 test('Asetek B: alleen bestaande woorden; build byte-gelijk aan de stand vóór B na het terugzetten van de B-links (ranking, datums, tabellen, bronnen)', (t) => {
   build();
   const b = basis(); if (!b) { t.skip(`${PRE_B} niet in deze clone`); return; }
@@ -221,12 +223,12 @@ test('Asetek B: alleen bestaande woorden; build byte-gelijk aan de stand vóór 
     const yRaw = readFileSync(o, 'utf8');
     const x = Buffer.from(zonderPrints(zonderDesign(f, zonderFoto(zonderCrop(oudeAuteur(/[\\/]blog[\\/]/.test(f) && !/FAQPage/.test(yRaw) ? zonderFaqLd(readFileSync(f, 'utf8')) : readFileSync(f, 'utf8'), f))), yRaw))), y = Buffer.from(zonderFoto(zonderCrop(zonderCredit(yRaw)))); // bronregel onder foto's weg (Dave 1-12-2026)
     if (x.equals(y)) continue;
-    const xs = stripNet(zonderWall(naB(f, x.toString('utf8')), y.toString('utf8')));
-    if (xs === y.toString('utf8')) continue;
-    assert.equal(zonderB(xs), y.toString('utf8'), `${f}: wijkt af buiten de B-linkmarkup`);
+    const xs = zonderOntwerp(f, stripNet(zonderWall(naB(f, x.toString('utf8')), y.toString('utf8')))), ys = zonderOntwerp(f, y.toString('utf8'));
+    if (xs === ys) continue;
+    assert.equal(zonderB(xs), ys, `${f}: wijkt af buiten de B-linkmarkup`);
     metB++;
   }
-  for (const f of walk(join(b, 'dist'))) if (!FOTO.test(f)) assert.ok(existsSync(join('dist', relative(join(b, 'dist'), f))), `weg: ${f}`);
+  for (const f of walk(join(b, 'dist'))) if (!FOTO.test(f) && !f.endsWith('theme.txt') /* één ontwerp sinds 27-12 */) assert.ok(existsSync(join('dist', relative(join(b, 'dist'), f))), `weg: ${f}`);
   assert.ok(metB > 0 || seoB > 0);
 });
 
