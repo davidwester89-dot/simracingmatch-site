@@ -94,7 +94,7 @@ test('product data, complete table order and all 144 answer rankings stay identi
 
 test('all served Moza links are neutral in production and preview; only genuine partner blocks keep notes', () => {
   for (const preview of [false, true]) {
-    execSync('node build.mjs', { stdio: 'ignore', env: { ...process.env, BASE: preview ? '/simracingmatch-site' : '', PREVIEW: preview ? '1' : '', GO_LIVE: preview ? '' : '1', THEME: preview ? 'B' : 'A' } });
+    execSync('node build.mjs', { stdio: 'ignore', env: { ...process.env, BASE: preview ? '/simracingmatch-site' : '', PREVIEW: preview ? '1' : '', GO_LIVE: preview ? '' : '1' } });
     let mozaLinks = 0;
     for (const f of walk('dist').filter((p) => /\.(html|js|mjs|json|xml|txt)$/.test(p))) {
       const s = readFileSync(f, 'utf8');
@@ -131,11 +131,11 @@ test('all served Moza links are neutral in production and preview; only genuine 
     const expo = readFileSync('dist/blog/simracing-expo-2026-announcements/index.html', 'utf8');
     assert.ok(!expo.includes(NOOT_HTML), 'Expo: former Moza-only sources need no partner note');
   }
-  execSync('node build.mjs', { stdio: 'ignore', env: { ...process.env, BASE: '', PREVIEW: '', GO_LIVE: '1', THEME: 'A' } });
+  execSync('node build.mjs', { stdio: 'ignore', env: { ...process.env, BASE: '', PREVIEW: '', GO_LIVE: '1' } });
 });
 
 test('neutralisation dates: visible, dateModified and sitemap lastmod all equal 11 Nov 2026', () => {
-  execSync('node build.mjs', { stdio: 'ignore', env: { ...process.env, BASE: '', PREVIEW: '', GO_LIVE: '1', THEME: 'A' } });
+  execSync('node build.mjs', { stdio: 'ignore', env: { ...process.env, BASE: '', PREVIEW: '', GO_LIVE: '1' } });
   const sitemap = readFileSync('dist/sitemap.xml', 'utf8');
   // '/' en /wheel-bases/compare/ staan sinds 2-12 op de datum van partners eerst (test/wheelbases.test.js, test/match.test.js).
   for (const path of ['/blog/simracing-expo-2026-announcements/']) {

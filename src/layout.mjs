@@ -17,7 +17,7 @@ const G = GA_ID ? { script: ' https://www.googletagmanager.com', connect: ' http
 
 export const SITE = {
   name: 'SimracingMatch', domain: 'https://simracingmatch.com', email: 'info@simracingmatch.com',
-  tagline: 'Find the sim racing setup that fits you', updated: '2026-10-19', theme: '#0b0c0f', owner: 'SimracingMatch Editorial',
+  tagline: 'Find the sim racing setup that fits you', updated: '2026-10-19', theme: '#ffffff', owner: 'SimracingMatch Editorial',
 };
 export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 export const BRAND = 'Simracing<span class="wm-match">match</span>.com';
@@ -32,24 +32,12 @@ export const ICONS = {
   free: ic('<circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 12 0v1"/><path d="M17 11l2 2 4-4"/>'),
 };
 
-/** Simple inline SVGs for hero / question cards — no brand logos. */
-export const SVG = {
-  wheel: `<svg viewBox="0 0 120 120" aria-hidden="true" focusable="false"><circle class="wheel-rim" cx="60" cy="60" r="48" fill="none" stroke="#FF6200" stroke-width="6"/><circle cx="60" cy="60" r="14" fill="#f2f3f5"/><path d="M60 12v20M60 88v20M12 60h20M88 60h20" stroke="#f2f3f5" stroke-width="5" stroke-linecap="round"/><path d="M28 28l14 14M78 78l14 14M92 28L78 42M42 78L28 92" stroke="#a3a8b5" stroke-width="4" stroke-linecap="round"/></svg>`,
-  pedals: `<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect x="8" y="12" width="18" height="40" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><rect x="32" y="20" width="18" height="32" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><path d="M12 28h10M36 32h10" stroke="currentColor" stroke-width="2"/></svg>`,
-  rig: `<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M10 48h44M18 48V28l14-10 14 10v20" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="32" cy="30" r="6" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M22 48l-4 10M42 48l4 10" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>`,
-  budget: `<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle cx="32" cy="32" r="22" fill="none" stroke="currentColor" stroke-width="3"/><path d="M32 18v28M24 24h12a6 6 0 0 1 0 12H24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>`,
-  platform: `<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect x="8" y="16" width="48" height="28" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><path d="M24 52h16M32 44v8" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>`,
-  space: `<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M8 48h48M12 48V28h40v20M20 28V20h24v8" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>`,
-  experience: `<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M32 10l6 14h14l-11 9 4 14-13-9-13 9 4-14-11-9h14z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>`,
-  style: `<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M8 40c12-20 36-20 48 0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="40" r="6" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="44" cy="40" r="6" fill="none" stroke="currentColor" stroke-width="3"/></svg>`,
-};
-
 const NAV = [
-  ['/', 'Home'],
-  ['/#setup-match', MATCH_CTA, 'nav-cta'],
+  ['/wheel-bases/', 'Wheel bases'],
+  ['/rig-configurator/', 'Rig configurator'],
   ['/prints/', 'Shop'],
   ['/blog/', 'Blog'],
-  ['/contact/', 'Contact'],
+  ['/#setup-match', MATCH_CTA, 'nav-cta'],
 ];
 const navLinks = (navPath) => NAV.map(([h, t, c]) => {
   const current = h === '/' ? navPath === '/' : (h.startsWith('/#') ? false : navPath.startsWith(h));
@@ -124,7 +112,7 @@ ${hl}<meta property="og:site_name" content="${SITE.name}"><meta property="og:loc
 ${p.article ? `<meta property="article:published_time" content="${p.article.date}"><meta property="article:modified_time" content="${p.article.updated || p.article.date}">` : ''}
 <meta name="theme-color" content="${SITE.theme}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/inter-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/inter-600.woff2" as="font" type="font/woff2" crossorigin>${p.preload || ''}
 <style>${CSS}</style>
 ${ld.map((x) => `<script type="application/ld+json">${JSON.stringify(x).replace(/</g, '\\u003c')}</script>`).join('\n')}
 ${boot ? boot.head : ''}

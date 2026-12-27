@@ -5,7 +5,7 @@ import { readFileSync, existsSync, statSync } from 'node:fs';
 import { POST_IMAGES } from '../src/post-images.mjs';
 
 test('blog photos: hero eager, inline lazy, dimensions, alt, credits, files <150 KB', () => {
-  execSync('node build.mjs', { env: { ...process.env, BASE: '', PREVIEW: '', GO_LIVE: '1', THEME: 'A' } });
+  execSync('node build.mjs', { env: { ...process.env, BASE: '', PREVIEW: '', GO_LIVE: '1' } });
   for (const [slug, set] of Object.entries(POST_IMAGES)) {
     const s = readFileSync(`dist/blog/${slug}/index.html`, 'utf8');
     const imgs = [...s.matchAll(/<figure class="post-fig[^"]*"><img ([^>]+)>/g)].map((m) => m[1]);

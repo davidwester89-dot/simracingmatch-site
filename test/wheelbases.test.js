@@ -28,7 +28,7 @@ test('compare order: price per Nm low to high, unknown prices last; no commissio
 });
 
 test('cluster pages: title <60, meta 120-155, one og:image, Article dates = push date, only PXN/Sim-Lab partners, one store disclosure and no Moza tracking', () => {
-  execSync('node build.mjs', { stdio: 'ignore', env: { ...process.env, BASE: '', PREVIEW: '', GO_LIVE: '1', THEME: 'A' } });
+  execSync('node build.mjs', { stdio: 'ignore', env: { ...process.env, BASE: '', PREVIEW: '', GO_LIVE: '1' } });
   const sm = readFileSync('dist/sitemap.xml', 'utf8');
   for (const p of PAGES) {
     const s = readFileSync(`dist${p}index.html`, 'utf8');
@@ -76,7 +76,7 @@ export function promoHits(html) {
   return text.split(/(?<=[.!?])\s+/).filter((z) => PROMO_PRICE.test(z) && !/we leave (?:those|them) out/i.test(z)).map((z) => z.slice(0, 120));
 }
 test('L4: no sale, special or temporary promo price on ANY built page (all wheel-base pages, posts, home)', () => {
-  execSync('node build.mjs', { stdio: 'ignore', env: { ...process.env, BASE: '', PREVIEW: '', GO_LIVE: '1', THEME: 'A' } });
+  execSync('node build.mjs', { stdio: 'ignore', env: { ...process.env, BASE: '', PREVIEW: '', GO_LIVE: '1' } });
   const walk = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(`${d}/${e.name}`) : e.name.endsWith('.html') ? [`${d}/${e.name}`] : []));
   const fout = walk('dist').flatMap((f) => promoHits(readFileSync(f, 'utf8')).map((z) => `${f}: ${z}`));
   assert.deepEqual(fout, []);
@@ -99,7 +99,7 @@ test('2-3+ inbound internal links per cluster page from existing pages', () => {
 });
 
 test('compare table: maker logo per row (Dave 30-10), fixed size, lazy, alt; order and partner links unchanged', () => {
-  execSync('node build.mjs', { stdio: 'ignore', env: { ...process.env, BASE: '', PREVIEW: '', GO_LIVE: '1', THEME: 'A' } });
+  execSync('node build.mjs', { stdio: 'ignore', env: { ...process.env, BASE: '', PREVIEW: '', GO_LIVE: '1' } });
   const c = readFileSync('dist/wheel-bases/compare/index.html', 'utf8');
   const rows = [...c.match(/<tbody>([\s\S]*?)<\/tbody>/)[1].matchAll(/<tr [^>]*>([\s\S]*?)<\/tr>/g)].map((m) => m[1]);
   const s = sortedBases();
@@ -118,7 +118,7 @@ test('compare table: maker logo per row (Dave 30-10), fixed size, lazy, alt; ord
 });
 
 test('Moza vs Fanatec (SEO wk45): only Moza and Fanatec rows with the compare values, links to the compare page, no partner link, no winner', () => {
-  execSync('node build.mjs', { stdio: 'ignore', env: { ...process.env, BASE: '', PREVIEW: '', GO_LIVE: '1', THEME: 'A' } });
+  execSync('node build.mjs', { stdio: 'ignore', env: { ...process.env, BASE: '', PREVIEW: '', GO_LIVE: '1' } });
   const m = readFileSync('dist/wheel-bases/moza-vs-fanatec/index.html', 'utf8');
   const c = readFileSync('dist/wheel-bases/compare/index.html', 'utf8');
   const rows = [...m.match(/<tbody>([\s\S]*?)<\/tbody>/)[1].matchAll(/<tr [^>]*>([\s\S]*?)<\/tr>/g)].map((x) => x[1]);

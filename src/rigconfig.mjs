@@ -100,7 +100,7 @@ export const STEPS = [
 ];
 
 export const ALL_ITEMS = STEPS.flatMap((s) => s.items.map((i) => ({ ...i, step: s.id })));
-const byId = Object.fromEntries(ALL_ITEMS.map((i) => [i.id, i]));
+export const byId = Object.fromEntries(ALL_ITEMS.map((i) => [i.id, i]));
 
 export const PRESETS = [
   { id: 'starter', n: 'Starter', d: 'Wheel and pedals in one box, on your desk', plat: ['pc'], items: ['pxn-v10'] },
@@ -145,75 +145,6 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
 
 const EXTRAS = ['shifter', 'handbrake', 'audio', 'box'];
 
-const CFG_CSS = `<style>
-.cfg-top{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 6px}
-.cfg-q{border:1.5px solid var(--brand);border-radius:16px;background:var(--bg2);padding:16px;margin:0 0 20px}
-.cfg-ql{font-weight:800;margin:4px 0 10px}
-.cfg-presets{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0 0 10px}
-.cfg-presets button{font:inherit;text-align:left;display:grid;align-content:start;gap:3px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;min-height:44px;cursor:pointer}
-.cfg-presets button[hidden]{display:none}
-.cfg-presets button b{font-size:1.2rem}
-.cfg-pn{font-weight:700}
-.cfg-pd{font-size:.86rem;color:var(--muted);line-height:1.35}
-.cfg-presets button:hover,.cfg-presets button[aria-pressed="true"]{border-color:var(--brand)}
-.cfg-presets button[aria-pressed="true"] b{color:var(--brand)}
-.cfg-extras{border:1px dashed var(--line);border-radius:16px;padding:0 16px;margin:0 0 16px}
-.cfg-extras>summary{cursor:pointer;font-weight:800;padding:14px 0;min-height:44px}
-.cfg-extras>summary span{font-weight:600;color:var(--muted);font-size:.9rem;margin-left:6px}
-.cfg-extras[open]{padding-bottom:4px}
-.cfg-plat{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
-.cfg-layout{display:grid;gap:22px}
-@media(min-width:960px){.cfg-layout{grid-template-columns:minmax(0,1fr) 340px;align-items:start}.cfg-sum{position:sticky;top:84px;grid-column:2;grid-row:1}.cfg-form{grid-column:1;grid-row:1}}
-.cfg-step{border:1px solid var(--line);border-radius:16px;background:var(--bg2);padding:16px 16px 10px;margin:0 0 16px}
-.cfg-step legend{font-weight:800;font-size:1.1rem;padding:0 6px}
-.cfg-n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--brand);color:#0b0c0f;font-size:.9rem;margin-right:4px}
-.cfg-opt-l{font-size:.78rem;font-weight:600;color:var(--muted);margin-left:4px}
-.cfg-hint,.cfg-incl{margin:2px 0 12px;color:var(--muted);font-size:.93rem}
-.cfg-incl{color:var(--ok);font-weight:700}
-.cfg-opts{display:grid;gap:10px}
-.cfg{padding-bottom:8px}
-@media(min-width:640px){.cfg-opts{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.cfg-opt{display:flex;flex-direction:column;justify-content:space-between;gap:10px;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px}
-.cfg-opt:has(input:checked){border-color:var(--brand)}
-.cfg-opt[hidden]{display:none}
-.cfg-pick{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
-.cfg-img{width:84px;height:84px;flex:none;object-fit:contain}
-@media(min-width:1100px){.cfg-img{width:96px;height:96px}}
-.cfg-lines .l-img{width:44px;height:44px;border-radius:6px;background:#fff;object-fit:contain}
-.cfg-lines li.has-img{grid-template-columns:44px 1fr auto;align-items:center}
-.cfg-pick input{margin-top:5px;accent-color:var(--brand);width:18px;height:18px;flex:none}
-.cfg-txt{display:grid;gap:4px}
-.cfg-name{font-weight:700;line-height:1.3}
-.cfg-spec{font-size:.9rem;color:var(--muted);line-height:1.4}
-.cfg-meta{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
-.cfg-price{font-size:1.02rem}
-.cfg-plat{font-size:.8rem;color:var(--muted)}
-.cfg-act .btn{width:100%;justify-content:center}
-.btn.sm{min-height:40px;padding:0 14px;font-size:.92rem}
-.cfg-sum{background:var(--card);border:1.5px solid var(--brand);border-radius:16px;padding:16px}
-.cfg-sum h2{margin:0 0 10px;font-size:1.2rem}
-.cfg-shops{margin:0 0 12px;color:var(--muted);font-size:.93rem}
-.cfg-groups{display:grid;gap:12px;margin:0 0 12px}
-.cfg-group{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg2)}
-.cfg-group h3{display:flex;justify-content:space-between;gap:8px;margin:0 0 8px;font-size:.98rem}
-.cfg-group h3 span{color:var(--muted);font-weight:600}
-.cfg-lines{list-style:none;padding:0;margin:0 0 10px;display:grid;gap:8px}
-.cfg-lines li{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:4px 10px;font-size:.9rem}
-.cfg-lines .l-img{width:44px;height:44px;object-fit:contain}
-.cfg-lines .l-noimg{width:44px;height:44px}
-.cfg-lines .l-btn{grid-column:1/-1}
-.cfg-group .btn{width:100%;justify-content:center}
-.cfg-group .cfg-buy{font-weight:800}
-.cfg-total{display:flex;justify-content:space-between;align-items:baseline;font-size:1.25rem;font-weight:800;margin:4px 0}
-.cfg-usd,.cfg-amz{margin:0;color:var(--muted);font-size:.9rem}
-.cfg-warn{margin:8px 0 0;color:var(--amber);font-size:.9rem}
-.cfg-bar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--bg2);border-top:1px solid var(--line);padding:10px 16px}
-.cfg-bar[hidden]{display:none}
-.cfg-bar b{font-size:1.1rem}
-@media(min-width:960px){.cfg-bar{display:none}}
-.cfg-ex td,.cfg-ex th{white-space:normal}
-</style>`;
-
 const exampleRows = PRESETS.filter((p) => p.plat.includes('pc')).map((p) => `<tr><th scope="row">${esc(p.n)}</th><td>${p.items.map((id) => esc(byId[id].name)).join(', ')}</td><td>${eur(presetTotal(p))}</td></tr>`).join('');
 
 export const rigConfigurator = {
@@ -231,8 +162,7 @@ export const rigConfigurator = {
     faqSchema,
   ],
   hreflangNl: '',
-  body: `${CFG_CSS}
-<section class="cfg-hero">
+  body: `<section class="cfg-hero">
 <h1>Sim racing rig configurator</h1>
 <p class="lead">Choose your platform and a budget: you get a complete rig with the total and one checkout button per store. Swap any part if you like. Only parts that fit each other are shown. Prices as listed in those stores on <time datetime="${RIG_DATE}">${fmtDate(RIG_DATE)}</time>.</p>
 <div class="cfg-top"><a class="btn lg" href="#cfg" data-cta="rig_top">Pick your budget</a><a class="btn ghost" href="/#setup-match" data-cta="rig_match" data-quiz="start">Not sure? Take the 5-question match</a></div>

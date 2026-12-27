@@ -1,16 +1,14 @@
 # SimracingMatch.com
 
-English-first static site (Node, no frameworks). Dark motorsport UI with **two switchable themes**:
+English-first static site (Node, no frameworks).
 
-| Flag | Name | Look |
-|------|------|------|
-| `THEME=A` (default) | **Night Race** | Near-black carbon, signal red, condensed display type, racing-line hero |
-| `THEME=B` | **Pit Wall Telemetry** | Graphite, amber/yellow, mono headings, telemetry-grid hero |
+## Design (27-12-2026)
+
+White pages with one black stage on top of the home page, large product photos, pill buttons and Inter 400/600. All styles are in `src/assets/css/style.css` (inlined in every page), all moving parts on the home page in `src/home-blocks.mjs` + `src/assets/js/home.js`. Everything works without JavaScript and motion is off with `prefers-reduced-motion`. Buttons stay static.
 
 ```bash
 npm test
-THEME=A npm run build    # or: npm run build:a
-THEME=B npm run build    # or: npm run build:b
+npm run build
 npm run serve            # http://127.0.0.1:8085/
 ```
 
