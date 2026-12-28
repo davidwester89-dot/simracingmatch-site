@@ -12,7 +12,7 @@ const SHOPS = { gf: { name: 'GoodFellas shop', color: '#c2410c' }, srm: { name: 
 const eur = (n, nl) => (nl ? '€ ' + Number(n).toFixed(2).replace('.', ',') : '€' + Number(n).toFixed(2));
 const when = (iso, nl) => new Date(iso).toLocaleString(nl ? 'nl-NL' : 'en-GB', { dateStyle: 'long', timeStyle: 'short', timeZone: 'Europe/Amsterdam' }) + (nl ? '' : ' (Dutch time)');
 const NL = {
-  products: { poster: 'poster', mug: 'mok', bottle: 'drinkfles', tote: 'tas', case: 'telefoonhoesje' }, frames: { black: 'zwarte lijst', white: 'witte lijst', oak: 'eiken lijst' },
+  products: { poster: 'poster', mug: 'mok', bottle: 'drinkfles', tote: 'tas', case: 'telefoonhoesje' }, frames: { black: 'zwarte lijst', white: 'witte lijst', oak: 'blank houten lijst' },
   merch: { 'gf-tee': 'GoodFellas oversized T-shirt', 'gf-crew': 'GoodFellas crewneck sweater', 'gf-case': 'GoodFellas telefoonhoesje', 'gf-mug': 'GoodFellas mok', 'gf-bottle': 'GoodFellas drinkfles' },
 };
 export const isPersonal = (o) => Boolean(o.driver || o.laptime || o.car);

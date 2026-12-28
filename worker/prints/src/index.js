@@ -10,7 +10,7 @@
 // POST /withdraw                                    { site, lang, name, order, email }: withdrawal from a contract, stored + confirmed by email
 // cron (every 15 min)                               retries paid orders that did not reach Gelato yet and emails that were not sent yet
 //
-// Secrets: MOLLIE_KEY, GELATO_KEY. Vars: GELATO_UIDS (JSON size or size:frame → productUid), GELATO_MODE ('order' | 'draft').
+// Secrets: MOLLIE_KEY, GELATO_KEY. Vars: GELATO_UIDS (JSON size or size:frame → productUid; framed = frame_and_poster_mounted_product_..., the poster already in the frame), GELATO_MODE ('order' | 'draft').
 // Bindings: DB (D1 klikteller, tables srm_print_order + srm_print_withdrawal), MAIL (service binding to the worker mailsync, see mailsync-shop.js).
 import * as PDFLib from 'pdf-lib';
 import fontkit from '@pdf-lib/fontkit';
