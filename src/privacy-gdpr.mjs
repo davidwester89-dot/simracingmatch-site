@@ -1,8 +1,8 @@
 // Extra GDPR blocks for /privacy/ (security & legal audit 20-10-2026, A.6 / F1).
 // Only established facts: cookie lifetime from consent.js (cookie_expires), GA4 retention from the property setting.
 // "Who is responsible?" is deliberately NOT here: that follows the business-registration decision.
-export const PRIVACY_UPDATED = '3 December 2026';
-export const PRIVACY_UPDATED_ISO = '2026-12-13';
+export const PRIVACY_UPDATED = '28 December 2026';
+export const PRIVACY_UPDATED_ISO = '2026-12-28';
 
 const NETWORKS = [
   { re: /(^|\.)sjv\.io$|(^|\.)pxf\.io$|impact\.com$/, name: 'Impact', privacy: 'https://impact.com/privacy-policy/' },

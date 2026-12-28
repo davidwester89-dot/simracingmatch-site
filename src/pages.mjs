@@ -181,12 +181,17 @@ export const privacy = {
 <p class="muted">Last updated: <time datetime="${PRIVACY_UPDATED_ISO}">${PRIVACY_UPDATED}</time></p>
 <p>Questions? Email <a href="mailto:${SITE.email}">${SITE.email}</a>.</p>
 <h2>Who is responsible?</h2><p>Controller for personal data on this site: SimracingMatch, <a href="mailto:${SITE.email}">${SITE.email}</a>.</p>
-<h2>What data?</h2><p>Answers in the future match stay in your browser. We do not store them or send them anywhere. We do not ask for your name, email or other personal data via the site forms.</p>
+<h2>What data?</h2><p>Answers in the future match stay in your browser. We do not store them or send them anywhere. We only ask for your name, address and email if you <a href="#shop">order in the shop</a>.</p>
 ${GA_ID ? `<h2 id="cookies">Cookies &amp; analytics</h2><p>We do not use advertising cookies. We turn on Google Analytics only if you click Accept. Essential only keeps analytics off. Without Accept we never load Google Analytics.</p>
 <p>If you consent, Google Analytics sets cookies (such as <code>_ga</code>) and we measure page views and button clicks. Match answers are not sent. Google Analytics 4 does not store IP addresses (see <a href="#retention">retention</a>). See the <a href="https://policies.google.com/privacy" rel="noopener">Google Privacy Policy</a>.</p>
 <p>Your choice is stored for 12 months in local storage and in a first-party cookie. You can change it via <a href="/privacy/#cookies" data-consent-open>Cookie settings</a>. If you choose Essential only, we stop Analytics and clear <code>_ga</code> cookies.</p>
 <h3>Which cookies and storage?</h3>${cookieTable(GA_ID, CONSENT_KEY)}
 ` : '<h2 id="cookies">Cookies &amp; analytics</h2><p>We set no cookies. If we enable analytics later, we will ask for consent first and update this page.</p>'}
+<h2 id="shop">Orders in our shop</h2><p>If you order in our <a href="/prints/">shop</a>, Matchcheck (trading as SimracingMatch) is the controller for the data in your order.</p>
+<p><strong>What we use:</strong> your name, address, email address, what you order, the text you have printed on it and the status of your payment. We never see your bank details; you enter those at Mollie.</p>
+<p><strong>What for:</strong> to make and deliver your order, and to handle a withdrawal or complaint. We need this for the contract with you (Article 6(1)(b) GDPR). We keep the invoice data because tax law requires it (Article 6(1)(c) GDPR).</p>
+<p><strong>Who we share it with:</strong> Mollie (payment), Gelato and the printer and carrier Gelato uses (printing and shipping), Cloudflare (order storage) and Strato (our email). If you order to an address outside the EU, your name and address go to a printer or carrier in that country, because your order cannot arrive without them.</p>
+<p><strong>How long:</strong> 7 years, the period set by Dutch tax law. We delete an order that was never paid within 3 months.</p>
 <h2>Links to shops</h2><p>If you click through to a manufacturer or shop, their privacy policy applies. A partner link tells them you came via SimracingMatch.</p>
 ${partnerNetwork(SITE.name, Object.values(PARTNERLINKS))}
 ${legalBasis()}

@@ -1,6 +1,7 @@
 // GoodFellas shop (goodfellassimracing.nl/shop/ and /en/shop/): the SimracingMatch circuit configurator in Dutch and English.
 // Bundled by scripts/gf-shop/build.mjs into the GoodFellas repo as /shop/shop.js. Checkout runs through the srm-prints worker.
-import { toSVG, mockSVG, MOCKS, FRAMES, PRODUCTS, priceFor, NEEDS_STATE } from '../../src/lib/poster.js';
+import { toSVG, mockSVG, MOCKS, FRAMES, PRODUCTS, SIZES, STYLES, CASE_MODELS, priceFor, NEEDS_STATE } from '../../src/lib/poster.js';
+import { startWithdraw } from '../../src/lib/withdraw.js';
 
 MOCKS.mug.photo = '/img/shop/mug-photo.webp';
 MOCKS.bottle.photo = '/img/shop/bottle-photo.webp';
@@ -8,13 +9,15 @@ MOCKS.bottle.photo = '/img/shop/bottle-photo.webp';
 const EN = document.documentElement.lang === 'en';
 const T = EN ? {
   names: { poster: 'poster', mug: 'mug', bottle: 'water bottle', tote: 'tote bag', case: 'phone case' },
-  h1: (t, p) => `${t} circuit ${p}`, pay: (p) => `Pay ${p}`, wait: 'One moment…', model: 'Please choose your phone model.',
+  h1: (t, p) => `${t} circuit ${p}`, pay: (p) => `Order and pay ${p}`,
+  frames: { none: 'no frame', black: 'black frame', white: 'white frame', oak: 'oak frame' }, own: (x) => `with "${x}" (cannot be returned)`, sum: (s, p) => `Your order: ${s}. Total ${p} including VAT and shipping.`, wait: 'One moment…', model: 'Please choose your phone model.',
   fill: (m) => 'Please fill in your ' + m.join(', ') + '.', check: (m) => 'Please check: ' + m.join(', ') + '.',
   down: 'Checkout is not available right now. Please try again in a minute.', oops: 'Something went wrong. Please try again.',
   labels: { firstName: 'first name', lastName: 'last name', email: 'email', addressLine1: 'street and number', postCode: 'postcode', city: 'city', country: 'country', state: 'state / province' },
 } : {
   names: { poster: 'poster', mug: 'mok', bottle: 'drinkfles', tote: 'tas', case: 'telefoonhoesje' },
-  h1: (t, p) => `${t} circuit ${p}`, pay: (p) => `Betaal ${p}`, wait: 'Even geduld…', model: 'Kies je telefoon.',
+  h1: (t, p) => `${t} circuit ${p}`, pay: (p) => `Bestellen en betalen: ${p}`,
+  frames: { none: 'geen lijst', black: 'zwarte lijst', white: 'witte lijst', oak: 'eiken lijst' }, own: (x) => `met "${x}" (kan niet retour)`, sum: (s, p) => `Je bestelling: ${s}. Totaal ${p}, inclusief btw en verzending.`, wait: 'Even geduld…', model: 'Kies je telefoon.',
   fill: (m) => 'Vul nog in: ' + m.join(', ') + '.', check: (m) => 'Controleer: ' + m.join(', ') + '.',
   down: 'Afrekenen lukt nu even niet. Probeer het over een minuut nog eens.', oops: 'Er ging iets mis. Probeer het nog eens.',
   labels: { firstName: 'voornaam', lastName: 'achternaam', email: 'e-mail', addressLine1: 'straat en huisnummer', postCode: 'postcode', city: 'plaats', country: 'land', state: 'staat / provincie' },
@@ -40,6 +43,11 @@ if (form) {
   const box = (id) => document.getElementById(id);
   const eur = (n) => '€ ' + (EN ? n.toFixed(2) : n.toFixed(2).replace('.', ','));
   const h1 = form.querySelector('h1');
+  // Order summary right above the order button: product, options, personalisation and total price (art. 6:230v BW).
+  const summary = (o) => {
+    const own = [o.driver, o.laptime, o.car].filter(Boolean).join(', ');
+    return [`${track.title} ${T.names[o.product]}`, o.product === 'poster' && SIZES[o.size].label, o.product !== 'tote' && STYLES[o.style].label, o.product === 'poster' && T.frames[o.frame], CASE_MODELS[o.model], own && T.own(own)].filter(Boolean).join(', ');
+  };
   const qs = new URLSearchParams(location.search);
   const pick = (name, v) => { const el = v && form.querySelector(`input[name="${name}"][value="${CSS.escape(v)}"]`); if (el) el.checked = true; };
   pick('product', qs.get('product'));
@@ -60,6 +68,7 @@ if (form) {
       box('pr-model').hidden = o.product !== 'case';
       price.textContent = eur(cost());
       form.querySelectorAll('.pr-sz[data-size]').forEach((l) => { l.querySelector('.pr-sz-p').textContent = eur(priceFor(l.dataset.size, o.frame)); });
+      if (box('pr-sum')) box('pr-sum').textContent = T.sum(summary(o), eur(cost()));
       if (go && !ship.hidden) go.textContent = T.pay(eur(cost()));
     });
   };
@@ -137,3 +146,5 @@ if (out) {
     check();
   }
 }
+
+startWithdraw();

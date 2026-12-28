@@ -7,12 +7,13 @@ import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { toSVG, STYLES, SIZES, FRAMES, FRAMED_EUR, PRODUCTS, CASE_MODELS, COUNTRIES } from '../../src/lib/poster.js';
 import { NOTES } from '../../src/data/track-notes.mjs';
+import { TERMS_URL, NOTICE, LEGAL_CSS, guaranteeBlock, safetyBlock, legalRow, withdrawForm, withdrawMeta } from '../../src/shop-terms.mjs';
 
 const SRM = fileURLToPath(new URL('../../', import.meta.url));
 const GF = process.argv[2] || join(SRM, '../goodfellas-site');
-const DATE = '2026-12-23'; // laatst bijgewerkt (23-12: bestellen open)
+const DATE = '2026-12-28'; // laatst bijgewerkt (28-12: voorwaarden, herroepen, garantie)
 const PUB = '2026-12-21';
-const CSS_V = '2026-12-27'; // bump when shop.css changes
+const CSS_V = '2026-12-28'; // bump when shop.css changes
 const OPEN = true; // true zodra Mollie live staat (zelfde moment als SHOP_OPEN in src/prints.mjs)
 const API = 'https://srm-prints.matchteller.workers.dev';
 const DOM = 'https://www.goodfellassimracing.nl';
@@ -61,7 +62,8 @@ const L = {
       ['Kan ik hem ingelijst bestellen?', `Ja. Kies een zwarte, witte of eikenhouten lijst met onbreekbaar plexiglas en hij komt ophangklaar binnen: ${Object.entries(FRAMED_EUR).map(([k, v]) => `${SIZES[k].label} € ${v}`).join(', ')}, inclusief verzending.`],
       ['Staat het ontwerp ook op een mok, fles, tas of hoesje?', `Ja. Elk circuit is er ook als <a href="/shop/mokken.html">mok</a> (€ ${PRODUCTS.mug.eur}), geïsoleerde <a href="/shop/drinkflessen.html">drinkfles</a> (€ ${PRODUCTS.bottle.eur}), zwarte katoenen <a href="/shop/tassen.html">tas</a> (€ ${PRODUCTS.tote.eur}) en stevig <a href="/shop/telefoonhoesjes.html">telefoonhoesje</a> (€ ${PRODUCTS.case.eur}). Altijd inclusief verzending en met je naam en rondetijd als je wilt.`],
       ['Kan ik mijn naam en rondetijd erop zetten?', 'Ja, gratis. Vul je naam, je snelste rondetijd en je startnummer in en ze worden onder de circuitnaam gedrukt. Een gepersonaliseerd product wordt speciaal voor jou gemaakt en kan daarom niet retour, tenzij het beschadigd aankomt.'],
-      ['Wat als het beschadigd aankomt?', 'Mail binnen 14 dagen een foto naar <a href="mailto:info@simracingmatch.com">info@simracingmatch.com</a> en we sturen kosteloos een nieuwe.'],
+      ['Wat als het beschadigd aankomt?', 'Mail een foto naar <a href="mailto:info@simracingmatch.com">info@simracingmatch.com</a> en we sturen kosteloos een nieuwe, of je krijgt je geld terug als je dat liever hebt. Je hebt minstens 2 jaar wettelijke garantie.'],
+      ['Kan ik mijn bestelling terugsturen?', 'Ja, als je naam, rondetijd of startnummer er niet op staat. Je hebt na ontvangst 14 dagen om <a href="/shop/herroepen.html">je bestelling te herroepen</a>. Het terugsturen betaal je zelf, de hele prijs krijg je terug.'],
     ],
     terms: 'verkoopvoorwaarden', soldBy: 'De shop wordt verkocht en verzonden via SimracingMatch.',
   },
@@ -103,7 +105,8 @@ const L = {
       ['Can I order it framed?', `Yes. Choose a black, white or oak wooden frame with a shatterproof plexiglass front and it arrives ready to hang: ${Object.entries(FRAMED_EUR).map(([k, v]) => `${SIZES[k].label} €${v}`).join(', ')}, shipping included.`],
       ['Is the design also on a mug, bottle, tote bag or phone case?', `Yes. Every circuit is also available as a <a href="/en/shop/mugs.html">mug</a> (€${PRODUCTS.mug.eur}), an insulated <a href="/en/shop/water-bottles.html">water bottle</a> (€${PRODUCTS.bottle.eur}), a black cotton <a href="/en/shop/tote-bags.html">tote bag</a> (€${PRODUCTS.tote.eur}) and a tough <a href="/en/shop/phone-cases.html">phone case</a> (€${PRODUCTS.case.eur}). All include shipping and can carry your name and lap time.`],
       ['Can I add my name and lap time?', 'Yes, for free. Add your driver name, best lap time and car number and they are printed under the circuit name. Personalised items are made just for you, so they cannot be returned unless they arrive damaged.'],
-      ['What if it arrives damaged?', 'Email a photo within 14 days to <a href="mailto:info@simracingmatch.com">info@simracingmatch.com</a> and we send a new one at no cost.'],
+      ['What if it arrives damaged?', 'Email a photo to <a href="mailto:info@simracingmatch.com">info@simracingmatch.com</a> and we send a new one at no cost, or refund you if you prefer. Your legal guarantee lasts at least 2 years.'],
+      ['Can I return my order?', 'Yes, if it does not carry your name, lap time or car number. You have 14 days after delivery to <a href="/en/shop/withdraw.html">withdraw from your order</a>. You pay the return shipping and we refund the full price.'],
     ],
     terms: 'shop terms', soldBy: 'The shop is sold and shipped by SimracingMatch.',
   },
@@ -237,8 +240,8 @@ ${usp(X, FROM, true)}
 <p>${nl ? `De meeste banen rijd je elke week in iRacing, ACC of Le Mans Ultimate. Hang het circuit waar je je snelste tijd reed boven je rig, met je naam en rondetijd eronder. Zoek je een cadeau voor een andere simracer? Kijk ook in onze <a href="/kerstcadeau-simracer.html">cadeaugids</a>. Liever het GoodFellas-logo? Dat vind je bij de <a href="/merch.html">teamkleding</a>.`
   : `You probably lap most of these tracks every week in iRacing, ACC or Le Mans Ultimate. Hang the circuit where you set your best time above your rig, with your name and lap time under it. Rather wear the GoodFellas logo? See our <a href="/en/merch.html">team merch</a>.`}</p>
 ${faqHtml(X, faq)}
-<p class="pr-legal">${X.soldBy} <a href="https://simracingmatch.com/prints/terms/" rel="noopener">${nl ? 'Verkoopvoorwaarden' : 'Shop terms'}</a>.</p>
-</section>`,
+<p class="pr-legal">${X.soldBy}</p>
+</section>${legalRow(lang, 'gf')}`,
   };
 }
 
@@ -262,7 +265,7 @@ ${usp(X, c.from, c.fromWord)}</header>
 <h2 id="circuits">${nl ? 'Kies je circuit' : 'Choose your circuit'}</h2>
 <div class="pr-grid">${TRACKS.map(card).join('')}</div>
 <section class="article pr-about"><h2>${nl ? `Over onze ${c.name.toLowerCase()}` : `About our ${c.name.toLowerCase()}`}</h2><p>${c.intro}</p>
-${faqHtml(X, faq)}<p><a class="btn btn--ghost" href="${X.base}">${nl ? 'Terug naar de shop' : 'Back to the shop'}</a></p></section>`,
+${faqHtml(X, faq)}<p><a class="btn btn--ghost" href="${X.base}">${nl ? 'Terug naar de shop' : 'Back to the shop'}</a></p></section>${legalRow(lang, 'gf')}`,
   };
 }
 
@@ -285,7 +288,7 @@ function trackPage(lang, t) {
     [nl ? `Wat staat er op de ${t.title}-poster?` : `What does the ${t.title} poster show?`, nl
       ? `De lijn van het circuit van ${t.title}${km ? ` (${km})` : ''}, getekend uit echte baancoördinaten, met een stip op start/finish. Daaronder ${esc(t.title.toUpperCase())}, de coördinaten en de lengte${t.opened ? `, en het jaar waarin de baan openging (${t.opened})` : ''}.`
       : `The outline of the ${t.title} circuit${km ? ` (${km})` : ''}, drawn from real track coordinates, with the start/finish marked by a dot. Under it: ${esc(t.title.toUpperCase())}, the coordinates and the lap length${t.opened ? `, and the year the circuit opened (${t.opened})` : ''}.`],
-    ...X.faq.slice(0, 2), X.faq[4], X.faq[5],
+    ...X.faq.slice(0, 2), X.faq[4], X.faq[5], X.faq[7],
   ];
   const svg = toSVG(t, { size: '50x70', style: 'night' });
   const data = JSON.stringify({ id: t.id, title: t.title, country: t.country, opened: t.opened, length_m: t.length_m, lat: t.lat, lon: t.lon, w: t.w, h: t.h, pts: t.pts }).replace(/</g, '\\u003c');
@@ -333,11 +336,13 @@ function trackPage(lang, t) {
 <label>${nl ? 'Land' : 'Country'}<select name="country" autocomplete="country" required>${countries}</select></label>
 <label id="pr-state" hidden>${nl ? 'Staat / provincie' : 'State / province'}<input name="state" autocomplete="address-level1"></label>
 </div></fieldset>
-<p class="pr-legal">${nl ? `Je betaalt veilig via Mollie. Met je bestelling ga je akkoord met de <a href="https://simracingmatch.com/prints/terms/" rel="noopener">verkoopvoorwaarden</a>. Gepersonaliseerde producten worden voor jou gemaakt en kunnen niet retour.` : `You pay securely via Mollie. By ordering you agree to the <a href="https://simracingmatch.com/prints/terms/" rel="noopener">shop terms</a>. Personalised items are made for you and cannot be returned.`}</p>
+<p class="pr-legal">${nl ? `Je betaalt veilig via Mollie. Met je bestelling ga je akkoord met de <a href="${TERMS_URL.nl}" rel="noopener">verkoopvoorwaarden</a>. Je kunt je bestelling tot 14 dagen na ontvangst terugsturen, behalve als je naam, rondetijd of startnummer erop staat.` : `You pay securely via Mollie. By ordering you agree to the <a href="${TERMS_URL.en}" rel="noopener">shop terms</a>. You can return your order within 14 days after delivery, unless it carries your name, lap time or car number.`}</p>
+<p class="pr-sum" id="pr-sum" aria-live="polite"></p>
 </div>
 <p class="pr-err" id="pr-err" role="alert" hidden></p>
 ${OPEN ? `<button class="btn btn--primary pr-go" id="pr-go" type="submit">${nl ? 'Verder naar verzending' : 'Continue to shipping'}</button>` : `<p class="pr-soon"><strong>${nl ? 'Bestellen kan over een paar dagen.' : 'Orders open in a few days.'}</strong> ${nl ? 'Ontwerp hem nu alvast; afrekenen volgt snel.' : 'Design yours now; checkout follows shortly.'}</p>`}
 <ul class="pr-trust">${(nl ? ['Dicht bij huis gedrukt, binnen ongeveer een week bezorgd', 'Betaal met iDEAL, Bancontact, creditcard, Apple Pay of PayPal', 'Beschadigd aangekomen? We sturen gratis een nieuwe'] : ['Printed near you, delivered in about a week', 'Pay with iDEAL, card, Apple Pay, PayPal and more', 'Damaged on arrival? We replace it for free']).map((x) => `<li>${x}</li>`).join('')}</ul>
+${guaranteeBlock(lang, existsSync(join(SRM, `src/assets/img/prints/legal-guarantee-${lang}.svg`)) ? NOTICE.gf[lang] : '')}${safetyBlock(lang, `${esc(t.title)} circuit print (gf-shop-${t.id})`)}
 <script type="application/json" id="pr-data">${data}</script>
 </form></div>
 <section class="article pr-about">
@@ -352,7 +357,7 @@ ${faqHtml(X, faq)}
 <div class="pr-grid pr-grid-4">${others.map((x) => thumb(X, x)).join('')}</div>
 <p><a class="btn btn--ghost" href="${X.base}">${nl ? `Alle ${TRACKS.length} circuits` : `All ${TRACKS.length} circuits`}</a></p>
 ${upd(X)}
-</section>`,
+</section>${legalRow(lang, 'gf')}`,
   };
 }
 
@@ -365,15 +370,26 @@ function thanks(lang) {
     body: `<div class="article"><h1>${nl ? 'Bedankt voor je bestelling' : 'Thank you for your order'}</h1>
 <p class="lede" id="pr-status" data-api="${API}">${nl ? 'We controleren je betaling…' : 'Checking your payment…'}</p>
 <p>${nl ? 'Je bestelling wordt dicht bij je adres gedrukt en gaat meestal binnen 2 tot 4 werkdagen op weg. Je krijgt een track-and-trace zodra het pakket onderweg is.' : 'Your order is printed near you and usually ships within 2 to 4 working days. You get a tracking link as soon as it ships.'}</p>
+<p>${nl ? 'Je krijgt een mail met je bestelling en onze voorwaarden. Bewaar die: er staat ook in hoe je iets terugstuurt.' : 'You get an email with your order and our terms. Keep it: it also tells you how to return your order.'}</p>
 <p>${nl ? 'Vragen? Mail naar' : 'Questions? Email'} <a href="mailto:info@simracingmatch.com">info@simracingmatch.com</a> ${nl ? 'en zet je bestelnummer erbij.' : 'with your order number.'}</p>
-<p><a class="btn btn--primary" href="https://discord.gg/EbQUWEPvkb" rel="noopener">${nl ? 'Naar de Discord' : 'Join the Discord'}</a> <a class="btn btn--ghost" href="${X.base}">${nl ? 'Terug naar de shop' : 'Back to the shop'}</a></p></div>`,
+<p><a class="btn btn--primary" href="https://discord.gg/EbQUWEPvkb" rel="noopener">${nl ? 'Naar de Discord' : 'Join the Discord'}</a> <a class="btn btn--ghost" href="${X.base}">${nl ? 'Terug naar de shop' : 'Back to the shop'}</a></p>${legalRow(lang, 'gf')}</div>`,
+  };
+}
+
+// Withdrawal function (art. 6:230oa BW): form → "Herroeping bevestigen" → confirmation by email from the srm-prints worker.
+function withdraw(lang) {
+  const X = L[lang], nl = lang === 'nl', P = { nl: '/shop/herroepen.html', en: '/en/shop/withdraw.html' };
+  return {
+    path: P[lang], alt: P[other(lang)], crumb: nl ? 'Herroepen' : 'Withdraw', parents: [[X.base, 'Shop']], noindex: true, script: true,
+    ...withdrawMeta(lang), title: `${withdrawMeta(lang).title} | GoodFellas shop`,
+    body: `<div class="article">${withdrawForm(lang, 'gf', API, 'btn btn--primary')}<p><a href="${TERMS_URL[lang]}#s1" rel="noopener">${nl ? 'Retouradres en alle voorwaarden' : 'Return address and all terms'}</a></p></div>`,
   };
 }
 
 // ---------- write ----------
 const pages = [];
 for (const lang of ['nl', 'en']) {
-  pages.push([lang, hub(lang)], ...L[lang].cats.map((c, i) => [lang, catPage(lang, c, i)]), ...TRACKS.map((t) => [lang, trackPage(lang, t)]), [lang, thanks(lang)]);
+  pages.push([lang, hub(lang)], ...L[lang].cats.map((c, i) => [lang, catPage(lang, c, i)]), ...TRACKS.map((t) => [lang, trackPage(lang, t)]), [lang, thanks(lang)], [lang, withdraw(lang)]);
 }
 for (const [lang, p] of pages) {
   const f = join(GF, p.path.endsWith('/') ? p.path + 'index.html' : p.path);
@@ -394,7 +410,8 @@ copyFileSync(join(IMG, 'hero.webp'), join(GF, 'img/shop/hero.webp'));
 copyFileSync(join(SRM, 'src/assets/og/prints.png'), join(GF, 'img/shop/og-shop.png'));
 mkdirSync(join(GF, 'shop/fonts'), { recursive: true });
 for (const f of ['barlow-condensed-bold.woff2', 'barlow-condensed-medium.woff2', 'LICENSE-BarlowCondensed.txt']) copyFileSync(join(SRM, 'src/assets/fonts', f), join(GF, 'shop/fonts', f));
-copyFileSync(join(SRM, 'scripts/gf-shop/shop.css'), join(GF, 'shop/shop.css'));
+writeFileSync(join(GF, 'shop/shop.css'), readFileSync(join(SRM, 'scripts/gf-shop/shop.css'), 'utf8') + LEGAL_CSS + '\n');
+for (const l of ['nl', 'en']) if (existsSync(join(IMG, `legal-guarantee-${l}.svg`))) copyFileSync(join(IMG, `legal-guarantee-${l}.svg`), join(GF, `img/shop/legal-guarantee-${l}.svg`));
 execFileSync(join(SRM, 'worker/prints/node_modules/.bin/esbuild'), [join(SRM, 'scripts/gf-shop/client.js'), '--bundle', '--minify', '--format=esm', `--outfile=${join(GF, 'shop/shop.js')}`, '--log-level=warning']);
 
 // Sitemap: indexable shop pages with NL/EN alternates.
