@@ -178,8 +178,8 @@ test('Asetek B: geen sponsored link in h1-h6, FAQ of schema; per H2 max. 1 op de
 const zonderCrop = (s) => s.replace(/<\/a>, cropped<\/li>/g, '</a></li>');
 const zonderCredit = (s) => s.replace(/ <span class="credit">[\s\S]*?<\/span><\/figcaption>/g, '</figcaption>');
 // Dave 1-12-2026: CC-foto's vervangen door fabrikantfoto's en 'Photo credits' weg; foto's zelf vallen buiten deze B-vergelijking.
-const zonderFoto = (s) => s.replace(/<figure class="post-fig[\s\S]*?<\/figure>/g, '‹fig›').replace(/<h2 class="src-h">Photo credits<\/h2><ul class="credits">[\s\S]*?<\/ul>/g, '');
-const FOTO = /[\\/]img[\\/](blog|rig|home)[\\/]|[\\/]js[\\/]home\.js$|[\\/]og[\\/]home\.png$/; // rig: productfoto's rig-configurator 6-12; home: nieuw ontwerp 27-12
+const zonderFoto = (s) => s.replace(/<!--a-->[\s\S]*?<!--\/a-->/g, '').replace(/<figure class="post-fig[\s\S]*?<\/figure>/g, '‹fig›').replace(/<h2 class="src-h">Photo credits<\/h2><ul class="credits">[\s\S]*?<\/ul>/g, '');
+const FOTO = /[\\/]img[\\/](blog|rig|home|kop)[\\/]|[\\/]js[\\/]home\.js$|[\\/]og[\\/]home\.png$/; // rig: productfoto's rig-configurator 6-12; home: nieuw ontwerp 27-12; kop: aankleding 28-12
 // Partners eerst (Dave 2-12): drie pagina's met bodywijziging overslaan; overal de nieuwe CSS (.ptag/.stores) en de footerzin
 // terugzetten, en in de sitemap de lastmod van die drie pagina's gelijk aan de basis.
 // XXL SEO/AEO-ronde 17-12-2026: robots.txt (AI-crawlers), nieuw llms.txt, FAQPage-schema in blogposts met zichtbare FAQ (alleen <head>).
