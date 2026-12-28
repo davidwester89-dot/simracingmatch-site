@@ -7,15 +7,17 @@
 //                                                   or GoodFellas merch { product: 'gf-tee'|'gf-crew', size, address{...}, email } / { product: 'gf-case', model, ... }
 // POST /mollie/webhook                              id=tr_xxx
 // GET  /order/<id>                                  { status } for the thank-you page (no personal data)
-// cron (every 15 min)                               retries paid orders that did not reach Gelato yet
+// POST /withdraw                                    { site, lang, name, order, email }: withdrawal from a contract, stored + confirmed by email
+// cron (every 15 min)                               retries paid orders that did not reach Gelato yet and emails that were not sent yet
 //
 // Secrets: MOLLIE_KEY, GELATO_KEY. Vars: GELATO_UIDS (JSON size or size:frame → productUid), GELATO_MODE ('order' | 'draft').
-// Binding: DB (D1 klikteller, table srm_print_order).
+// Bindings: DB (D1 klikteller, tables srm_print_order + srm_print_withdrawal), MAIL (service binding to the worker mailsync, see mailsync-shop.js).
 import * as PDFLib from 'pdf-lib';
 import fontkit from '@pdf-lib/fontkit';
 import TRACKS from '../../../src/data/tracks.json';
 import { STYLES, SIZES, FRAMES, FORMATS, PRODUCTS, CASE_MODELS, priceFor, COUNTRIES, NEEDS_STATE, toPDF } from '../../../src/lib/poster.js';
 import { GF, MERCH, MERCH_SIZES, MERCH_FILES, DRINK_UIDS } from './merch.js';
+import { orderMail, withdrawMail, ownNotice, send, TERMS_VERSION } from './mail.js';
 import BOLD from '../fonts/BarlowCondensed-Bold.ttf';
 import MEDIUM from '../fonts/BarlowCondensed-Medium.ttf';
 
@@ -84,9 +86,9 @@ async function checkout(req, env, origin) {
   const p = personal(b);
   const id = newId();
   const eur = priceFor(size, frame, product);
-  await env.DB.prepare(`INSERT INTO srm_print_order (id, created, status, track, style, size, frame, driver, laptime, car, eur, address, email, product, model)
-    VALUES (?1, ?2, 'open', ?3, ?4, ?5, ?12, ?6, ?7, ?8, ?9, ?10, ?11, ?13, ?14)`)
-    .bind(id, new Date().toISOString(), track.id, style, size, p.driver, p.laptime, p.car, eur, JSON.stringify(addr), addr.email, frame, product, model).run();
+  await env.DB.prepare(`INSERT INTO srm_print_order (id, created, status, track, style, size, frame, driver, laptime, car, eur, address, email, product, model, site, lang, terms)
+    VALUES (?1, ?2, 'open', ?3, ?4, ?5, ?12, ?6, ?7, ?8, ?9, ?10, ?11, ?13, ?14, ?15, ?16, ?17)`)
+    .bind(id, new Date().toISOString(), track.id, style, size, p.driver, p.laptime, p.car, eur, JSON.stringify(addr), addr.email, frame, product, model, b.site === 'gf' ? 'gf' : 'srm', b.site === 'gf' && b.lang !== 'en' ? 'nl' : 'en', TERMS_VERSION).run();
   return pay(env, req, origin, id, eur, addr.email, `SimracingMatch ${product === 'poster' ? 'print' : P.label.toLowerCase()} ${track.title}${SIZES[size] ? ' ' + SIZES[size].label : ''}${frame !== 'none' ? ', ' + FRAMES[frame].label.toLowerCase() : ''}${model ? ', ' + CASE_MODELS[model] : ''} #${id}`,
     ...backUrls(b, id, track.id));
 }
@@ -109,9 +111,9 @@ async function merchCheckout(req, env, origin, b) {
   if (missing.length) return json({ error: 'missing', fields: missing }, 422, origin);
   const id = newId();
   const eur = MERCH[product].eur;
-  await env.DB.prepare(`INSERT INTO srm_print_order (id, created, status, track, style, size, frame, eur, address, email, product, model)
-    VALUES (?1, ?2, 'open', 'goodfellas', 'black', ?3, 'none', ?4, ?5, ?6, ?7, ?8)`)
-    .bind(id, new Date().toISOString(), size, eur, JSON.stringify(addr), addr.email, product, model).run();
+  await env.DB.prepare(`INSERT INTO srm_print_order (id, created, status, track, style, size, frame, eur, address, email, product, model, site, lang, terms)
+    VALUES (?1, ?2, 'open', 'goodfellas', 'black', ?3, 'none', ?4, ?5, ?6, ?7, ?8, 'gf', ?9, ?10)`)
+    .bind(id, new Date().toISOString(), size, eur, JSON.stringify(addr), addr.email, product, model, b.lang === 'en' ? 'en' : 'nl', TERMS_VERSION).run();
   return pay(env, req, origin, id, eur, addr.email, `${MERCH[product].label}${phone ? ' ' + CASE_MODELS[model] : one ? '' : ' ' + size} #${id}`, b.lang === 'en' ? `${GF}/en/merch-thank-you.html?order=${id}` : `${GF}/merch-bedankt.html?order=${id}`, b.lang === 'en' ? `${GF}/en/merch.html` : `${GF}/merch.html`);
 }
 
@@ -188,7 +190,49 @@ async function fulfil(env, id, self) {
   }
 }
 
-async function webhook(req, env) {
+// Emails: claim first (webhook and cron can run at the same time), give the claim back when sending fails. At most 40 tries (about 10 hours).
+const titleOf = (o) => (BY_ID[o.track] ? BY_ID[o.track].title : '');
+async function mailOnce(env, table, x, mails) {
+  const slot = await env.DB.prepare(`UPDATE ${table} SET mailed = ?2, mail_tries = COALESCE(mail_tries, 0) + 1 WHERE id = ?1 AND mailed IS NULL`).bind(x.id, new Date().toISOString()).run();
+  if (!slot.meta.changes) return;
+  try { await send(env, mails[0]); } catch (e) {
+    console.error(e);
+    await env.DB.prepare(`UPDATE ${table} SET mailed = NULL WHERE id = ?1`).bind(x.id).run();
+    return;
+  }
+  try { await send(env, mails[1]); } catch (e) { console.error(e); } // our own notice; the customer already has the email
+}
+async function mailOrder(env, id) {
+  const o = await env.DB.prepare(`SELECT * FROM srm_print_order WHERE id = ?1 AND paid IS NOT NULL AND mailed IS NULL`).bind(id).first();
+  if (o) await mailOnce(env, 'srm_print_order', o, [orderMail(o, titleOf(o)), ownNotice('sale', o, titleOf(o))]);
+}
+async function mailWithdrawal(env, id) {
+  const x = await env.DB.prepare(`SELECT * FROM srm_print_withdrawal WHERE id = ?1 AND mailed IS NULL`).bind(id).first();
+  if (x) await mailOnce(env, 'srm_print_withdrawal', x, [withdrawMail(x), ownNotice('withdrawal', x)]);
+}
+
+// Withdrawal function. We never check the order here: every notice counts, and the answer must not reveal whether an order exists.
+async function withdraw(req, env, origin, ctx) {
+  let b;
+  try { b = await req.json(); } catch { return json({ error: 'bad_json' }, 400, origin); }
+  const name = str(b.name, 80), order = str(b.order, 100), email = str(b.email, 120).toLowerCase(), now = new Date().toISOString();
+  if (b.website) return json({ at: now }, 200, origin); // honeypot
+  const fields = [!name && 'name', !order && 'order', !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) && 'email'].filter(Boolean);
+  if (fields.length) return json({ error: 'missing', fields }, 422, origin);
+  // The same notice again within a day: answer with the first one. That also stops the form from being used to flood an inbox.
+  const day = new Date(Date.now() - 864e5).toISOString();
+  const same = await env.DB.prepare(`SELECT created FROM srm_print_withdrawal WHERE email = ?1 AND order_ref = ?2 AND created > ?3`).bind(email, order, day).first();
+  if (same) return json({ at: same.created }, 200, origin);
+  const n = await env.DB.prepare(`SELECT COUNT(*) AS n FROM srm_print_withdrawal WHERE email = ?1 AND created > ?2`).bind(email, day).first();
+  if (n && n.n >= 5) return json({ error: 'limit' }, 429, origin);
+  const id = newId();
+  await env.DB.prepare(`INSERT INTO srm_print_withdrawal (id, created, site, lang, name, order_ref, email) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)`)
+    .bind(id, now, b.site === 'gf' ? 'gf' : 'srm', b.lang === 'nl' ? 'nl' : 'en', name, order, email).run();
+  ctx.waitUntil(mailWithdrawal(env, id).catch((e) => console.error(e))); // the cron tries again
+  return json({ at: now }, 200, origin);
+}
+
+async function webhook(req, env, ctx) {
   const form = await req.formData().catch(() => null);
   const pid = form && String(form.get('id') || '');
   if (!/^tr_[A-Za-z0-9]+$/.test(pid)) return new Response('ok');
@@ -199,6 +243,7 @@ async function webhook(req, env) {
   if (p.status === 'paid' && Number(p.amount.value) === Number(o.eur)) {
     await env.DB.prepare(`UPDATE srm_print_order SET status = 'paid', paid = ?2 WHERE id = ?1 AND status = 'open'`).bind(id, p.paidAt || new Date().toISOString()).run();
     await fulfil(env, id, new URL(req.url).origin);
+    ctx.waitUntil(mailOrder(env, id).catch((e) => console.error(e))); // the cron tries again
   } else if (['canceled', 'expired', 'failed'].includes(p.status)) {
     await env.DB.prepare(`UPDATE srm_print_order SET status = ?2 WHERE id = ?1 AND status = 'open'`).bind(id, p.status).run();
   }
@@ -206,7 +251,7 @@ async function webhook(req, env) {
 }
 
 export default {
-  async fetch(req, env) {
+  async fetch(req, env, ctx) {
     const url = new URL(req.url);
     const origin = ORIGINS.has(req.headers.get('origin')) ? req.headers.get('origin') : null;
     try {
@@ -218,7 +263,11 @@ export default {
         if (!origin) return json({ error: 'origin' }, 403);
         return await checkout(req, env, origin);
       }
-      if (req.method === 'POST' && url.pathname === '/mollie/webhook') return await webhook(req, env);
+      if (req.method === 'POST' && url.pathname === '/withdraw') {
+        if (!origin) return json({ error: 'origin' }, 403);
+        return await withdraw(req, env, origin, ctx);
+      }
+      if (req.method === 'POST' && url.pathname === '/mollie/webhook') return await webhook(req, env, ctx);
       // Setup helper: lists Gelato poster products (portrait) so GELATO_UIDS can be filled. Catalog data only, no secrets.
       if (req.method === 'GET' && url.pathname === '/gelato/posters') {
         if (!env.GELATO_KEY) return json({ error: 'no_key' }, 503);
@@ -297,5 +346,12 @@ export default {
   async scheduled(_ev, env) {
     const { results } = await env.DB.prepare(`SELECT id FROM srm_print_order WHERE status = 'paid' AND COALESCE(tries, 0) < 20 LIMIT 10`).all();
     for (const r of results) await fulfil(env, r.id, env.SELF_URL || 'https://srm-prints.matchteller.workers.dev');
+    // terms IS NOT NULL: only orders placed since the order email exists (28-12-2026).
+    const orders = await env.DB.prepare(`SELECT id FROM srm_print_order WHERE terms IS NOT NULL AND paid IS NOT NULL AND mailed IS NULL AND COALESCE(mail_tries, 0) < 40 LIMIT 10`).all();
+    for (const r of orders.results) await mailOrder(env, r.id);
+    const back = await env.DB.prepare(`SELECT id FROM srm_print_withdrawal WHERE mailed IS NULL AND COALESCE(mail_tries, 0) < 40 LIMIT 10`).all();
+    for (const r of back.results) await mailWithdrawal(env, r.id);
+    // Privacy policy: orders that were never paid go within 3 months.
+    await env.DB.prepare(`DELETE FROM srm_print_order WHERE status IN ('open', 'canceled', 'expired', 'failed') AND paid IS NULL AND created < ?1`).bind(new Date(Date.now() - 80 * 864e5).toISOString()).run();
   },
 };

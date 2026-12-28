@@ -1,11 +1,12 @@
 // Track prints shop (/prints/): circuit posters printed on demand by Gelato and shipped by them.
 // Checkout runs on the srm-prints worker (worker/prints): Mollie payment → Gelato order, no manual step.
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { SITE, esc, ORG, fmtDate } from './layout.mjs';
 import { STYLES, SIZES, FRAMES, FRAMED_EUR, PRODUCTS, CASE_MODELS, COUNTRIES, NEEDS_STATE, toSVG } from './lib/poster.js';
 import { NOTES } from './data/track-notes.mjs';
+import { TERMS_DATE, TERMS_PDF, termsArticle, withdrawForm, withdrawMeta, guaranteeBlock, safetyBlock, legalRow, LEGAL_CSS, NOTICE } from './shop-terms.mjs';
 
-export const PRINTS_DATE = '2026-12-23';
+export const PRINTS_DATE = '2026-12-28';
 export const PRINTS_API = 'https://srm-prints.matchteller.workers.dev';
 // false until the srm-prints worker has its Mollie and Gelato keys: the page shows the preview, but no checkout.
 export const SHOP_OPEN = true;
@@ -49,12 +50,15 @@ const SHIP_FAQ = [
   ['Can I order it framed?', `Yes. Choose a black, white or oak wooden frame with a shatterproof plexiglass front and it arrives ready to hang: ${Object.entries(FRAMED_EUR).map(([k, v]) => `${SIZES[k].label} ${eur(v)}`).join(', ')}, including shipping. Without a frame you get the print only, in a standard frame size.`],
   ['Is the design also on a mug, bottle, tote bag or phone case?', `Yes. Every circuit is also available as a <a href="/prints/mugs/">mug</a> (${'€'}${PRODUCTS.mug.eur}), an insulated <a href="/prints/water-bottles/">water bottle</a> (${'€'}${PRODUCTS.bottle.eur}), a black cotton <a href="/prints/tote-bags/">tote bag</a> (${'€'}${PRODUCTS.tote.eur}) and a tough <a href="/prints/phone-cases/">phone case</a> for ${Object.keys(CASE_MODELS).length} iPhone and Galaxy models (${'€'}${PRODUCTS.case.eur}). All include shipping and can carry your name and lap time.`],
   ['Can I add my name and lap time?', 'Yes, for free. Add your driver name, your personal best lap time and your car number, and they are printed under the circuit name. Personalised posters are made just for you, so they cannot be returned unless they arrive damaged.'],
-  ['What if my poster arrives damaged?', `Email <a href="mailto:${SITE.email}">${SITE.email}</a> with a photo within 14 days and we send a new one at no cost.`],
+  ['Can I return my order?', `Yes, if it does not carry your name, lap time or car number. You have 14 days after delivery to <a href="/prints/withdraw/">withdraw from your order</a>. You pay the return shipping and we refund the full price.`],
+  ['What if my poster arrives damaged?', `Email <a href="mailto:${SITE.email}">${SITE.email}</a> with a photo and we send a new one at no cost, or refund you if you prefer. Your legal guarantee lasts at least 2 years. See our <a href="/prints/terms/">shop terms</a>.`],
 ];
 const faqSchema = (faq) => ({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a.replace(/<[^>]+>/g, '') } })) });
 const faqHtml = (faq) => `<h2>Questions</h2>${faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${a}</p></details>`).join('')}`;
 
-const FONT_CSS = `<style>@font-face{font-family:'Barlow Condensed';font-weight:700;font-display:swap;src:url(/fonts/barlow-condensed-bold.woff2) format('woff2')}@font-face{font-family:'Barlow Condensed';font-weight:500;font-display:swap;src:url(/fonts/barlow-condensed-medium.woff2) format('woff2')}</style>`;
+const FONT_CSS = `<style>@font-face{font-family:'Barlow Condensed';font-weight:700;font-display:swap;src:url(/fonts/barlow-condensed-bold.woff2) format('woff2')}@font-face{font-family:'Barlow Condensed';font-weight:500;font-display:swap;src:url(/fonts/barlow-condensed-medium.woff2) format('woff2')}${LEGAL_CSS}</style>`;
+const LEGAL = legalRow('en', 'srm');
+const EU_NOTICE = existsSync(new URL('./assets' + NOTICE.srm.en, import.meta.url)) ? NOTICE.srm.en : '';
 
 // ---------- hub ----------
 export const printsHub = () => {
@@ -84,7 +88,7 @@ export const printsHub = () => {
 <p>Every circuit comes in four styles: <strong>Night</strong> (white line on near-black), <strong>Paper</strong> (black on warm white), <strong>Kerb</strong> (red-and-white kerb line) and <strong>Racing Green</strong> (cream on deep green). Sizes are ${Object.values(SIZES).map((s) => `${s.label} (${eur(s.eur)})`).join(', ')}, all including shipping. Every size is also available ready to hang in a black, white or oak frame, from ${eur(FRAMED_EUR['30x40'])}.</p>
 <h2>Made for sim racers</h2>
 <p>Most of these tracks are the ones you lap every week in your sim. Put the circuit where you set your best time above your rig, with your driver name and lap time printed under it. It also makes an easy gift: see our <a href="/blog/gifts-for-sim-racers/">gift guide for sim racers</a>. Not sure which circuit, style or size to pick? Read our <a href="/blog/race-track-posters/">guide to race track posters</a>.</p>
-${faqHtml(faq)}${UPD}`,
+${faqHtml(faq)}${UPD}${LEGAL}`,
   };
 };
 
@@ -109,7 +113,7 @@ const productPage = (t, i) => {
   const others = TRACKS.filter((x) => x.id !== t.id && (x.country === t.country)).concat(TRACKS.filter((x) => x.id !== t.id && x.country !== t.country)).slice(0, 4);
   const faq = [
     [`What does the ${t.title} poster show?`, `The outline of the ${t.title} circuit (${km(t)}), drawn from real track coordinates, with the start/finish marked by a dot. Under it: ${esc(t.title.toUpperCase())}, the coordinates and the lap length${t.opened ? `, and the year the circuit opened (${t.opened})` : ''}.`],
-    ...SHIP_FAQ.slice(0, 5),
+    ...SHIP_FAQ.slice(0, 5), SHIP_FAQ[6],
   ];
   const svg = toSVG(t, { size: '50x70', style: 'night' });
   const data = JSON.stringify({ id: t.id, title: t.title, country: t.country, opened: t.opened, length_m: t.length_m, lat: t.lat, lon: t.lon, w: t.w, h: t.h, pts: t.pts }).replace(/</g, '\\u003c');
@@ -152,11 +156,13 @@ const productPage = (t, i) => {
 <label>Country<select name="country" autocomplete="country" required>${countryOpts()}</select></label>
 <label id="pr-state" hidden>State / province<input name="state" autocomplete="address-level1"></label>
 </div></fieldset>
-<p class="pr-legal muted">By ordering you agree to our <a href="/prints/terms/">shop terms</a>. Personalised posters are made for you and cannot be returned.</p>
+<p class="pr-legal muted">By ordering you agree to our <a href="/prints/terms/">shop terms</a>. You can return your order within 14 days after delivery, unless it carries your name, lap time or car number.</p>
+<p class="pr-sum" id="pr-sum" aria-live="polite"></p>
 </div>
 <p class="pr-err" id="pr-err" role="alert" hidden></p>
 ${SHOP_OPEN ? '<button class="btn lg pr-go" id="pr-go" type="submit" data-cta="prints_buy">Continue to shipping</button>' : '<p class="pr-soon"><strong>Orders open in a few days.</strong> Design your poster now; checkout follows shortly.</p>'}
 <ul class="pr-trust"><li>Printed near you, shipped in about a week</li><li>Pay with iDEAL, card, Apple Pay, PayPal and more</li><li>Damaged on arrival? We replace it for free</li></ul>
+${guaranteeBlock('en', EU_NOTICE)}${safetyBlock('en', `${esc(t.title)} circuit print (srm-print-${t.id})`)}
 <script type="application/json" id="pr-data">${data}</script>
 </form></div>
 <section class="prose pr-about">
@@ -169,7 +175,7 @@ ${faqHtml(faq)}
 <h2>More circuits</h2>
 <div class="pr-grid pr-grid-4">${others.map((x) => thumb(x)).join('')}</div>
 <p><a class="btn ghost" href="/prints/">All ${TRACKS.length} circuits</a></p>
-${UPD}</section>`,
+${UPD}</section>${LEGAL}`,
   };
 };
 
@@ -196,7 +202,7 @@ const catPage = (c) => {
 <h2 id="circuits">Choose your circuit</h2>
 <div class="pr-grid">${TRACKS.map(card).join('')}</div>
 <section class="prose pr-about"><h2>About our ${esc(c.name.toLowerCase())}</h2><p>${c.intro}</p>
-${faqHtml(faq)}<p><a class="btn ghost" href="/prints/">Back to the shop</a></p>${UPD}</section>`,
+${faqHtml(faq)}<p><a class="btn ghost" href="/prints/">Back to the shop</a></p>${UPD}</section>${LEGAL}`,
   };
 };
 
@@ -204,27 +210,32 @@ export const printsThanks = {
   path: '/prints/thank-you/', title: 'Thank you for your order | SimracingMatch', h1: 'Thank you', crumb: 'Thank you', parents: [['/prints/', 'Shop']], noindex: true, og: 'prints',
   description: 'Order status for your SimracingMatch print.',
   scripts: ['/js/prints-thanks.js'],
-  body: `<article class="prose pr-thanks" data-api="${PRINTS_API}"><h1>Thank you!</h1><p class="lead" id="pr-status">Checking your payment…</p>
+  body: `<style>${LEGAL_CSS}</style><article class="prose pr-thanks" data-api="${PRINTS_API}"><h1>Thank you!</h1><p class="lead" id="pr-status">Checking your payment…</p>
 <p>Your order is printed near you and usually ships within 2 to 4 working days. The print partner emails you a tracking link as soon as it ships.</p>
 <p>Questions? Email <a href="mailto:${SITE.email}">${SITE.email}</a> with your order number.</p>
-<p><a class="btn ghost" href="/prints/">Back to all circuits</a></p></article>`,
+<p>You get an email with your order and our shop terms. Keep it: it also tells you how to return your order.</p>
+<p><a class="btn ghost" href="/prints/">Back to all circuits</a></p>${LEGAL}</article>`,
 };
 
 export const printsTerms = {
-  path: '/prints/terms/', title: 'Shop terms for track prints | SimracingMatch', h1: 'Shop terms', crumb: 'Shop terms', parents: [['/prints/', 'Shop']], og: 'prints', lastmod: PRINTS_DATE,
-  description: 'Terms for ordering SimracingMatch track prints and GoodFellas merch: prices, delivery, withdrawal, damage and contact.',
-  body: `<article class="prose"><h1>Shop terms</h1>
-<p class="muted">Updated <time datetime="${PRINTS_DATE}">${fmtDate(PRINTS_DATE)}</time></p>
-<h2>Seller</h2><p>Track prints, mugs, water bottles, tote bags, phone cases and the GoodFellas Simracing team merch on goodfellassimracing.nl are sold by Matchcheck (sole proprietorship, trading as SimracingMatch), Spoorstraat 17, 1815 BG Alkmaar, the Netherlands. Chamber of Commerce (KvK) 42213411. Email <a href="mailto:${SITE.email}">${SITE.email}</a>.</p>
-<h2>Prices and payment</h2><p>All prices are in euros and include VAT and shipping. You pay in advance through Mollie (iDEAL, card, Apple Pay, PayPal and other methods). Your order is final once the payment succeeds.</p>
-<h2>Production and delivery</h2><p>Each item is printed to order by our print partner at a location close to the delivery address and shipped directly to you. Printing usually takes 2 to 4 working days; delivery time depends on the country. You receive a tracking link by email when it ships. We deliver to the countries listed in the checkout.</p>
-<h2>Right of withdrawal</h2><p>Items <strong>without</strong> personalisation, including mugs, water bottles, tote bags, phone cases and GoodFellas merch, can be returned within 14 days after delivery without giving a reason. Tell us by email within those 14 days and send the item back unworn and undamaged within 14 days after that; return shipping is at your own cost. We refund the purchase price within 14 days after we receive it.</p>
-<p>Items <strong>with</strong> a driver name, lap time or car number are made to your specification and are excluded from the right of withdrawal (EU Directive 2011/83/EU, article 16(c)).</p>
-<h2>Damage and print errors</h2><p>If your order arrives damaged or with a print error, email a photo within 14 days of delivery. We send a replacement at no cost, or refund you if you prefer.</p>
-<h2>Track data</h2><p>Track outlines are drawn from open geodata (© OpenStreetMap contributors, ODbL) and simplified for print. Circuit and place names are used only to describe the location shown. SimracingMatch is not affiliated with any circuit, series or team.</p>
-<h2>Privacy</h2><p>We use your name, address and email only to make and deliver your order; they are shared with the payment provider (Mollie) and the print partner (Gelato). See our <a href="/privacy/">privacy policy</a>.</p>
-<h2>Complaints</h2><p>Email <a href="mailto:${SITE.email}">${SITE.email}</a>. We reply within 3 working days. Dutch law applies; as a consumer you keep the protection of the law of your own country.</p></article>`,
+  path: '/prints/terms/', title: 'Shop terms | SimracingMatch', h1: 'Shop terms', crumb: 'Shop terms', parents: [['/prints/', 'Shop']], og: 'prints', lastmod: TERMS_DATE,
+  description: 'Terms for ordering in the SimracingMatch and GoodFellas shop: prices, delivery, right of withdrawal, legal guarantee, damage and contact.',
+  body: `<style>${LEGAL_CSS}</style><article class="prose">${termsArticle('en')}<p>Lees je liever Nederlands? <a href="/prints/terms/nl/" lang="nl" hreflang="nl">Verkoopvoorwaarden in het Nederlands</a>.</p>${LEGAL}</article>`,
 };
 
-export const printsPages = () => [printsHub(), ...CATS.map(catPage), ...TRACKS.map(productPage), printsThanks, printsTerms];
+// Dutch version for the Dutch GoodFellas shop. This site is English, so it stays out of the search index and the sitemap.
+export const printsTermsNl = {
+  path: '/prints/terms/nl/', title: 'Verkoopvoorwaarden | SimracingMatch', h1: 'Verkoopvoorwaarden', crumb: 'Nederlands', parents: [['/prints/', 'Shop'], ['/prints/terms/', 'Shop terms']], og: 'prints', noindex: true,
+  description: 'Verkoopvoorwaarden van de shop van SimracingMatch en GoodFellas: prijzen, levering, herroepingsrecht, wettelijke garantie en contact.',
+  body: `<style>${LEGAL_CSS}</style><article class="prose" lang="nl">${termsArticle('nl')}${legalRow('nl', 'srm')}</article>`,
+};
+
+// Withdrawal function (art. 6:230oa Dutch Civil Code): form → "Confirm withdrawal" → confirmation by email from the srm-prints worker.
+export const printsWithdraw = {
+  path: '/prints/withdraw/', ...withdrawMeta('en'), title: 'Withdraw from your contract | SimracingMatch', crumb: 'Withdraw', parents: [['/prints/', 'Shop']], og: 'prints', noindex: true,
+  scripts: ['/js/prints-withdraw.js'],
+  body: `<style>${LEGAL_CSS}</style><article class="prose">${withdrawForm('en', 'srm', PRINTS_API, 'btn lg')}<p><a href="/prints/terms/#s1">Return address and all terms</a></p></article>`,
+};
+
+export const printsPages = () => [printsHub(), ...CATS.map(catPage), ...TRACKS.map(productPage), printsThanks, printsTerms, printsTermsNl, printsWithdraw];
 export const PRINT_TRACKS = TRACKS;

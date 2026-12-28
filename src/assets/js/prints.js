@@ -1,5 +1,5 @@
 // Track print configurator: live SVG preview, price, then shipping address and checkout via the srm-prints worker.
-import { toSVG, mockSVG, MOCKS, FRAMES, PRODUCTS, priceFor, NEEDS_STATE } from './lib/poster.js';
+import { toSVG, mockSVG, MOCKS, FRAMES, PRODUCTS, SIZES, STYLES, CASE_MODELS, priceFor, NEEDS_STATE } from './lib/poster.js';
 
 const form = document.getElementById('pr-form');
 if (form) {
@@ -21,6 +21,9 @@ if (form) {
   const box = (id) => document.getElementById(id);
   const eur = (n) => '€' + n.toFixed(2);
   const h1 = form.querySelector('h1');
+  // Order summary right above the order button: product, options, personalisation and total price (art. 6:230v BW).
+  const summary = (o) => [`${track.title} ${PRODUCTS[o.product].label.toLowerCase()}`, o.product === 'poster' && SIZES[o.size].label, o.product !== 'tote' && STYLES[o.style].label, o.product === 'poster' && FRAMES[o.frame].label.toLowerCase(), CASE_MODELS[o.model],
+    [o.driver, o.laptime, o.car].filter(Boolean).length && `with "${[o.driver, o.laptime, o.car].filter(Boolean).join(', ')}" (cannot be returned)`].filter(Boolean).join(', ');
   // Category pages link here with ?product=mug or ?frame=black: preselect that choice.
   const qs = new URLSearchParams(location.search);
   const pick = (name, v) => { const el = v && form.querySelector(`input[name="${name}"][value="${CSS.escape(v)}"]`); if (el) el.checked = true; };
@@ -42,7 +45,8 @@ if (form) {
       box('pr-model').hidden = o.product !== 'case';
       price.textContent = eur(cost());
       form.querySelectorAll('.pr-sz[data-size]').forEach((l) => { l.querySelector('.pr-sz-p').textContent = eur(priceFor(l.dataset.size, o.frame)); });
-      if (go && !ship.hidden) go.textContent = `Pay ${eur(cost())}`;
+      if (box('pr-sum')) box('pr-sum').textContent = `Your order: ${summary(o)}. Total ${eur(cost())} including VAT and shipping.`;
+      if (go && !ship.hidden) go.textContent = `Order and pay ${eur(cost())}`;
     });
   };
   form.addEventListener('input', render);
@@ -60,7 +64,7 @@ if (form) {
     showErr('');
     if (ship.hidden) {
       ship.hidden = false;
-      go.textContent = `Pay ${eur(cost())}`;
+      go.textContent = `Order and pay ${eur(cost())}`;
       go.dataset.cta = 'prints_pay';
       form.elements.firstName.focus();
       return;
@@ -88,7 +92,7 @@ if (form) {
     } catch (ex) {
       showErr(ex.message || 'Something went wrong. Please try again.');
       go.disabled = false;
-      go.textContent = `Pay ${eur(cost())}`;
+      go.textContent = `Order and pay ${eur(cost())}`;
     }
   });
 }
