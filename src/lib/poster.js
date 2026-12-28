@@ -15,7 +15,7 @@ export const SIZES = {
   '70x100': { w: 700, h: 1000, label: '70 × 100 cm', in: '28 × 40 in', eur: 69 },
 };
 
-// Optional frame (Gelato classic wooden frame, 12 x 22 mm, pine, plexiglass; ships next to the poster, not mounted). 'oak' is only the stored key: the wood is pine in its natural colour. eur = full price incl. frame, VAT and shipping.
+// Optional frame (Gelato classic wooden frame, 12 x 22 mm, pine, plexiglass; since 28-12-2026 the mounted product, so the poster ships inside the frame). 'oak' is only the stored key: the wood is pine in its natural colour. eur = full price incl. frame, VAT and shipping.
 export const FRAMES = {
   none: { label: 'No frame' },
   black: { label: 'Black frame', color: '#141414' },

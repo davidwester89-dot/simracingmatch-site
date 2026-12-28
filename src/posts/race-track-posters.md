@@ -78,7 +78,7 @@ Measure the free wall space first. As a rule of thumb, a poster looks right when
 | 50 × 70 cm | 20 × 28 in | €49 | Above a wheel stand or a single-screen rig |
 | 70 × 100 cm | 28 × 40 in | €69 | Above a full cockpit or a triple-screen setup |
 
-All three are standard frame sizes, so an unframed print fits frames you can buy in most shops. Want a frame with it? Choose the black, white or natural wood frame with a plexiglass front when you order.
+All three are standard frame sizes, so an unframed print fits frames you can buy in most shops. Want it ready to hang? Choose the black, white or natural wood frame with a plexiglass front when you order.
 
 Still building the rig itself? Our [sim racing cockpit guide](/blog/sim-racing-cockpit-guide/) and the [rig configurator](/rig-configurator/) help you plan the space before you plan the wall.
 
@@ -126,7 +126,7 @@ Yes. The price you see includes VAT and shipping to all 33 countries we deliver 
 
 ### Can I order a race track poster with a frame?
 
-Yes. Choose a black, white or natural wood frame with a plexiglass front. Framed prices are €69, €129 and €189 for the three sizes, including shipping. Poster and frame arrive in one parcel and you put the poster in the frame yourself.
+Yes. Choose a black, white or natural wood frame with a plexiglass front. Framed prices are €69, €129 and €189 for the three sizes, including shipping. The poster arrives in the frame, ready to hang.
 
 ### Can I add my name and lap time?
 
