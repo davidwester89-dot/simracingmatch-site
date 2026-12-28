@@ -1,6 +1,7 @@
 import { tilTopknop, topknopHtml } from './src/topknop.mjs';
 import { nuchterDatum } from './src/nuchter-datums.mjs';
 import { vulAuteur, tilAuteur } from './src/auteurs.mjs';
+import { kleedAan } from './src/aankleding.mjs';
 import { mkdirSync, writeFileSync, cpSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { layout, SITE, BASE, PREVIEW } from './src/layout.mjs';
@@ -10,7 +11,7 @@ import { partnerNoten, NOOT_HTML, NOOT_KORT, PEERST_PADEN } from './src/lib/part
 const OUT = 'dist';
 
 rmSync(OUT, { recursive: true, force: true });
-const write = (p, s) => { mkdirSync(dirname(p), { recursive: true }); writeFileSync(p, vulAuteur(p, s)); };
+const write = (p, s) => { mkdirSync(dirname(p), { recursive: true }); writeFileSync(p, p.endsWith('.html') ? kleedAan(vulAuteur(p, s), p.slice(OUT.length).replace(/\\/g, '/').replace(/index\.html$/, ''), BASE) : vulAuteur(p, s)); };
 
 const pages = allPages().map(nuchterDatum).map(tilAuteur).map(tilTopknop);
 for (const p of pages) {
