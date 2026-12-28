@@ -15,7 +15,7 @@
 import * as PDFLib from 'pdf-lib';
 import fontkit from '@pdf-lib/fontkit';
 import TRACKS from '../../../src/data/tracks.json';
-import { STYLES, SIZES, FRAMES, FORMATS, PRODUCTS, CASE_MODELS, priceFor, COUNTRIES, NEEDS_STATE, toPDF } from '../../../src/lib/poster.js';
+import { STYLES, SIZES, FRAMES, FORMATS, PRODUCTS, CASE_MODELS, priceFor, COUNTRIES, NEEDS_STATE, onSale, toPDF } from '../../../src/lib/poster.js';
 import { GF, MERCH, MERCH_SIZES, MERCH_FILES, DRINK_UIDS } from './merch.js';
 import { orderMail, withdrawMail, ownNotice, send, TERMS_VERSION } from './mail.js';
 import BOLD from '../fonts/BarlowCondensed-Bold.ttf';
@@ -67,6 +67,7 @@ async function mollie(env, path, body, idem) {
 async function checkout(req, env, origin) {
   let b;
   try { b = await req.json(); } catch { return json({ error: 'bad_json' }, 400, origin); }
+  if (!onSale(b.product)) return json({ error: 'not_for_sale' }, 410, origin);
   if (MERCH[b.product]) return merchCheckout(req, env, origin, b);
   const track = BY_ID[str(b.track, 40)];
   const product = PRODUCTS[b.product] ? b.product : 'poster';

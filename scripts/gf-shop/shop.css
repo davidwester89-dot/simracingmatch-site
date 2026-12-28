@@ -19,6 +19,7 @@ body .gf-shop .article.pr-about{max-width:46rem;margin:2rem 0 0}
 .pr-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:16px 0 32px}
 @media(min-width:700px){.pr-grid{grid-template-columns:repeat(3,1fr)}}
 @media(min-width:1000px){.pr-grid{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:900px){.pr-cats:has(>:nth-child(5):last-child){grid-template-columns:repeat(5,1fr)}}
 .pr-card{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px;transition:border-color .15s,transform .15s}
 .pr-card:hover{border-color:var(--brand);transform:translateY(-2px);color:var(--ink)}
 .pr-card img{width:100%;height:auto;border-radius:4px;box-shadow:0 6px 18px rgba(0,0,0,.35)}

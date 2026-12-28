@@ -3,7 +3,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { TERMS, TERMS_PDF, TERMS_VERSION, WITHDRAW_URL, termsArticle } from '../src/shop-terms.mjs';
-import { printsPages } from '../src/prints.mjs';
+import { printsPages, CATS } from '../src/prints.mjs';
+import { PAUSED, onSale } from '../src/lib/poster.js';
 import { orderMail, withdrawMail, ownNotice, productLine } from '../worker/prints/src/mail.js';
 
 const order = { id: 'abcd2345', created: '2026-12-28T10:00:00Z', paid: '2026-12-28T10:01:00Z', track: 'zandvoort', style: 'night', size: '50x70', frame: 'black', product: 'poster', model: '', driver: '', laptime: '', car: '', eur: 129,
@@ -53,4 +54,17 @@ test('withdrawal email repeats the notice with date and time', () => {
 test('own notice has no recipient and merch gets a readable name', () => {
   assert.equal(ownNotice('sale', order, 'Zandvoort').aan, undefined);
   assert.equal(productLine({ product: 'gf-tee', size: 'L', lang: 'nl' }), 'GoodFellas oversized T-shirt, maat L');
+});
+
+test('a paused product is nowhere for sale: no option, no category card, no page in the search index', () => {
+  const words = { mug: /\bmugs?\b/i, bottle: /\bbottles?\b/i };
+  for (const k of PAUSED) {
+    for (const p of Object.values(pages)) {
+      assert.ok(!p.body.includes(`name="product" value="${k}"`), `${p.path} sells ${k}`);
+      if (!p.noindex && !p.path.startsWith('/prints/terms')) assert.doesNotMatch(`${p.title} ${p.description} ${p.body.replace(/<style>[\s\S]*?<\/style>/g, '')}`, words[k], p.path);
+    }
+  }
+  for (const c of CATS) assert.equal(!!pages[`/prints/${c.slug}/`].noindex, PAUSED.includes(c.tile), c.slug);
+  assert.equal(onSale('gf-mug'), onSale('mug'));
+  assert.ok(onSale('poster') && onSale('gf-tee') && onSale(undefined));
 });

@@ -4,6 +4,7 @@ import { BASES } from './wheelbases.mjs';
 import { PRESETS, presetTotal, byId } from './rigconfig.mjs';
 import { PRINT_TRACKS } from './prints.mjs';
 import { esc } from './layout.mjs';
+import { listSale } from './lib/poster.js';
 
 const eur = (n) => '€' + n.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
@@ -46,7 +47,7 @@ const LAPS = ['spa', 'suzuka', 'zandvoort', 'monza', 'silverstone'].map((id) => 
 const fit = (t) => { const S = Math.min(520 / t.w, 400 / t.h), ox = (560 - t.w * S) / 2, oy = (440 - t.h * S) / 2; return 'M' + t.pts.map(([x, y]) => `${Math.round(ox + x * S)},${Math.round(oy + y * S)}`).join(' L') + 'Z'; };
 const lapName = (t) => `${esc(t.title)} <span>${(t.length_m / 1000).toFixed(3)} km</span>`;
 export const SHOP_HTML = `<section class="sec full shop" aria-labelledby="h-shop">
-<div><h2 id="h-shop">Your circuit, on your wall</h2><p>${PRINT_TRACKS.length} circuits, drawn from real track data. On a poster, mug, bottle, tote bag or phone case, with your name and best lap printed for free.</p>
+<div><h2 id="h-shop">Your circuit, on your wall</h2><p>${PRINT_TRACKS.length} circuits, drawn from real track data. On a ${listSale({ poster: 'poster', mug: 'mug', bottle: 'bottle', tote: 'tote bag', case: 'phone case' }, 'or')}, with your name and best lap printed for free.</p>
 <p class="actions"><a class="btn lg" href="/prints/" data-cta="home_shop">Choose your circuit</a><a class="btn ghost" href="/prints/framed-posters/" data-cta="home_shop_framed">See framed posters</a></p></div>
 <div class="lap" id="lap"><svg viewBox="0 0 560 440" aria-hidden="true" focusable="false"><path class="lap-bg" d="${fit(LAPS[0])}"/><path class="lap-ln" d="${fit(LAPS[0])}"/><circle r="11" cx="${fit(LAPS[0]).match(/M(\d+),(\d+)/)[1]}" cy="${fit(LAPS[0]).match(/M(\d+),(\d+)/)[2]}"/></svg><p class="lap-name" id="lap-name">${lapName(LAPS[0])}</p>
 <script type="application/json" id="lap-data">${JSON.stringify(LAPS.map((t) => ({ n: t.title, k: (t.length_m / 1000).toFixed(3) + ' km', d: fit(t) })))}</script></div>

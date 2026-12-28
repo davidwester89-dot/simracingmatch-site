@@ -5,7 +5,7 @@ import { readFileSync, writeFileSync, mkdirSync, copyFileSync, existsSync } from
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
-import { toSVG, STYLES, SIZES, FRAMES, FRAMED_EUR, PRODUCTS, CASE_MODELS, COUNTRIES } from '../../src/lib/poster.js';
+import { toSVG, STYLES, SIZES, FRAMES, FRAMED_EUR, PRODUCTS, SALE_PRODUCTS, CASE_MODELS, COUNTRIES, onSale, listSale } from '../../src/lib/poster.js';
 import { NOTES } from '../../src/data/track-notes.mjs';
 import { TERMS_URL, NOTICE, LEGAL_CSS, guaranteeBlock, safetyBlock, legalRow, withdrawForm, withdrawMeta } from '../../src/shop-terms.mjs';
 
@@ -13,8 +13,8 @@ const SRM = fileURLToPath(new URL('../../', import.meta.url));
 const GF = process.argv[2] || join(SRM, '../goodfellas-site');
 const DATE = '2026-12-28'; // laatst bijgewerkt (28-12: voorwaarden, herroepen, garantie)
 const PUB = '2026-12-21';
-const CSS_V = '2026-12-28'; // bump when shop.css changes
-const JS_V = '2026-12-28b'; // bump when client.js or src/lib/poster.js changes
+const CSS_V = '2026-12-28b'; // bump when shop.css changes
+const JS_V = '2026-12-28c'; // bump when client.js or src/lib/poster.js changes
 const OPEN = true; // true zodra Mollie live staat (zelfde moment als SHOP_OPEN in src/prints.mjs)
 const API = 'https://srm-prints.matchteller.workers.dev';
 const DOM = 'https://www.goodfellassimracing.nl';
@@ -61,7 +61,7 @@ const L = {
       ['Zit de verzending in de prijs?', `Ja. De prijs die je ziet is wat je betaalt, inclusief btw en verzending naar de ${nCountries} landen waar we naartoe sturen.`],
       ['Op welk papier drukken jullie?', 'Dik mat posterpapier van ongeveer 200 gram, zonder glans. Er wordt gedrukt vanuit een vectorbestand, dus lijnen en tekst blijven haarscherp in elke maat.'],
       ['Kan ik hem ingelijst bestellen?', `Ja. Kies een zwarte, witte of blank houten lijst met plexiglas: ${Object.entries(FRAMED_EUR).map(([k, v]) => `${SIZES[k].label} € ${v}`).join(', ')}, inclusief verzending. De poster zit al in de lijst, dus je kunt hem meteen ophangen.`],
-      ['Staat het ontwerp ook op een mok, fles, tas of hoesje?', `Ja. Elk circuit is er ook als <a href="/shop/mokken.html">mok</a> (€ ${PRODUCTS.mug.eur}), geïsoleerde <a href="/shop/drinkflessen.html">drinkfles</a> (€ ${PRODUCTS.bottle.eur}), zwarte katoenen <a href="/shop/tassen.html">tas</a> (€ ${PRODUCTS.tote.eur}) en stevig <a href="/shop/telefoonhoesjes.html">telefoonhoesje</a> (€ ${PRODUCTS.case.eur}). Altijd inclusief verzending en met je naam en rondetijd als je wilt.`],
+      [`Staat het ontwerp ook op een ${listSale({ mug: 'mok', bottle: 'fles', tote: 'tas', case: 'hoesje' }, 'of')}?`, `Ja. Elk circuit is er ook als ${listSale({ mug: `<a href="/shop/mokken.html">mok</a> (€ ${PRODUCTS.mug.eur})`, bottle: `geïsoleerde <a href="/shop/drinkflessen.html">drinkfles</a> (€ ${PRODUCTS.bottle.eur})`, tote: `zwarte katoenen <a href="/shop/tassen.html">tas</a> (€ ${PRODUCTS.tote.eur})`, case: `stevig <a href="/shop/telefoonhoesjes.html">telefoonhoesje</a> (€ ${PRODUCTS.case.eur})` }, 'en')}. Altijd inclusief verzending en met je naam en rondetijd als je wilt.`],
       ['Kan ik mijn naam en rondetijd erop zetten?', 'Ja, gratis. Vul je naam, je snelste rondetijd en je startnummer in en ze worden onder de circuitnaam gedrukt. Een gepersonaliseerd product wordt speciaal voor jou gemaakt en kan daarom niet retour, tenzij het beschadigd aankomt.'],
       ['Wat als het beschadigd aankomt?', 'Mail een foto naar <a href="mailto:info@simracingmatch.com">info@simracingmatch.com</a> en we sturen kosteloos een nieuwe, of je krijgt je geld terug als je dat liever hebt. Je hebt minstens 2 jaar wettelijke garantie.'],
       ['Kan ik mijn bestelling terugsturen?', 'Ja, als je naam, rondetijd of startnummer er niet op staat. Je hebt na ontvangst 14 dagen om <a href="/shop/herroepen.html">je bestelling te herroepen</a>. Het terugsturen betaal je zelf, de hele prijs krijg je terug.'],
@@ -104,7 +104,7 @@ const L = {
       ['Is shipping included?', `Yes. The price you see is the price you pay, including VAT and shipping to the ${nCountries} countries we deliver to.`],
       ['What paper do you print on?', 'Thick matte poster paper (around 200 gsm) without glare. It is printed from a vector file, so lines and text stay razor sharp at every size.'],
       ['Can I order it framed?', `Yes. Choose a black, white or natural wood frame with a plexiglass front: ${Object.entries(FRAMED_EUR).map(([k, v]) => `${SIZES[k].label} €${v}`).join(', ')}, shipping included. The poster arrives in the frame, ready to hang.`],
-      ['Is the design also on a mug, bottle, tote bag or phone case?', `Yes. Every circuit is also available as a <a href="/en/shop/mugs.html">mug</a> (€${PRODUCTS.mug.eur}), an insulated <a href="/en/shop/water-bottles.html">water bottle</a> (€${PRODUCTS.bottle.eur}), a black cotton <a href="/en/shop/tote-bags.html">tote bag</a> (€${PRODUCTS.tote.eur}) and a tough <a href="/en/shop/phone-cases.html">phone case</a> (€${PRODUCTS.case.eur}). All include shipping and can carry your name and lap time.`],
+      [`Is the design also on a ${listSale({ mug: 'mug', bottle: 'bottle', tote: 'tote bag', case: 'phone case' }, 'or')}?`, `Yes. Every circuit is also available as ${listSale({ mug: `a <a href="/en/shop/mugs.html">mug</a> (€${PRODUCTS.mug.eur})`, bottle: `an insulated <a href="/en/shop/water-bottles.html">water bottle</a> (€${PRODUCTS.bottle.eur})`, tote: `a black cotton <a href="/en/shop/tote-bags.html">tote bag</a> (€${PRODUCTS.tote.eur})`, case: `a tough <a href="/en/shop/phone-cases.html">phone case</a> (€${PRODUCTS.case.eur})` }, 'and')}. All include shipping and can carry your name and lap time.`],
       ['Can I add my name and lap time?', 'Yes, for free. Add your driver name, best lap time and car number and they are printed under the circuit name. Personalised items are made just for you, so they cannot be returned unless they arrive damaged.'],
       ['What if it arrives damaged?', 'Email a photo to <a href="mailto:info@simracingmatch.com">info@simracingmatch.com</a> and we send a new one at no cost, or refund you if you prefer. Your legal guarantee lasts at least 2 years.'],
       ['Can I return my order?', 'Yes, if it does not carry your name, lap time or car number. You have 14 days after delivery to <a href="/en/shop/withdraw.html">withdraw from your order</a>. You pay the return shipping and we refund the full price.'],
@@ -203,9 +203,10 @@ ${p.body}
 const upd = (X) => `<p class="updated">${X.updated} <time datetime="${DATE}">${fmtDate(X, DATE)}</time></p>`;
 const country = (X, t) => X.region.of(t.cc.toUpperCase()) || t.country;
 const thumb = (X, t) => `<a class="pr-card" href="${X.track(t)}"><img src="/img/shop/${t.id}-night.webp" alt="${esc(t.title)} circuit poster" width="300" height="420" loading="lazy" decoding="async"><span class="pr-card-t">${esc(t.title)}</span><span class="pr-card-s">${esc(country(X, t))} · ${X.from} ${X.eur(FROM)}</span></a>`;
-const catNav = (X, cur) => `<nav class="pr-catnav" aria-label="${X.catsLabel}"><a href="${X.base}"${cur === '' ? ' aria-current="page"' : ''}>${X.all}</a>${X.cats.map((c) => `<a href="${c.path}"${cur === c.slug ? ' aria-current="page"' : ''}>${esc(c.name)}</a>`).join('')}<a href="${X.merch}">${X.team}</a></nav>`;
+const catNav = (X, cur) => `<nav class="pr-catnav" aria-label="${X.catsLabel}"><a href="${X.base}"${cur === '' ? ' aria-current="page"' : ''}>${X.all}</a>${X.cats.filter((c) => onSale(c.tile)).map((c) => `<a href="${c.path}"${cur === c.slug ? ' aria-current="page"' : ''}>${esc(c.name)}</a>`).join('')}<a href="${X.merch}">${X.team}</a></nav>`;
 const catCard = (X, c) => `<a class="pr-cat" href="${c.path}"><img src="/img/shop/tiles/${c.tile}-zandvoort.webp" alt="${esc(c.name)}" width="480" height="480" loading="lazy" decoding="async"><span class="pr-card-t">${esc(c.name)}</span><span class="pr-card-s">${c.fromWord ? X.from + ' ' : ''}${X.eur(c.from)}</span></a>`;
-const merchCard = (X) => `<a class="pr-cat" href="${X.merch}"><img src="/img/merch/tee-achter-400.webp" alt="GoodFellas T-shirt" width="480" height="480" loading="lazy" decoding="async"><span class="pr-card-t">${X.team}</span><span class="pr-card-s">${X === L.nl ? 'shirt, sweater, mok en meer' : 'shirt, sweater, mug and more'}</span></a>`;
+const merchCard = (X) => `<a class="pr-cat" href="${X.merch}"><img src="/img/merch/tee-achter-400.webp" alt="GoodFellas T-shirt" width="480" height="480" loading="lazy" decoding="async"><span class="pr-card-t">${X.team}</span><span class="pr-card-s">${X === L.nl ? `shirt, sweater, ${onSale('mug') ? 'mok en meer' : 'hoesje'}` : `shirt, sweater, ${onSale('mug') ? 'mug and more' : 'phone case'}`}</span></a>`;
+const saleGrid = (X) => `<div class="pr-grid pr-cats">${X.cats.filter((c) => onSale(c.tile)).map((c) => catCard(X, c)).join('')}${merchCard(X)}</div>`;
 const faqHtml = (X, faq) => `<div class="faq"><h2>${X.q}</h2>${faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${a}</p>`).join('')}</div>`;
 const faqLd = (faq) => ({ '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a.replace(/<[^>]+>/g, '') } })) });
 const usp = (X, from, fromWord) => `<p class="pr-usp"><span>${fromWord ? X.From + ' ' : ''}${X.eur(from)}</span><span>${X.ship}</span><span>${X.free}</span></p>`;
@@ -214,23 +215,23 @@ const usp = (X, from, fromWord) => `<p class="pr-usp"><span>${fromWord ? X.From 
 function hub(lang) {
   const X = L[lang], nl = lang === 'nl';
   const faq = [[nl ? 'Wat verkoopt de GoodFellas shop?' : 'What does the GoodFellas shop sell?', nl
-    ? `Posters, ingelijste posters, mokken, drinkflessen, tassen en telefoonhoesjes met ${TRACKS.length} bekende racecircuits, getekend uit echte baandata. Plus onze <a href="/merch.html">teamkleding</a> met het GoodFellas-logo.`
-    : `Posters, framed posters, mugs, water bottles, tote bags and phone cases with ${TRACKS.length} famous racing circuits, drawn from real track data. Plus our <a href="/en/merch.html">team merch</a> with the GoodFellas logo.`], ...X.faq];
+    ? `Posters, ${listSale({ framed: 'ingelijste posters', mug: 'mokken', bottle: 'drinkflessen', tote: 'tassen', case: 'telefoonhoesjes' }, 'en')} met ${TRACKS.length} bekende racecircuits, getekend uit echte baandata. Plus onze <a href="/merch.html">teamkleding</a> met het GoodFellas-logo.`
+    : `Posters, ${listSale({ framed: 'framed posters', mug: 'mugs', bottle: 'water bottles', tote: 'tote bags', case: 'phone cases' }, 'and')} with ${TRACKS.length} famous racing circuits, drawn from real track data. Plus our <a href="/en/merch.html">team merch</a> with the GoodFellas logo.`], ...X.faq];
   return {
     path: X.base, alt: L[other(lang)].base, crumb: 'Shop',
-    title: nl ? 'GoodFellas shop: circuitposters, mokken en meer' : 'GoodFellas shop: circuit posters, mugs and more',
-    description: nl ? `Posters, mokken, drinkflessen, tassen en hoesjes van ${TRACKS.length} racecircuits, met je naam en rondetijd. Verzending inbegrepen. Plus GoodFellas-teamkleding.`
-      : `Posters, mugs, water bottles, tote bags and phone cases of ${TRACKS.length} race tracks, with your name and lap time. Shipping included. Plus GoodFellas team merch.`,
+    title: nl ? `GoodFellas shop: circuitposters, ${onSale('mug') ? 'mokken' : 'hoesjes'} en meer` : `GoodFellas shop: circuit posters, ${onSale('mug') ? 'mugs' : 'phone cases'} and more`,
+    description: nl ? `Posters, ${listSale({ framed: 'ingelijste posters', mug: 'mokken', bottle: 'drinkflessen', tote: 'tassen', case: 'hoesjes' }, 'en')} van ${TRACKS.length} racecircuits, met je naam en rondetijd. Verzending inbegrepen. Plus GoodFellas-teamkleding.`
+      : `Posters, ${listSale({ framed: 'framed posters', mug: 'mugs', bottle: 'water bottles', tote: 'tote bags', case: 'phone cases' }, 'and')} of ${TRACKS.length} race tracks, with your name and lap time. Shipping included. Plus GoodFellas team merch.`,
     schema: [{ '@type': 'CollectionPage', name: 'GoodFellas shop', url: DOM + X.base, inLanguage: lang,
       mainEntity: { '@type': 'ItemList', itemListElement: TRACKS.map((t, i) => ({ '@type': 'ListItem', position: i + 1, url: DOM + X.track(t), name: `${t.title} circuit poster` })) } }, faqLd(faq)],
     body: `${catNav(X, '')}
 <section class="pr-hero"><div><span class="eyebrow">GoodFellas shop</span><h1>${nl ? 'Jouw favoriete circuit aan de muur' : 'Your favourite circuit, on your wall'}</h1>${upd(X)}
-<p class="lede">${nl ? `Strakke posters van ${TRACKS.length} racecircuits, getekend uit echte baandata. Ook op een mok, drinkfles, tas of telefoonhoesje. Zet je naam en snelste ronde erop, gratis. Op bestelling gedrukt, dicht bij huis, en de verzending zit in de prijs.` : `Minimalist posters of ${TRACKS.length} racing circuits, drawn from real track data. Also on a mug, water bottle, tote bag or phone case. Add your driver name and best lap for free. Printed to order near you, shipping included.`}</p>
+<p class="lede">${nl ? `Strakke posters van ${TRACKS.length} racecircuits, getekend uit echte baandata. Ook op een ${listSale({ mug: 'mok', bottle: 'drinkfles', tote: 'tas', case: 'telefoonhoesje' }, 'of')}. Zet je naam en snelste ronde erop, gratis. Op bestelling gedrukt, dicht bij huis, en de verzending zit in de prijs.` : `Minimalist posters of ${TRACKS.length} racing circuits, drawn from real track data. Also on a ${listSale({ mug: 'mug', bottle: 'water bottle', tote: 'tote bag', case: 'phone case' }, 'or')}. Add your driver name and best lap for free. Printed to order near you, shipping included.`}</p>
 ${usp(X, FROM, true)}
 <p><a class="btn btn--primary" href="#producten">${nl ? 'Shop per product' : 'Shop by product'}</a> <a class="btn btn--ghost" href="#circuits">${nl ? 'Kies je circuit' : 'Choose your circuit'}</a></p></div>
 <img class="pr-hero-img" src="/img/shop/hero.webp" alt="${nl ? 'Drie ingelijste circuitposters aan een muur' : 'Three framed circuit posters on a wall'}" width="640" height="448"></section>
 <h2 id="producten">${nl ? 'Shop per product' : 'Shop by product'}</h2>
-<div class="pr-grid pr-cats">${X.cats.map((c) => catCard(X, c)).join('')}${merchCard(X)}</div>
+${saleGrid(X)}
 <h2 id="circuits">${nl ? 'Alle circuits' : 'All circuits'}</h2>
 <div class="pr-grid">${TRACKS.map((t) => thumb(X, t)).join('')}</div>
 <section class="article pr-about">
@@ -249,6 +250,19 @@ ${faqHtml(X, faq)}
 // ---------- category pages ----------
 function catPage(lang, c, i) {
   const X = L[lang], nl = lang === 'nl';
+  // Paused product: the address keeps working and shows what is for sale, but it stays out of the search index and the sitemap.
+  if (!onSale(c.tile)) {
+    const name = c.name.toLowerCase();
+    return {
+      path: c.path, alt: L[other(lang)].cats[i].path, crumb: c.name, parents: [[X.base, 'Shop']], noindex: true,
+      title: `Circuit ${name} | GoodFellas shop`,
+      description: nl ? `De circuit-${name} zijn nu niet te koop. Bekijk de andere producten met jouw favoriete circuit.` : `Our circuit ${name} are not for sale right now. See the other products with your favourite race track.`,
+      body: `${catNav(X, c.slug)}
+<header class="pr-cathead"><span class="eyebrow">GoodFellas shop</span><h1>Circuit ${esc(name)}</h1><p class="lede">${nl ? `De ${esc(name)} zijn nu niet te koop. Je kunt elk circuit wel bestellen op een van deze producten.` : `Our ${esc(name)} are not for sale right now. You can order every circuit on one of these products.`}</p></header>
+${saleGrid(X)}
+<p><a class="btn btn--ghost" href="${X.base}">${nl ? 'Terug naar de shop' : 'Back to the shop'}</a></p>${legalRow(lang, 'gf')}`,
+    };
+  }
   const card = (t) => `<a class="pr-card" href="${X.track(t)}${c.q}"><img src="${c.tile === 'poster' || c.tile === 'framed' ? `/img/shop/${t.id}-night.webp` : `/img/shop/tiles/${c.tile}-${t.id}.webp`}" alt="${esc(t.title)} circuit ${c.one}" width="${c.tile === 'poster' || c.tile === 'framed' ? 300 : 480}" height="${c.tile === 'poster' || c.tile === 'framed' ? 420 : 480}" loading="lazy" decoding="async"${c.framed ? ' class="pr-framed"' : ''}><span class="pr-card-t">${esc(t.title)}</span><span class="pr-card-s">${esc(country(X, t))} · ${c.fromWord ? X.from + ' ' : ''}${X.eur(c.from)}</span></a>`;
   const faq = [
     [nl ? `Wat kost een circuit-${c.one}?` : `How much does a circuit ${c.one} cost?`, `${c.fromWord ? X.From + ' ' : ''}${X.eur(c.from)}, ${nl ? `inclusief btw en verzending naar de ${nCountries} landen waar we naartoe sturen.` : `including VAT and shipping to the ${nCountries} countries we deliver to.`}`],
@@ -297,18 +311,18 @@ function trackPage(lang, t) {
   const styles = radio('style', Object.entries(STYLES).map(([k, s]) => [k, `<span class="pr-sw-c" style="background:${s.bg};border-color:${s.line}"><i style="background:${s.line}"></i></span><span>${X.styles[k]}</span>`]), 0);
   const sizes = radio('size', Object.entries(SIZES).map(([k, s]) => [k, `<span><b>${s.label}</b><small>${nl ? 'poster' : s.in}</small></span><span class="pr-sz-p">${X.eur(s.eur)}</span>`]), 1);
   const frames = radio('frame', Object.entries(FRAMES).map(([k, f]) => [k, `<span class="pr-sw-c pr-fr-${k}"${f.color ? ` style="border-color:${f.color}"` : ''}><i></i></span><span>${X.frames[k]}</span>`]), 0);
-  const prods = radio('product', Object.keys(PRODUCTS).map((k) => [k, `<span>${X.products[k]}</span>`]), 0);
+  const prods = radio('product', Object.keys(SALE_PRODUCTS).map((k) => [k, `<span>${X.products[k]}</span>`]), 0);
   const models = `<option value="">${nl ? 'Kies je telefoon…' : 'Choose your phone…'}</option>` + Object.entries(CASE_MODELS).map(([k, l]) => `<option value="${k}">${esc(l)}</option>`).join('');
   const countries = `<option value="">${nl ? 'Kies…' : 'Choose…'}</option>` + Object.keys(COUNTRIES).map((c) => [c, X.region.of(c)]).sort((a, b) => a[1].localeCompare(b[1], lang)).map(([c, n]) => `<option value="${c}">${esc(n)}</option>`).join('');
   return {
     path: X.track(t), alt: L[other(lang)].track(t), crumb: t.title, parents: [[X.base, 'Shop']], script: true, ogType: 'product',
     og: `${DOM}/img/shop/${t.id}-night.webp`,
-    title: nl ? `${t.title} circuit poster of mok met je naam` : `${t.title} circuit poster, mug or case with your name`,
-    description: nl ? `${t.title} circuit (${km}) als poster, ingelijst, op een mok, drinkfles, tas of hoesje. Naam en rondetijd gratis. Vanaf € ${FROM} incl. verzending.`
-      : `${t.title} race track (${km}) as a poster, framed, or on a mug, bottle, tote bag or phone case. Name and lap time free. From €${FROM} incl. shipping.`,
+    title: nl ? `${t.title} circuit poster of ${onSale('mug') ? 'mok' : 'hoesje'} met je naam` : `${t.title} circuit poster${onSale('mug') ? ', mug' : ''} or case with your name`,
+    description: nl ? `${t.title} circuit (${km}) als poster, met of zonder lijst, of op een ${listSale({ mug: 'mok', bottle: 'drinkfles', tote: 'tas', case: 'hoesje' }, 'of')}. Naam en rondetijd gratis. Vanaf € ${FROM} incl. verzending.`
+      : `${t.title} race track (${km}) as a poster, framed, or on a ${listSale({ mug: 'mug', bottle: 'bottle', tote: 'tote bag', case: 'phone case' }, 'or')}. Name and lap time free. From €${FROM} incl. shipping.`,
     schema: [{ '@type': 'Product', name: `${t.title} circuit poster`, sku: `gf-shop-${t.id}`, brand: { '@type': 'Brand', name: 'Goodfellas Simracing' },
       image: `${DOM}/img/shop/${t.id}-night.webp`, description: nl ? `Poster van het circuit van ${t.title} in ${country(X, t)}, op mat papier. Naam en rondetijd optioneel.` : `Poster of the ${t.title} circuit in ${country(X, t)}, printed on matte paper. Optional driver name and lap time.`,
-      offers: { '@type': 'AggregateOffer', priceCurrency: 'EUR', lowPrice: String(PRODUCTS.mug.eur), highPrice: String(Math.max(...Object.values(FRAMED_EUR))), offerCount: Object.keys(SIZES).length * Object.keys(FRAMES).length + 4, availability: 'https://schema.org/InStock' } }, faqLd(faq)],
+      offers: { '@type': 'AggregateOffer', priceCurrency: 'EUR', lowPrice: String(Math.min(FROM, ...Object.values(SALE_PRODUCTS).map((p) => p.eur || FROM))), highPrice: String(Math.max(...Object.values(FRAMED_EUR))), offerCount: Object.keys(SIZES).length * Object.keys(FRAMES).length + Object.keys(SALE_PRODUCTS).length - 1, availability: 'https://schema.org/InStock' } }, faqLd(faq)],
     body: `${catNav(X, null)}
 <div class="pr-prod">
 <div class="pr-prev-wrap"><div class="pr-prev" id="pr-prev">${svg}</div><p class="pr-prev-note">${nl ? 'Live voorbeeld. Je ontwerp wordt gedrukt vanuit een scherp vectorbestand.' : 'Live preview. Your design is printed from a sharp vector file.'}</p></div>

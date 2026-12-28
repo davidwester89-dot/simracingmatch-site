@@ -32,6 +32,14 @@ export const PRODUCTS = {
   tote: { label: 'Tote bag', eur: 39, size: 'tote', style: 'night' },
   case: { label: 'Phone case', eur: 35, size: 'case', style: null },
 };
+// Products that are off both shops (SimracingMatch and GoodFellas). Mug and bottle: since 28-12-2026, until a supplier gives the written
+// declaration for food contact, lead and cadmium that a seller of drinkware must have. To put them back: empty this list, build SimracingMatch,
+// run scripts/gf-shop/build.mjs, roll out worker/prints and put the mug and bottle back in GoodFellas merch.html + en/merch.html (git history, 28-12-2026).
+export const PAUSED = ['mug', 'bottle'];
+export const onSale = (product) => !PAUSED.includes(String(product).replace(/^gf-/, ''));
+export const SALE_PRODUCTS = Object.fromEntries(Object.entries(PRODUCTS).filter(([k]) => onSale(k)));
+// "a, b and c" from the items that are for sale: listSale({ mug: 'mug', tote: 'tote bag' }, 'and').
+export const listSale = (items, word) => Object.entries(items).filter(([k]) => onSale(k)).map(([, v]) => v).join(', ').replace(/, ([^,]*)$/, ` ${word} $1`);
 // Print formats for non-poster products (mm). tote: printed on a black bag, so no background. case: wrap file, artwork kept clear of the camera.
 export const FORMATS = {
   tote: { w: 300, h: 400, noBg: true, bleed: 0 },
