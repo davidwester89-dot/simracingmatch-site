@@ -10,14 +10,14 @@ const EN = document.documentElement.lang === 'en';
 const T = EN ? {
   names: { poster: 'poster', mug: 'mug', bottle: 'water bottle', tote: 'tote bag', case: 'phone case' },
   h1: (t, p) => `${t} circuit ${p}`, pay: (p) => `Order and pay ${p}`,
-  frames: { none: 'no frame', black: 'black frame', white: 'white frame', oak: 'oak frame' }, own: (x) => `with "${x}" (cannot be returned)`, sum: (s, p) => `Your order: ${s}. Total ${p} including VAT and shipping.`, wait: 'One moment…', model: 'Please choose your phone model.',
+  frames: { none: 'no frame', black: 'black frame', white: 'white frame', oak: 'natural wood frame' }, own: (x) => `with "${x}" (cannot be returned)`, sum: (s, p) => `Your order: ${s}. Total ${p} including VAT and shipping.`, wait: 'One moment…', model: 'Please choose your phone model.',
   fill: (m) => 'Please fill in your ' + m.join(', ') + '.', check: (m) => 'Please check: ' + m.join(', ') + '.',
   down: 'Checkout is not available right now. Please try again in a minute.', oops: 'Something went wrong. Please try again.',
   labels: { firstName: 'first name', lastName: 'last name', email: 'email', addressLine1: 'street and number', postCode: 'postcode', city: 'city', country: 'country', state: 'state / province' },
 } : {
   names: { poster: 'poster', mug: 'mok', bottle: 'drinkfles', tote: 'tas', case: 'telefoonhoesje' },
   h1: (t, p) => `${t} circuit ${p}`, pay: (p) => `Bestellen en betalen: ${p}`,
-  frames: { none: 'geen lijst', black: 'zwarte lijst', white: 'witte lijst', oak: 'eiken lijst' }, own: (x) => `met "${x}" (kan niet retour)`, sum: (s, p) => `Je bestelling: ${s}. Totaal ${p}, inclusief btw en verzending.`, wait: 'Even geduld…', model: 'Kies je telefoon.',
+  frames: { none: 'geen lijst', black: 'zwarte lijst', white: 'witte lijst', oak: 'blank houten lijst' }, own: (x) => `met "${x}" (kan niet retour)`, sum: (s, p) => `Je bestelling: ${s}. Totaal ${p}, inclusief btw en verzending.`, wait: 'Even geduld…', model: 'Kies je telefoon.',
   fill: (m) => 'Vul nog in: ' + m.join(', ') + '.', check: (m) => 'Controleer: ' + m.join(', ') + '.',
   down: 'Afrekenen lukt nu even niet. Probeer het over een minuut nog eens.', oops: 'Er ging iets mis. Probeer het nog eens.',
   labels: { firstName: 'voornaam', lastName: 'achternaam', email: 'e-mail', addressLine1: 'straat en huisnummer', postCode: 'postcode', city: 'plaats', country: 'land', state: 'staat / provincie' },

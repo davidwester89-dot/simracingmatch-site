@@ -14,6 +14,7 @@ const GF = process.argv[2] || join(SRM, '../goodfellas-site');
 const DATE = '2026-12-28'; // laatst bijgewerkt (28-12: voorwaarden, herroepen, garantie)
 const PUB = '2026-12-21';
 const CSS_V = '2026-12-28'; // bump when shop.css changes
+const JS_V = '2026-12-28b'; // bump when client.js or src/lib/poster.js changes
 const OPEN = true; // true zodra Mollie live staat (zelfde moment als SHOP_OPEN in src/prints.mjs)
 const API = 'https://srm-prints.matchteller.workers.dev';
 const DOM = 'https://www.goodfellassimracing.nl';
@@ -30,24 +31,24 @@ const L = {
     region: new Intl.DisplayNames(['nl'], { type: 'region' }),
     crumbs: 'Kruimelpad', updated: 'Laatst bijgewerkt', months: ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'],
     styles: { night: 'Night', paper: 'Paper', kerb: 'Kerb', racing: 'Racing Green' },
-    frames: { none: 'Geen lijst', black: 'Zwarte lijst', white: 'Witte lijst', oak: 'Eiken lijst' },
+    frames: { none: 'Geen lijst', black: 'Zwarte lijst', white: 'Witte lijst', oak: 'Blank houten lijst' },
     products: { poster: 'Poster', mug: 'Mok', bottle: 'Drinkfles', tote: 'Tas', case: 'Telefoonhoesje' },
     cats: [
       { slug: 'posters', tile: 'poster', name: 'Posters', one: 'poster', q: '', from: FROM, fromWord: true,
         lead: 'Strakke circuitposters op dik mat papier, in vier stijlen en drie maten. Je naam en rondetijd erop is gratis.',
         intro: 'Elke poster is getekend uit echte baandata en wordt vanuit een vectorbestand gedrukt, dus de lijnen blijven scherp tot 70 × 100 cm. Kies Night, Paper, Kerb of Racing Green, kies een maat en zet je naam en snelste ronde onder de circuitnaam.' },
       { slug: 'ingelijste-posters', tile: 'framed', name: 'Ingelijste posters', one: 'ingelijste poster', q: '?frame=black', from: FRAMED_EUR['30x40'], fromWord: true, framed: true,
-        lead: 'Klaar om op te hangen: je circuitposter in een zwarte, witte of eikenhouten lijst met onbreekbaar plexiglas.',
-        intro: `De lijst is van massief hout met plexiglas aan de voorkant, dus er breekt niets in de post. Hij komt ophangklaar binnen; je hebt alleen een spijker nodig. Maten: ${Object.entries(FRAMED_EUR).map(([k, v]) => `${SIZES[k].label} (€ ${v})`).join(', ')}, inclusief verzending.` },
+        lead: 'Je circuitposter met een zwarte, witte of blank houten lijst en plexiglas aan de voorkant.',
+        intro: `De lijst is van grenenhout, met plexiglas in plaats van glas. Poster en lijst komen in één pakket en je zet ze zelf in elkaar: buig de metalen lipjes aan de achterkant omhoog, leg de poster erin en druk de lipjes weer plat. Ophangmateriaal zit erbij, je hebt alleen nog een schroef of spijker nodig. Maten: ${Object.entries(FRAMED_EUR).map(([k, v]) => `${SIZES[k].label} (€ ${v})`).join(', ')}, inclusief verzending.` },
       { slug: 'mokken', tile: 'mug', name: 'Mokken', one: 'mok', q: '?product=mug', from: PRODUCTS.mug.eur,
         lead: 'Keramische mok van 325 ml, zwart van binnen, rondom bedrukt met jouw circuit in een van de vier stijlen.',
         intro: 'Het circuit staat aan beide kanten, dus of je nu links- of rechtshandig bent, je ziet de baan terwijl je drinkt. De print kan in de vaatwasser en de magnetron. Zet je naam en rondetijd erop en niemand anders op kantoor pakt nog jouw mok.' },
       { slug: 'drinkflessen', tile: 'bottle', name: 'Drinkflessen', one: 'drinkfles', q: '?product=bottle', from: PRODUCTS.bottle.eur,
         lead: 'Dubbelwandige RVS-fles van 591 ml die je drinken urenlang koud houdt, rondom bedrukt met jouw circuit.',
-        intro: 'Een lange stint in de sim maakt dorstig. Deze geïsoleerde fles houdt je water koud tijdens een hele endurance-race en past naast je wheelbase. De print is uv-gehard en krasbestendig. Kies een stijl en zet je naam en rondetijd erop, gratis.' },
+        intro: 'Een lange stint in de sim maakt dorstig. Deze geïsoleerde fles houdt je water koud tijdens een hele endurance-race en past naast je wheelbase. De print is uv-gehard en krasbestendig. Was de fles met de hand. Kies een stijl en zet je naam en rondetijd erop, gratis.' },
       { slug: 'tassen', tile: 'tote', name: 'Tassen', one: 'tas', q: '?product=tote', from: PRODUCTS.tote.eur,
         lead: 'Stevige zwarte katoenen tas met het circuit in wit gedrukt.',
-        intro: 'Dik katoen met lange hengsels, groot genoeg voor een laptop of je spullen voor een racedag. Het circuit staat in wit op de voorkant, met je naam en rondetijd eronder als je wilt.' },
+        intro: 'Dik 100% katoen met lange hengsels, groot genoeg voor een laptop of je spullen voor een racedag. Het circuit staat in wit op de voorkant, met je naam en rondetijd eronder als je wilt.' },
       { slug: 'telefoonhoesjes', tile: 'case', name: 'Telefoonhoesjes', one: 'telefoonhoesje', q: '?product=case', from: PRODUCTS.case.eur,
         lead: `Stevig, glanzend telefoonhoesje met jouw circuit, voor ${Object.keys(CASE_MODELS).length} iPhone- en Galaxy-modellen.`,
         intro: 'Dubbele bescherming met een glanzende print over de hele achterkant. Kies uit de iPhone 12 tot en met 16 en de Galaxy S21 tot en met S23, in elk van de vier stijlen.' },
@@ -59,7 +60,7 @@ const L = {
       ['Hoe snel heb ik het in huis?', 'Alles wordt op bestelling gedrukt, bij een drukkerij zo dicht mogelijk bij je adres. Drukken duurt meestal 2 tot 4 werkdagen. In Nederland en België heb je het meestal binnen een week.'],
       ['Zit de verzending in de prijs?', `Ja. De prijs die je ziet is wat je betaalt, inclusief btw en verzending naar de ${nCountries} landen waar we naartoe sturen.`],
       ['Op welk papier drukken jullie?', 'Dik mat posterpapier van ongeveer 200 gram, zonder glans. Er wordt gedrukt vanuit een vectorbestand, dus lijnen en tekst blijven haarscherp in elke maat.'],
-      ['Kan ik hem ingelijst bestellen?', `Ja. Kies een zwarte, witte of eikenhouten lijst met onbreekbaar plexiglas en hij komt ophangklaar binnen: ${Object.entries(FRAMED_EUR).map(([k, v]) => `${SIZES[k].label} € ${v}`).join(', ')}, inclusief verzending.`],
+      ['Kan ik hem ingelijst bestellen?', `Ja. Kies een zwarte, witte of blank houten lijst met plexiglas: ${Object.entries(FRAMED_EUR).map(([k, v]) => `${SIZES[k].label} € ${v}`).join(', ')}, inclusief verzending. Poster en lijst komen in één pakket en je legt de poster zelf in de lijst.`],
       ['Staat het ontwerp ook op een mok, fles, tas of hoesje?', `Ja. Elk circuit is er ook als <a href="/shop/mokken.html">mok</a> (€ ${PRODUCTS.mug.eur}), geïsoleerde <a href="/shop/drinkflessen.html">drinkfles</a> (€ ${PRODUCTS.bottle.eur}), zwarte katoenen <a href="/shop/tassen.html">tas</a> (€ ${PRODUCTS.tote.eur}) en stevig <a href="/shop/telefoonhoesjes.html">telefoonhoesje</a> (€ ${PRODUCTS.case.eur}). Altijd inclusief verzending en met je naam en rondetijd als je wilt.`],
       ['Kan ik mijn naam en rondetijd erop zetten?', 'Ja, gratis. Vul je naam, je snelste rondetijd en je startnummer in en ze worden onder de circuitnaam gedrukt. Een gepersonaliseerd product wordt speciaal voor jou gemaakt en kan daarom niet retour, tenzij het beschadigd aankomt.'],
       ['Wat als het beschadigd aankomt?', 'Mail een foto naar <a href="mailto:info@simracingmatch.com">info@simracingmatch.com</a> en we sturen kosteloos een nieuwe, of je krijgt je geld terug als je dat liever hebt. Je hebt minstens 2 jaar wettelijke garantie.'],
@@ -73,24 +74,24 @@ const L = {
     region: new Intl.DisplayNames(['en'], { type: 'region' }),
     crumbs: 'Breadcrumb', updated: 'Last updated', months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
     styles: { night: 'Night', paper: 'Paper', kerb: 'Kerb', racing: 'Racing Green' },
-    frames: { none: 'No frame', black: 'Black frame', white: 'White frame', oak: 'Oak frame' },
+    frames: { none: 'No frame', black: 'Black frame', white: 'White frame', oak: 'Natural wood frame' },
     products: { poster: 'Poster', mug: 'Mug', bottle: 'Water bottle', tote: 'Tote bag', case: 'Phone case' },
     cats: [
       { slug: 'posters', tile: 'poster', name: 'Posters', one: 'poster', q: '', from: FROM, fromWord: true,
         lead: 'Minimalist circuit posters on thick matte paper in four styles and three sizes. Your name and lap time on it for free.',
         intro: 'Every poster is drawn from real track data and printed from a vector file, so the lines stay sharp up to 70 × 100 cm. Choose Night, Paper, Kerb or Racing Green, pick a size and add your name and best lap under the circuit name.' },
       { slug: 'framed-posters', tile: 'framed', name: 'Framed posters', one: 'framed poster', q: '?frame=black', from: FRAMED_EUR['30x40'], fromWord: true, framed: true,
-        lead: 'Ready to hang: your circuit poster in a black, white or oak wooden frame with a shatterproof plexiglass front.',
-        intro: `The frame is solid wood with a plexiglass front, so nothing breaks in the post. It arrives ready to hang. Sizes: ${Object.entries(FRAMED_EUR).map(([k, v]) => `${SIZES[k].label} (€${v})`).join(', ')}, shipping included.` },
+        lead: 'Your circuit poster with a black, white or natural wood frame and a plexiglass front.',
+        intro: `The frame is made of pine, with plexiglass instead of glass. Poster and frame arrive in one parcel and you put them together yourself: bend up the metal tabs on the back, lay the poster in and press the tabs down again. A hanging kit is included; you only need a screw or nail. Sizes: ${Object.entries(FRAMED_EUR).map(([k, v]) => `${SIZES[k].label} (€${v})`).join(', ')}, shipping included.` },
       { slug: 'mugs', tile: 'mug', name: 'Mugs', one: 'mug', q: '?product=mug', from: PRODUCTS.mug.eur,
         lead: 'A 325 ml ceramic mug with a black inside, printed all around with your circuit in any of the four styles.',
         intro: 'The circuit is on both sides, so left- and right-handers both see the track while they drink. Dishwasher and microwave safe. Add your name and lap time and nobody else will touch your mug.' },
       { slug: 'water-bottles', tile: 'bottle', name: 'Water bottles', one: 'water bottle', q: '?product=bottle', from: PRODUCTS.bottle.eur,
         lead: 'A double-walled stainless steel bottle (591 ml) that keeps drinks cold for hours, with your circuit printed all around.',
-        intro: 'A long stint in the sim is thirsty work. This insulated bottle keeps water cold through a full endurance race and fits next to your wheel base. The print is UV-cured and scratch resistant.' },
+        intro: 'A long stint in the sim is thirsty work. This insulated bottle keeps water cold through a full endurance race and fits next to your wheel base. The print is UV-cured and scratch resistant; wash the bottle by hand.' },
       { slug: 'tote-bags', tile: 'tote', name: 'Tote bags', one: 'tote bag', q: '?product=tote', from: PRODUCTS.tote.eur,
         lead: 'A sturdy black cotton tote bag with the circuit printed in white.',
-        intro: 'Heavy cotton with long handles, big enough for a laptop or your race-day kit. The circuit is printed in white on the front, with your name and lap time under it if you like.' },
+        intro: 'Heavy 100% cotton with long handles, big enough for a laptop or your race-day kit. The circuit is printed in white on the front, with your name and lap time under it if you like.' },
       { slug: 'phone-cases', tile: 'case', name: 'Phone cases', one: 'phone case', q: '?product=case', from: PRODUCTS.case.eur,
         lead: `A tough glossy phone case with your circuit, for ${Object.keys(CASE_MODELS).length} iPhone and Galaxy models.`,
         intro: 'Two-layer protection with a glossy print over the whole back. Choose from iPhone 12 to 16 and Galaxy S21 to S23, in any of the four styles.' },
@@ -102,7 +103,7 @@ const L = {
       ['How long does delivery take?', 'Everything is printed to order at a print partner close to you, usually within 2 to 4 working days. In most of Europe, the UK and North America it arrives within about a week.'],
       ['Is shipping included?', `Yes. The price you see is the price you pay, including VAT and shipping to the ${nCountries} countries we deliver to.`],
       ['What paper do you print on?', 'Thick matte poster paper (around 200 gsm) without glare. It is printed from a vector file, so lines and text stay razor sharp at every size.'],
-      ['Can I order it framed?', `Yes. Choose a black, white or oak wooden frame with a shatterproof plexiglass front and it arrives ready to hang: ${Object.entries(FRAMED_EUR).map(([k, v]) => `${SIZES[k].label} €${v}`).join(', ')}, shipping included.`],
+      ['Can I order it framed?', `Yes. Choose a black, white or natural wood frame with a plexiglass front: ${Object.entries(FRAMED_EUR).map(([k, v]) => `${SIZES[k].label} €${v}`).join(', ')}, shipping included. Poster and frame arrive in one parcel and you put the poster in the frame yourself.`],
       ['Is the design also on a mug, bottle, tote bag or phone case?', `Yes. Every circuit is also available as a <a href="/en/shop/mugs.html">mug</a> (€${PRODUCTS.mug.eur}), an insulated <a href="/en/shop/water-bottles.html">water bottle</a> (€${PRODUCTS.bottle.eur}), a black cotton <a href="/en/shop/tote-bags.html">tote bag</a> (€${PRODUCTS.tote.eur}) and a tough <a href="/en/shop/phone-cases.html">phone case</a> (€${PRODUCTS.case.eur}). All include shipping and can carry your name and lap time.`],
       ['Can I add my name and lap time?', 'Yes, for free. Add your driver name, best lap time and car number and they are printed under the circuit name. Personalised items are made just for you, so they cannot be returned unless they arrive damaged.'],
       ['What if it arrives damaged?', 'Email a photo to <a href="mailto:info@simracingmatch.com">info@simracingmatch.com</a> and we send a new one at no cost, or refund you if you prefer. Your legal guarantee lasts at least 2 years.'],
@@ -192,7 +193,7 @@ ${crumbs.map(([h, n]) => h ? `        <li><a href="${h}">${esc(n)}</a></li>` : `
 ${p.body}
       </div>
     </section>
-  </main>${S.footer}${p.script ? `<script src="/shop/shop.js?v=${DATE}" type="module"></script>\n` : ''}  ${ld}
+  </main>${S.footer}${p.script ? `<script src="/shop/shop.js?v=${JS_V}" type="module"></script>\n` : ''}  ${ld}
 </body>
 </html>
 `;
