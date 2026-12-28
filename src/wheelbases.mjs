@@ -38,6 +38,7 @@ export const SEO20_DATE = '2026-12-20';
 export const TAAL21_DATE = '2026-12-21'; // hub: 'In our table those are A, B and C' (was 'that is A, B, C')
 /** Night run 26-12: Moza vs Fanatec answers 'fanatec wheel on moza base' and 'is moza or fanatec better' (GSC pos 6-10, no answer on the page). L7. */
 export const MIX26_DATE = '2026-12-26';
+export const TAAL28_DATE = '2026-12-28'; // compare FAQ: brand name no longer doubled ('Simucube Simucube 3 Ultimate')
 /** Moza PS5 line-up, on sale 10-12-2026 (mozaracing.com news, read 20-12). Not in BASES until the next full price check of the EU store. */
 export const MOZA_PS5 = { r16s: 699, r16sNm: 18, r16sSim: 799, r5s: 499, r5sNm: 6, date: '10 December 2026', url: 'https://mozaracing.com/blogs/news/moza-playstation-officially-licensed-direct-drive-lineup' };
 export const PTAG = '<span class="ptag">Partner<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 10.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
@@ -174,7 +175,7 @@ const COMPARE_FAQ = [
   ['Which direct drive wheel base has the best price per Nm?', `At regular prices, the ${sortedBases()[0].brand} ${sortedBases()[0].model}: ${eur(Math.round(perNm(sortedBases()[0]) * 100) / 100)} per Nm (${eur(sortedBases()[0].price)} ÷ ${sortedBases()[0].nm}). Price per Nm is our sum and says nothing about feel, software or build quality.`],
   ['What is the cheapest direct drive wheel base?', `In this table, the ${cheapest().brand} ${cheapest().model} at ${eur(cheapest().price)} regular price, base only, with ${cheapest().torque}. A steering wheel, pedals and a mount come on top.`],
   ['Which direct drive wheel bases work on PS5?', `In this table: ${psBases().map((b) => `${b.brand} ${b.model}`).join(', ')}. Moza’s R16S Ultra (€${MOZA_PS5.r16s}) also works on PS5 and went on sale on ${MOZA_PS5.date}. The base itself must be PlayStation-licensed; a PlayStation wheel on another base is not enough.`],
-  ['What is the strongest direct drive wheel base?', `The ${strongest().brand} ${strongest().model}, with ${strongest().torque}, at ${eur(strongest().price)}. Most sim racers need far less: Fanatec calls 10 to 15 Nm the sweet spot.`],
+  ['What is the strongest direct drive wheel base?', `The ${strongest().model.startsWith(strongest().brand) ? strongest().model : `${strongest().brand} ${strongest().model}`}, with ${strongest().torque}, at ${eur(strongest().price)}. Most sim racers need far less: Fanatec calls 10 to 15 Nm the sweet spot.`],
   ['Does a wheel base come with a steering wheel and pedals?', 'No. Every price in this table is for the base only. Bundles with a wheel and pedals are left out because their prices include other parts.'],
 ];
 
@@ -186,7 +187,7 @@ export const wbCompare = page({
   keyword: 'direct drive wheel base comparison',
   description: 'Compare direct drive wheel bases from Moza, Fanatec, Simucube, Asetek, Logitech G and Thrustmaster: torque, platforms, EU price and price per Nm.',
   scripts: ['/js/wb-filter.js'],
-  updated: SEO20_DATE,
+  updated: TAAL28_DATE,
   faq: COMPARE_FAQ,
   next: [['/rig-configurator/', 'Build your rig in the configurator'], ['/blog/best-direct-drive-wheel-base-under-500/', 'Best direct drive base under €500'], ['/blog/gifts-for-sim-racers/', 'Gift ideas for sim racers']],
   body: `<p class="lead">This table puts the direct drive wheel bases that six brands sell on their own EU stores side by side: torque, platforms, regular price and price per Nm. We read every figure on the maker’s product page on ${fmtDate(WB_CHECKED)}. The order is price per Nm, lowest first, and it never depends on commission.</p>
@@ -488,7 +489,7 @@ export const wbHub = (() => {
     crumb: 'Wheel bases',
     keyword: 'sim racing wheel bases',
     description: `Sim racing wheel bases from Moza, Fanatec, Simucube, Asetek, Logitech G and Thrustmaster: ${BASES.length} direct drive bases by torque, platform and price.`,
-    published: SEO20_DATE, updated: MIX26_DATE,
+    published: SEO20_DATE, updated: TAAL28_DATE,
     faq: HUB_FAQ,
     next: [['/wheel-bases/compare/', `Compare all ${BASES.length} wheel bases`], ['/rig-configurator/', 'Build your rig in the configurator'], ['/blog/best-direct-drive-wheel-base-under-500/', 'Best direct drive base under €500']],
     body: `<p class="lead">A wheel base is the motor your steering wheel clicks onto, and it decides how strong and detailed your force feedback feels. We compare ${BASES.length} direct drive wheel bases from six brands, from ${eur(cheapest().price)} to ${eur(Math.max(...BASES.map((b) => b.price)))} and from ${Math.min(...BASES.map((b) => b.nm))} to ${strongest().nm} Nm, using only the makers’ own product pages.</p>
