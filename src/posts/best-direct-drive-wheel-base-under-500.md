@@ -3,7 +3,7 @@ slug: best-direct-drive-wheel-base-under-500
 title: "Best direct drive wheel base under €500 (2027)"
 description: "The best direct drive wheel bases under €500 for PC, PS5 and Xbox: PXN VD10, Moza R9, Fanatec CSL DD, Logitech RS50 and more, by torque and price."
 datePublished: 2026-12-03
-dateModified: 2026-12-20
+dateModified: 2026-12-29
 keyword: best direct drive wheel base under 500
 ---
 
@@ -59,6 +59,8 @@ Moza's first PS5 line-up went on sale on 10 December 2026. The R16S Ultra base (
 On Xbox, the base alone is not enough: the wheel decides. Fanatec says the CSL DD works on Xbox One and Xbox Series X|S "when used with any Fanatec XBOX-licensed Steering Wheel". The 8 Nm version at €429.95 includes the Boost Kit 180, so you do not need to buy it later. The 5 Nm version at €329.95 can be boosted to 8 Nm with that kit.
 
 The Logitech G RS50 Base is the other route, again with an Xbox-compatible wheel.
+
+All Xbox routes, including bundles with an Xbox wheel in the box, are in our guide to the [best direct drive wheel for Xbox](/blog/best-direct-drive-wheel-for-xbox/).
 
 ## Best upgrade path: Asetek Racing Initium
 
