@@ -6,6 +6,7 @@ import { mkdirSync, writeFileSync, cpSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { layout, SITE, BASE, PREVIEW } from './src/layout.mjs';
 import { allPages } from './src/pages.mjs';
+import { merchantFeed, FEED_PATH } from './src/merchant.mjs';
 import { partnerNoten, NOOT_HTML, NOOT_KORT, PEERST_PADEN } from './src/lib/partnerlinks.js'; // partners first (2-12): shorter note on store-list pages
 
 const OUT = 'dist';
@@ -32,4 +33,5 @@ write(join(OUT, '.nojekyll'), '');
 write(join(OUT, 'robots.txt'), PREVIEW ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\n\n# AI search and answer engines are welcome\nUser-agent: GPTBot\nUser-agent: OAI-SearchBot\nUser-agent: ChatGPT-User\nUser-agent: PerplexityBot\nUser-agent: Perplexity-User\nUser-agent: ClaudeBot\nUser-agent: Claude-SearchBot\nUser-agent: Google-Extended\nUser-agent: Applebot-Extended\nAllow: /\n\nSitemap: ${SITE.domain}/sitemap.xml\n`);
 const indexed = pages.filter((p) => !p.noindex);
 write(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexed.map((p) => `<url><loc>${SITE.domain}${p.path}</loc><lastmod>${p.lastmod || SITE.updated}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+if (!PREVIEW) write(join(OUT, FEED_PATH), merchantFeed()); // product file for Google Merchant Center (fetched daily)
 console.log(`Built ${pages.length} pages → ${OUT}/${PREVIEW ? ` preview BASE=${BASE || '/'}` : ''}`);
