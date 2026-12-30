@@ -4,9 +4,10 @@ import { existsSync, readFileSync } from 'node:fs';
 import { SITE, esc, ORG, fmtDate } from './layout.mjs';
 import { STYLES, SIZES, FRAMES, FRAMED_EUR, PRODUCTS, CASE_MODELS, COUNTRIES, NEEDS_STATE, toSVG } from './lib/poster.js';
 import { NOTES } from './data/track-notes.mjs';
+import { posterGraph } from './merchant.mjs';
 import { TERMS_DATE, TERMS_PDF, termsArticle, withdrawForm, withdrawMeta, guaranteeBlock, safetyBlock, legalRow, LEGAL_CSS, NOTICE } from './shop-terms.mjs';
 
-export const PRINTS_DATE = '2026-12-28';
+export const PRINTS_DATE = '2026-12-30';
 export const PRINTS_API = 'https://srm-prints.matchteller.workers.dev';
 // false until the srm-prints worker has its Mollie and Gelato keys: the page shows the preview, but no checkout.
 export const SHOP_OPEN = true;
@@ -123,10 +124,7 @@ const productPage = (t, i) => {
     description: `Minimalist ${t.title} race track poster (${km(t)}). Four styles, three sizes, optional frame, free name and lap time. From ${eur(FROM)} incl. shipping.`,
     scripts: ['/js/prints.js'],
     schema: [
-      { '@context': 'https://schema.org', '@type': 'Product', name: `${t.title} circuit poster`, sku: `srm-print-${t.id}`, brand: { '@type': 'Brand', name: SITE.name },
-        image: Object.keys(STYLES).map((s) => SITE.domain + img(t, s)), description: `Minimalist poster of the ${t.title} circuit in ${t.country}, printed on matte paper. Optional driver name and lap time.`,
-        offers: { '@type': 'AggregateOffer', priceCurrency: 'EUR', lowPrice: FROM.toFixed(2), highPrice: Math.max(...Object.values(FRAMED_EUR)).toFixed(2), offerCount: Object.keys(SIZES).length * Object.keys(FRAMES).length, availability: 'https://schema.org/InStock',
-          shippingDetails: { '@type': 'OfferShippingDetails', shippingRate: { '@type': 'MonetaryAmount', value: '0', currency: 'EUR' } } } },
+      posterGraph(t),
       faqSchema(faq),
     ],
     body: `${FONT_CSS}${catNav(null)}<div class="pr-prod">

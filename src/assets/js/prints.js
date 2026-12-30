@@ -24,11 +24,13 @@ if (form) {
   // Order summary right above the order button: product, options, personalisation and total price (art. 6:230v BW).
   const summary = (o) => [`${track.title} ${PRODUCTS[o.product].label.toLowerCase()}`, o.product === 'poster' && SIZES[o.size].label, o.product !== 'tote' && STYLES[o.style].label, o.product === 'poster' && FRAMES[o.frame].label.toLowerCase(), CASE_MODELS[o.model],
     [o.driver, o.laptime, o.car].filter(Boolean).length && `with "${[o.driver, o.laptime, o.car].filter(Boolean).join(', ')}" (cannot be returned)`].filter(Boolean).join(', ');
-  // Category pages link here with ?product=mug or ?frame=black: preselect that choice.
+  // Category pages link here with ?product=mug or ?frame=black, Google Shopping with ?size=70x100&style=paper&frame=none: preselect that choice.
   const qs = new URLSearchParams(location.search);
   const pick = (name, v) => { const el = v && form.querySelector(`input[name="${name}"][value="${CSS.escape(v)}"]`); if (el) el.checked = true; };
   pick('product', qs.get('product'));
   pick('frame', qs.get('frame'));
+  pick('size', qs.get('size'));
+  pick('style', qs.get('style'));
 
   let raf = 0;
   const render = () => {
