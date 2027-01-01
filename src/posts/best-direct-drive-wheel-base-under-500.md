@@ -3,7 +3,7 @@ slug: best-direct-drive-wheel-base-under-500
 title: "Best direct drive wheel base under €500 (2027)"
 description: "The best direct drive wheel bases under €500 for PC, PS5 and Xbox: PXN VD10, Moza R9, Fanatec CSL DD, Logitech RS50 and more, by torque and price."
 datePublished: 2026-12-03
-dateModified: 2026-12-29
+dateModified: 2027-01-01
 keyword: best direct drive wheel base under 500
 ---
 
@@ -38,7 +38,7 @@ The Moza R9 V3 is the main alternative at the same €399. It has 9 Nm peak torq
 
 ## Best budget pick: PXN VD6
 
-The [PXN VD6](https://pxnsimracing.sjv.io/7X6qgd?u=https%3A%2F%2Feu.e-pxn.com%2Fproducts%2Fpxn-vd6-wheel-base){{ptag}} costs €339 and gives 6 Nm constant and 7 Nm peak, with a 24-bit encoder and the same PXN quick release. It weighs 5.9 kg and measures about 238 x 125 x 125 mm, so it fits on a desk clamp or a light wheel stand. PC only.
+The [PXN VD6](https://pxnsimracing.sjv.io/7X6qgd?u=https%3A%2F%2Feu.e-pxn.com%2Fproducts%2Fpxn-vd6-wheel-base){{ptag}} costs €339 and gives 6 Nm constant and 7 Nm peak, with a 24-bit encoder and the same PXN quick release. It weighs 5.9 kg and measures about 238 x 125 x 125 mm, so it fits on a desk clamp or a light wheel stand. PC only. Torn between the VD6 and a PlayStation base? See [PXN VD6 vs Thrustmaster T598](/blog/pxn-vd6-vs-thrustmaster-t598/).
 
 Want the lowest price in the list and maybe Xbox later? The Logitech G RS50 Base (PC) is €299.99 for up to 8 Nm peak. Logitech says Xbox support comes from fitting an Xbox-compatible wheel, such as the RS Wheel Hub for Xbox.
 

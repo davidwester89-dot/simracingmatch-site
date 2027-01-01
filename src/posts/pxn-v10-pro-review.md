@@ -3,7 +3,7 @@ slug: pxn-v10-pro-review
 title: "PXN V10 Pro: a €259 direct drive bundle, worth it?"
 description: "Is the PXN V10 Pro worth it? What you get in the €259 direct drive bundle, 3.2 Nm explained, compatibility, and who should buy something stronger."
 datePublished: 2026-12-04
-dateModified: 2026-12-26
+dateModified: 2027-01-01
 keyword: pxn v10 pro
 updatedLine: true
 ---
@@ -34,6 +34,8 @@ Direct drive base, wheel and three pedals in one box. Desk clamp included.
 ## Is 3.2 Nm enough?
 
 3.2 Nm is light for direct drive. A gear-driven Logitech G923 sits around 2 to 2.5 Nm, mid-range bases like a Moza R5 give 5.5 Nm and serious bases 8 Nm or more. So the V10 Pro feels clearly more direct and smoother than a gear wheel, but it will not fight you in fast corners.
+
+Weighing it up against the G923? Read [PXN V10 Pro vs Logitech G923](/blog/pxn-v10-pro-vs-logitech-g923/).
 
 For a first wheel on a desk, that is often a good thing: a strong base on a desk clamp shakes the desk. Read more in [how much torque do you need](/wheel-bases/how-much-torque/) and [direct drive vs belt](/wheel-bases/direct-drive-vs-belt/).
 
