@@ -4,7 +4,7 @@ export const REGELS = [
   [/^\/$/, null], [/^\/(prints|rig-configurator)\//, null],
   [/^\/blog\/$/, 'foto-rig'], [/^\/contact\//, 'stuur'], [/^\/(privacy|disclaimer)\//, 'pedalen'],
   [/^\/wheel-bases\/$/, 'bases'], [/wheel-bases\/compare/, 'bases-drie'], [/torque/, 'kracht'], [/belt/, 'aandrijving'], [/moza/, 'foto-moza'],
-  [/handbrake/, 'handrem'], [/seat/, 'stoel'], [/triple|p1x/, 'cockpit'], [/gt1-evo-vs/, 'gt1'], [/cockpit/, 'cockpits'], [/gloves/, 'foto-handen'],
+  [/handbrake/, 'handrem'], [/seat/, 'stoel'], [/triple|p1x|gtsl/, 'cockpit'], [/gt1-evo-vs/, 'gt1'], [/cockpit/, 'cockpits'], [/gloves/, 'foto-handen'],
   [/asetek/, 'asetek'], [/pedal/, 'pedalen'], [/hs-pro|shifter/, 'shifter'], [/pxn-v10/, 'aandrijving'], [/under-500/, 'onder500'], [/headset/, 'headset'],
   [/button-box/, 'knoppen'], [/speakers/, 'speakers'], [/gifts|posters/, 'foto-posters'], [/expo/, 'foto-rig'], [/ps5/, 'foto-moza'], [/^\//, 'setup'],
 ];
