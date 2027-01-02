@@ -3,7 +3,7 @@ slug: pxn-v10-pro-vs-logitech-g923
 title: "PXN V10 Pro vs Logitech G923: direct drive or gears?"
 description: "PXN V10 Pro or Logitech G923? Direct drive 3.2 Nm against gear-driven 2.3 Nm with TRUEFORCE: price, platforms and which one to buy for PC, PS5 or Xbox."
 datePublished: 2027-01-01
-dateModified: 2027-01-01
+dateModified: 2027-01-02
 keyword: pxn v10 pro vs logitech g923
 updatedLine: true
 ---

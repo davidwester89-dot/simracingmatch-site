@@ -3,7 +3,7 @@ slug: best-direct-drive-wheel-for-xbox
 title: "Best direct drive wheel for Xbox 2027: 5 options compared"
 description: "The best direct drive wheels for Xbox Series X|S: PXN V10 Pro, Asetek DD10, Fanatec CSL DD, Logitech RS50 and Moza R3, with the wheel each base needs."
 datePublished: 2026-12-29
-dateModified: 2026-12-29
+dateModified: 2027-01-02
 keyword: best direct drive wheel for xbox
 updatedLine: true
 ---
