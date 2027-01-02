@@ -52,7 +52,7 @@ export function renderMarkdown(md, { afterH2, matchLive = MATCH_LIVE } = {}) {
     }
     if (line.startsWith('|')) { // simple table: header row, separator row, body rows (first column = row header)
       const rows = [];
-      while (i < lines.length && lines[i].startsWith('|')) { rows.push(lines[i].trim().replace(/^\||\|$/g, '').split('|').map((c) => c.trim())); i++; }
+      while (i < lines.length && lines[i].startsWith('|')) { rows.push(lines[i].trim().replace(/^\||\|$/g, '').split(/(?<!\\)\|/).map((c) => c.trim().replace(/\\\|/g, '|'))); i++; }
       const [head, , ...body] = rows;
       out.push(`<div class="table-wrap" tabindex="0" role="region" aria-label="Table: ${esc(head[0])}"><table><thead><tr>${head.map((c) => `<th scope="col">${inline(c)}</th>`).join('')}</tr></thead><tbody>${body.map((r) => `<tr>${r.map((c, k) => (k === 0 ? `<th scope="row">${inline(c)}</th>` : `<td>${inline(c)}</td>`)).join('')}</tr>`).join('')}</tbody></table></div>`);
       continue;
