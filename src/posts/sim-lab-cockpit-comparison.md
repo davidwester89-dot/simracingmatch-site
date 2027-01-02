@@ -3,7 +3,7 @@ slug: sim-lab-cockpit-comparison
 title: "Sim-Lab cockpits 2027: GT1 Evo, GT1 Pro and P1X compared"
 description: "Which Sim-Lab cockpit should you buy? GT1 Evo, GT1 Pro, P1X Pro and P1X Ultimate side by side: price from €379, frame, wheel mounts and who each one fits."
 datePublished: 2026-12-13
-dateModified: 2026-12-26
+dateModified: 2027-01-02
 updatedLine: true
 keyword: sim-lab cockpit comparison
 ---
@@ -45,6 +45,8 @@ Same footprint, same mounts, same compatibility lists. The Ultimate costs €110
 - **Lots of accessories on the frame:** [P1X Ultimate](https://sim-lab.eu/en-nl/products/p1x-ultimate-simracing-cockpit?ref=SINRACINGMATCH){{ptag}}.
 
 Not sure a profile rig is what you need? Our [cockpit guide](/blog/sim-racing-cockpit-guide/) explains profile rigs, tube frames and wheel stands, and the [setup cost guide](/blog/sim-racing-setup-cost/) shows what a full rig costs. Still picking the base? See the [wheel base comparison](/wheel-bases/compare/) or let the match suggest one in five questions.
+
+Looking for a wheel to match the rig? See [Sim-Lab GTSL Ultimate vs GTSL Pro](/blog/sim-lab-gtsl-ultimate-vs-gtsl-pro/).
 
 [Find your setup](/#setup-match) · [Build your rig in the configurator](/rig-configurator/)
 
